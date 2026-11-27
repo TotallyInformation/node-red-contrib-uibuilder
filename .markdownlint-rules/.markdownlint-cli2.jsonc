@@ -1,0 +1,27 @@
+{
+    "customRules": [
+        "./custom-rules.cjs"
+    ],
+    "config": {
+        "default": true,
+        // We don't want these, they are too restrictive
+        "MD012": false,
+        "MD013": false,
+        "MD024": false,
+        "MD027": false,
+        "MD028": false,
+        "MD029": false,
+        "MD033": false,
+        "MD034": false,
+        "MD037": false,
+        "MD040": false,
+        "MD041": false,
+        "MD042": false,
+        "MD049": false,
+        "MD051": false,
+        // Our custom rules
+        "prefer-warning-callout": true,
+        "callout-hint-not-tip": true,
+        "callout-caution-not-attention": true
+    }
+}
