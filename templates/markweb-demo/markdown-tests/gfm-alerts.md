@@ -1,7 +1,7 @@
 ---
 author: Julian Knight (Totally Information)
 created: 2026-01-01 21:35:51
-updated: 2026-06-02 14:10:58
+updated: 2026-11-27 16:05:00
 status: complete
 title: GFM Alert Boxes
 description: Tests different GitHub Flavored Markdown alert box scenarios. Also known as callouts.
@@ -21,6 +21,7 @@ Please note the various limitations shown at the end of these examples.
 ## GFM Alert Boxes - {{path}}
 
 The following alert/callout types are supported, using the syntax shown:
+
 - Note: `> [!NOTE]`
 - Tip: `> [!TIP]`
 - Important: `> [!IMPORTANT]`
@@ -44,16 +45,18 @@ The following alert/callout types are supported, using the syntax shown:
 
 > [!NOTE]
 > Altert boxes can contain multiple paragraphs and other elements such as lists, links and code blocks.
-> 
+>
 > This has another paragraph to show that it works over multiple paragraphs.
 > And with more lines of text to see how it wraps.
 >
 > - Nested list
+>
 > 1. Nested numbered list
 >
 > [Nested reference-style link][1]
 >
 > Nested code block:
+>
 > ~~~js
 > console.log('nested alert')
 > ~~~
@@ -72,6 +75,7 @@ Nested blockquotes do work:
 > > after
 
 But an alert box with a contained blockquote cannot have outer content after the embed:
+
 > [!IMPORTANT]
 >
 > > multi line
