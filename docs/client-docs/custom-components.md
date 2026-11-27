@@ -3,7 +3,7 @@ title: Custom Web Components
 description: |
   Web components - AKA "Widgets" - built into the UIBUILDER client and information about external web components.
 created: 2023-10-08 13:44:56
-updated: 2026-11-14 12:32:25
+updated: 2026-11-27 17:44:54
 since: v6.6.0 (Updated v8.0.0)
 ---
 
@@ -60,13 +60,13 @@ I've never understood why this isn't a standard HTML feature! Doing this by hand
 
 #### Attributes :id=apply-template-attribs
 
-#### template-id
+##### template-id
 
 This attribute is required. The value must be the HTML id attribute value of the required `<template id="xxxx">....</template>` tag ("xxxx" in this example).
 
 This defines the source template. The contents of which will be copied ("applied") to replace the content of the `<apply-template>` tag.
 
-#### once
+##### once
 
 If this attribute is present (it does not need a value), the source template will be emptied and cannot be re-used.
 
