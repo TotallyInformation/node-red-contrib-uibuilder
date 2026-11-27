@@ -3,7 +3,7 @@ title: uib-cache - Cache and replay data
 description: |
   Usage and configuration.
 created: 2023-02-05 16:31:39
-updated: 2026-11-26 15:30:43
+updated: 2026-11-27 16:07:45
 ---
 
 > [!TIP]
@@ -27,9 +27,9 @@ Any non-control message sent into the node will be cached according to the setti
 If you connect the uibuilder node's #2 lower output port to the input, clients will automatically request a
 replay of the cache whenever they connect. If you don't want that to happen on a re-connection (e.g. after the users browser wakes up), make sure the "Only replay cache when client is really new" checkbox is ticked (the default).
 
-You can set a delay on replayed messages. Setting the "Delay replays" to >0 will delay the replay of all messages. You can override that by adding a `_uibCacheDelay` property >0 to any cached message, that will be applied to only that message.
+You can set a _delay_ on replayed messages. Setting the "Delay replays" to >0 will delay the replay of all messages. You can override that by adding a `_uibCacheDelay` property >0 to any cached message, that will be applied to only that message.
 
-> [!WARN]
+> [!WARNING]
 > It is not possible to completely guarentee the order of replay when multiple message groups (e.g. topics by default) are in use. This is a limitation of JavaScript. The replay order within a group _IS_ guarenteed and is oldest-to-newest. A `_uibCacheDelay` property may alter that.
 >
 > To handle more complex replay ordering requirements, you may wish to use multiple cache nodes.
