@@ -3,7 +3,7 @@ title: Dynamic, data/configuration-driven UI's (low-code)
 description: |
   This version of the uibuilder front-end library supports the dynamic manipulation of your web pages. This is achieved either by loading a JSON file describing the layout and/or by sending messages from Node-RED via a `uibuilder` node where the messages contain a `msg._ui` property. This is known as "configuration-driven" design since you send the configuration information and not the actual HTML. It is considered a low-code approach.
 created: 2022-06-11 14:15:26
-updated: 2025-06-17 12:49:58
+updated: 2026-11-27 16:06:49
 ---
 
 ## Restricting actions to specific pages, users, tabs
@@ -79,11 +79,11 @@ Other future possibilities: `reset`
 
 ## Method: add
 
-The `add` method will add one or more HTML elements (components) to the page. Components are loaded in order and a component may also have nested components (which in turn can also do so, ...). 
+The `add` method will add one or more HTML elements (components) to the page. Components are loaded in order and a component may also have nested components (which in turn can also do so, ...).
 
 Each component can:
 
-* *Be attached to a specified parent element* selected via a [CSS Selector](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) statement (e.g. `#myelementid`, `.myclass`, `li.myclass`, `div[attr|=value]`, etc). 
+* *Be attached to a specified parent element* selected via a [CSS Selector](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) statement (e.g. `#myelementid`, `.myclass`, `li.myclass`, `div[attr|=value]`, etc).
   
   If the selector results in multiple elements being returned, only the _first_ found element is used.
 
@@ -93,26 +93,26 @@ Each component can:
   
   Remember that HTML attributes can only contain string data.
 
-* *Have custom properties set*. This can contain any data that can be passed via JSON. 
+* *Have custom properties set*. This can contain any data that can be passed via JSON.
   
   > [!NOTE]
   > Because the library adds any custom property direct to the element, you need to take care not to use an existing name (such as internal DOM API names). Doing so will either fail or will have unintended side-effects.
 
   This allows you to pass complex data into an element, including custom web components.
 
-* *Have the slot content filled with text or HTML*. 
+* *Have the slot content filled with text or HTML*.
   
-  Slot content is what is inserted between the opening and closing tag of an element. 
+  Slot content is what is inserted between the opening and closing tag of an element.
   
   Slots can be specified for each individual component but if not specified and a `msg.payload` is provided, that will be used instead. This enables you to have multiple components with the same slot content if desired. The payload is not passed down to sub-components however to prevent unexpected bleed when defining tables, etc.
 
   Slot content set to `undefined`, `null` or `""` (empty string) is ignored.
 
-* *Specify functions to be called for specific HTML events* (e.g. on click, mouseover, etc). 
+* *Specify functions to be called for specific HTML events* (e.g. on click, mouseover, etc).
   
   Do not include trailing `()` when specifying the function name. This also means that arguments cannot be passed.
   
-  Any function names used must be in a context accessible to the uibuilder library. Typically, where the library is loaded as a module, it means that the function must existing in the window (global) context. You may need to specify this in the name (e.g. `window.myfunction`). 
+  Any function names used must be in a context accessible to the uibuilder library. Typically, where the library is loaded as a module, it means that the function must existing in the window (global) context. You may need to specify this in the name (e.g. `window.myfunction`).
   
   The `uibuilder.eventSend` built-in function can also be specified. This is designed to automatically send `data-*` attributes and custom properties of the element back to Node-RED without any coding required. All of the `data-*` attributes are attached as a collection to the `msg.payload`, all of the custom properties are attached to `msg.props`.
 
@@ -124,7 +124,7 @@ Each component can:
 
 * _Make use of the [Markdown-IT](client-docs/readme#_2-markdown-it-converts-markdown-markup-into-html) library_. To convert Markdown to HTML dynamically.
   
-  By loading the `markdown-it` library, the uibuilder client will let you specify a `slotMarkdown` in addition to the `slot`. 
+  By loading the `markdown-it` library, the uibuilder client will let you specify a `slotMarkdown` in addition to the `slot`.
 
   `slotMarkdown` will be rendered into HTML as the element is rendered dynamically. The rendered HTML is inserted after any `slot` HTML.
 
@@ -296,7 +296,7 @@ The load method allows you to dynamically load JavaScript and CSS. For example, 
 
 ### Caveats and limitations
 
-> [!ATTENTION]
+> [!CAUTION]
 > Passing code dynamically **IS** a potential security issue. Make sure that only safe code is permitted to be passed. There is no way for the front-end library to check the validity or safety of the code.
 
 * If using a relative url, it is relative to the uibuilder client library and NOT relative to your code.
@@ -467,7 +467,7 @@ The update method will update the referenced HTML elements (whether native HTML,
 Obviously, to update something, you must identify it. You can identify the thing(s) to update by: The HTML ID attribute, a CSS selector, an HTML name attribute or the HTML tag (type). If multiple of those identifies are provided, the priority is in that order
 
 > [!TIP]
-> 
+>
 > Unlike the other methods, the *update method* will find **ALL** matching elements and update them. This means that you could, for example, change the text colour of all list entries on the page with a single update.
 
 This is the method used by the `uib-update` node. Dump output from that node to the debug panel to see more examples.
