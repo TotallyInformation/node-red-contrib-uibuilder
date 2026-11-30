@@ -28,6 +28,7 @@ On the browser side, UIBUILDER aims to be compatible with over 99% of browsers a
   * Additional Editor security (see below).
   * If using `<main>` element, it is no longer a grid by default. If `<main>` contains an `<aside>`, that will be floated right. Other content will be to the left. (RTL languages are not catered for in the default CSS I'm afraid, you will need custom CSS.) This will probably not affect most people.
   * `<uib-var>` component and `uib-topic`/`uib-var` attributes have been extensively rewritten. See notes below. Notably, for `<uib-var>`, the `type` attribute is now `output` to avoid processing issues on input elements.
+  * The old `uibuilderfe` client library has been removed.
   * The old v2 admin API's have been moved to v3 and so their URL's have changed. All admin API calles are now under `./uibuilder/admin/`.
 
 * New & Updated Templates - The new `ESM` internal template is the `Blank` template but using ES Modules. The new `grid` internal template gives you a 2-column grid layout with full semantic HTML, easily amended to more columns. The new `router` external template gives you a basic Single-Page App (SPA). The new templates use ES Module code rather than the older IIFE as part of the migration to modern code. All of the uibuilder templates now use the new `pageData` which includes the Title and Description you can set on the advanced tab of the uibuilder node. These replace the default text in your `index.html` file. The `pageData` is likely to be expanded in the future to allow setting of more data from within the node.
@@ -60,6 +61,8 @@ On the browser side, UIBUILDER aims to be compatible with over 99% of browsers a
 
 ### Potential breaking changes
 
+Most of these will not affect anyone, at least if you are staying reasonably current with node.js and node-red.
+
 * Baselined to Node-RED v5+ and Node.js v22.9+. Please make sure that you can meet these requirements before upgrading.
 
 * The style of a `<main>` element in the default CSS is no longer a _grid_ by default. Add a grid class to it if you want it to be (`grid`, `grid-2`, `grid-3`, `grid-4`, and `grid-fit` are available classes). Alternatively, add a `<content>` sub-section with a grid class or style. The formating of an `<aside>` within a `<main>` is changed to _float right_. This will probably not affect most people.
@@ -70,13 +73,25 @@ On the browser side, UIBUILDER aims to be compatible with over 99% of browsers a
 
 * Additional security checks have been added to all admin API calls. This may affect some _people who use Node-RED admin logins_. Users logged into the Node-RED Editor _must_ have at least `flow.read` authorisation to use any of the API's. API's that have consequences require the admin user to have `flow.write` authorisation. _If you don't use Node-RED Editor authorisation, you will not be affected_.
 
+* The old `uibuilderfe` client library has been removed. This had not been updated for quite some time but had been retained in case people had old code around. It would not work with recent UIBUILDER builds anyway.
+
+* The old `uib-styles.css` file has been removed. It has not been updated or in use for quite a few years now.
+
 * The old v2 API's have been moved to the v3 library which means that their URL's have changed. If you have used these API's manually, you will need to update your code to use the new URL. This should not affect most people.
 
 ### Documentation
 
+* As usual, a bunch of improvements to the documentation text for clarity.
 * The Table of Contents in the sidebar now shows headings from level 2 to level 4 instead of 2-3. This greatly improves navigation on more complex pages.
 * Various pages have been update to better explain uibuilder's reactive attributes and components. Hopefully easier than ever to understand how to get data from Node-RED to your web pages.
 * Documentation now supports the `shortTitle` frontmatter. The page title (shown in the browser tab) is set to one of (in order of preference): fm shortTitle, fm title, sidebar link description or text in the sidebar.
+* All headings in the markdown are now collapsible sections. This can really help with navigating some of the longer pages. There is a collapse/expand all button in the sidebar under the ToC. Default is for the main text to be expanded but the TOC to be collapsed. Additionally, as you hover over a heading in the sidebar, the corresponding heading on the main page is highlighted.
+  
+   You can add your own default open/close control when writing Markdown headings, use `## My heading :open` and `## My heading :closed`. However, this will be overridden if you use the open/close-all button.
+
+* The docs were using the non-standard GFM Alert/Callout "Attention" instead of "Caution". This is now corrected. In addition, there is a VSCode snippet `callout` which selects from the 4 options (note, tip, warning, and caution). CSS Lint custom rules also added with quick fixes.
+* Some tweaks made to the CSS styling for the documentation. Slightly reducing the vertical whitespace. Making level-5 headings larger but italic.
+* The code for the documentation has been radically overhauled. We now use the latest version of Docsify and the build process now uses a sub-package. The overhaul greatly reduces the size of the documentation code. CSS is also now Minified and run through LightningCSS for best performance.
 
 ### Example Flows (See Node-RED's Import)
 
@@ -172,6 +187,7 @@ On the browser side, UIBUILDER aims to be compatible with over 99% of browsers a
 * GULP is no longer used for build processes, there is now a unified custom node.js script that handles watches and builds. GULP dev-dependencies have been removed.
 * The build script is updated to match requirements for Node.js v22 LTS.
 * DEGIT external dependency has been moved to a separate `uib-degit` sub-package to allow the ESM-only latest versions to be used.
+* Lots of old code has been removed from the package.
 
 * `fs.cjs`
   * Async `remove(path)` function now returns true if the path was removed, false if it was not.

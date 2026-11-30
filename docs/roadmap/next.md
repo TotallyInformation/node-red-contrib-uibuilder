@@ -4,18 +4,18 @@ description: |
   What is being worked on for the next release.
 author: Julian Knight (Totally Information)
 created: 2025-01-05 12:34:47
-updated: 2026-11-26 17:20:03
+updated: 2026-11-12 12:38:40
 ---
 
 ## Issues to resolve
 
-* [ ] Add runtime plugin version string to the build process
-* [ ] If using a custom ExpressJS server, need to destroy it postUninstall.
+* None
+
+## Ongoing work
+
 * [ ] Replacing (not importing) a flow file containing an invalid uibuilder node (and when the node's folder doesn't yet exist) may prevent that node from being corrected in the Editor. The startup process will create the folder and then say that the node's URL is a duplicate. [Ref](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/646).
 * [ ] Rationalise node descriptions (1st para of help).
 * [ ] Make sure that Markweb nodes remove web routes and socket.io namespaces when deleted.
-
-## Ongoing work
 
 ### Next release requirements
 
@@ -29,21 +29,6 @@ updated: 2026-11-26 17:20:03
 
 * [ ] If using a custom uibRoot folder with projects - add startup warning that the folder is SHARED.
 * [ ] uibRoot folder may not update fast enough when changing projects in the Node-RED editor. [Ref](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues/647)
-
-### Markweb
-
-* [_] Add Markweb instances to the list of uibuilder apps/urls. Started, needs app index page and the listApps function node utility updating to show them along with the new `type` property.
-* [ ] Look at switching Mermaid rendering to [Pele](https://pele.run) (used by Obsidian).
-* [ ] Add ability to turn off collapsible prose. Needs to be an option in the Markweb node and will need to generate slightly different HTML on rendering Markdown.
-* [ ] Reduce the chattiness of the markweb client library.
-* [ ] Add open and vscode shortcuts to the config.
-* [ ] Add option to turn off the collapsible prose feature.
-* [ ] Add site title and icon to the sidebar.
-* [ ] Allow `[[...]]` cross-page links. [Ref](https://discourse.nodered.org/t/uibuilder-markweb-too-dark/101168/38)
-* [ ] Add copy button to code blocks. [Ref](https://discourse.nodered.org/t/uibuilder-markweb-too-dark/101305/4)
-* [ ] Add schema.org option. Would add `<script type="application/ld+json">` to the page template.
-* [ ] Wrap code blocks in details/summary to allow them to be collapsed/expanded.
-* [ ] With the updated `uib-var` attribute, amend the page template to include the site title in the browser title?
 
 ### Documentation
 
