@@ -102,6 +102,7 @@
 * [Glossary of terms](glossary.md)
 * [Main readme <sup>🔗</sup>](uibhome)
 * [Apache v2 license <sup>🔗</sup>](https://github.com/TotallyInformation/node-red-contrib-uibuilder/blob/main/LICENSE)
+* [YouTube Video Series <sup>🔗</sup>](https://www.youtube.com/playlist?list=PL9IEADRqAal3mG3RcF0cJaaxIgFh3GdRQ)
 * [<span class="uib-name"><span class="uib-red">ui</span>builder</span> WIKI <sup>🔗</sup>](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki)
 * [TotallyInformation Blog <sup>🔗</sup>](https://www.totallyinformation.com "My current blog")
 * [Much Ado About IT (Blog) <sup>🔗</sup>](https://it.knightnet.org.uk "My old blog")
