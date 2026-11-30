@@ -52,13 +52,11 @@ let PKG_VERSION = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')).v
 
 // #endregion ---- Bootstrap ----
 
-// #region ---- Central Configuration ----
-// ─────────────────────────────────────────────────────────────────────────────
+// #region ──── Central Configuration ─────────────────────────────────────────────
 // All build configuration is defined here. To add a new output or change paths,
 // edit the relevant constant below — no other code changes should be required.
-// ─────────────────────────────────────────────────────────────────────────────
 
-// --- Build targets ─────────────────────────────────────────────────────────
+//   #region ──── Build targets ─────────────────────────────────────────────
 
 /** Explicit esbuild browser targets — early 2019 baseline.
  * Hardcoded rather than derived from browserslist so the JS build target is
@@ -96,7 +94,9 @@ const NODE_TARGET = 'node22'
 // Node-RED baseline
 const NR_TARGET = 'v5'
 
-// ─── Directory paths ───────────────────────────────────────────────────────
+//   #endregion ─────────────────────────────────────────────────
+
+//   #region ──── Directory paths ─────────────────────────────────────────────
 
 /** @type {string} Source directory for all front-end module source files */
 const FE_SRC = 'src/front-end-module'
@@ -107,7 +107,9 @@ const FE_OUT = 'front-end'
 /** @type {string} Source directory for built-in web components (bundled into FE module) */
 const COMPONENTS_SRC = 'src/components'
 
-// ─── Computed browser targets ─────────────────────────────────────────────
+//   #endregion ─────────────────────────────────────────────────
+
+//   #region ──── Computed browser targets ─────────────────────────────────────────────
 
 /** Resolved browserslist result; used to derive both esbuild and LightningCSS targets */
 // const _browserslistResult = browserslist(BROWSER_QUERY)
@@ -172,7 +174,9 @@ const LIGHTNING_TARGETS = browserslistToTargets(browserslist(CSS_QUERY))
 // const ESBUILD_BROWSER_TARGETS = browserslistToEsbuildTargets(_browserslistResult)
 const ESBUILD_BROWSER_TARGETS = ESBUILD_BROWSER_TARGETS_HARDCODED
 
-// ─── Version file configuration ────────────────────────────────────────────
+//   #endregion ─────────────────────────────────────────────────
+
+//   #region ──── Version file configuration ─────────────────────────────────────────────
 
 /** Type: VersionFileEntry
  * @typedef {object} VersionFileEntry
@@ -201,7 +205,9 @@ const VERSION_FILES = [
     { file: `${FE_OUT}/utils/markweb.mjs`,    regex: /version = '[\d.]+-src'/,          type: 'semantic', },
 ]
 
-// ─── Front-end module build configurations ────────────────────────────────
+//   #endregion ─────────────────────────────────────────────────
+
+//   #region ──── Front-end module build configurations ─────────────────────────────────────────────
 
 /** Type: FEBuildConfig
  * @typedef {object} FEBuildConfig
@@ -298,7 +304,9 @@ const EXPERIMENTAL_BUILD = {
     watchFiles: [`${FE_SRC}/experimental.mjs`],
 }
 
-// ─── Node.js package build configurations ─────────────────────────────────
+//   #endregion ─────────────────────────────────────────────────
+
+//   #region ──── Node.js package build configurations (name, outdir, watchfiles) ─────────────────────
 
 /** Type: NodeBuildConfig
  * @typedef {object} NodeBuildConfig
@@ -308,30 +316,36 @@ const EXPERIMENTAL_BUILD = {
  * @property {string[]} watchFiles  Glob patterns of source files that trigger a rebuild when changed
  */
 
-/** Node.js package build configurations.
+/** Node.js packages (md-utils, fs-utils, docsify) build configurations.
  * Each entry produces two output files: CJS (.cjs) and ESM (.mjs).
  * Node.js code is intentionally NOT minified to aid debugging and produce readable stack traces.
  * @type {NodeBuildConfig[]}
  */
 const NODE_BUILDS = [
-    {
-        name:       'uib-md-utils',
-        entryPoint: 'packages/uib-md-utils/src/index.mjs',
-        outBase:    'packages/uib-md-utils/index',
-        watchFiles: [
+    { name:       'uib-md-utils',
+      entryPoint: 'packages/uib-md-utils/src/index.mjs',
+      outBase:    'packages/uib-md-utils/index',
+      watchFiles: [
             'packages/uib-md-utils/src/**/*.mjs'
-        ],
+      ],
     },
-    {
-        name:       'uib-fs-utils',
-        entryPoint: 'packages/uib-fs-utils/src/index.mjs',
-        outBase:    'packages/uib-fs-utils/index',
-        watchFiles: [
+    { name:       'uib-fs-utils',
+      entryPoint: 'packages/uib-fs-utils/src/index.mjs',
+      outBase:    'packages/uib-fs-utils/index',
+      watchFiles: [
             'packages/uib-fs-utils/src/**/*.mjs'
-        ],
+      ],
     },
+    // { name:       'uib-docsify',
+    //   entryPoint: 'packages/uib-docsify/src/entry.mjs',
+    //   outBase:    'packages/uib-docsify/bundle',
+    //   watchFiles: [
+    //         'packages/uib-docsify/src/**/*.mjs'
+    //   ],
+    // },
 ]
 
+// TODO: Get rid of this - we only need 1 copy in main and don't need this process
 /** Configuration for the mermaid browser bundle builds.
  * Both IIFE and ESM outputs are produced and written to FE_OUT/utils/.
  * The build is delegated to the uib-md-utils package's own build script so that
@@ -351,7 +365,7 @@ const MERMAID_BUILD = {
 /** CSS build configuration.
  * The source is the unminified brand CSS; the build produces a minified file and source map.
  */
-const CSS_BUILD = {
+const CSS_BRAND_BUILD = {
     name:       'uib-brand',
     srcFile:    `${FE_OUT}/uib-brand.css`,
     outFile:    `${FE_OUT}/uib-brand.min.css`,
@@ -360,10 +374,11 @@ const CSS_BUILD = {
         `${FE_OUT}/uib-brand.css`
     ],
 }
+//   #endregion ─────────────────────────────────────────────────
 
-// #endregion ---- Central Configuration ----
+// #endregion ─────────────────────────────────────────────────
 
-// #region ---- Version Helpers ----
+// #region ──── Version Helpers ─────────────────────────────────────────────
 
 /**
  * Update the version string embedded in a source file according to the VERSION_FILES config.
@@ -453,9 +468,9 @@ async function updateAllVersions() {
     console.log('[versions] All version strings updated.')
 }
 
-// #endregion ---- Version Helpers ----
+// #endregion ─────────────────────────────────────────────────
 
-// #region ---- Front-End Builds ----
+// #region ──── Front-End Builds ─────────────────────────────────────────────
 
 /** Shared esbuild loader map for front-end builds — treats .mjs and .cjs as plain JS */
 const FE_LOADER = { '.mjs': 'js', '.cjs': 'js', }
@@ -608,12 +623,11 @@ async function buildAllFE() {
     }
 }
 
-// #endregion ---- Front-End Builds ----
+// #endregion ─────────────────────────────────────────────────
 
-// #region ---- Node.js Package Builds ----
+// #region ──── Node.js Package Builds ─────────────────────────────────────────────
 
-/**
- * Build a Node.js workspace package into both CJS (.cjs) and ESM (.mjs) formats.
+/** Build a Node.js workspace package into both CJS (.cjs) and ESM (.mjs) formats.
  * Code is NOT minified so that error messages and stack traces remain readable.
  * Built-in Node.js modules are excluded automatically via platform:'node'.
  * All package dependencies are bundled into the output for standalone use.
@@ -663,8 +677,7 @@ async function buildNodePackage(config) {
     console.log(`[build] ✓ ${config.name} (CJS + ESM)`)
 }
 
-/**
- * Build all configured Node.js packages concurrently.
+/** Build all configured Node.js packages concurrently.
  * Individual failures are caught and reported; other builds continue unaffected.
  * @async
  * @returns {Promise<void>}
@@ -678,12 +691,11 @@ async function buildAllNode() {
     }
 }
 
-// #endregion ---- Node.js Package Builds ----
+// #endregion ─────────────────────────────────────────────────
 
-// #region ---- Mermaid Browser Bundle Build ----
+// #region ──── Mermaid Browser Bundle Build ─────────────────────────────────────────────
 
-/**
- * Build mermaid as self-contained browser bundles (IIFE + ESM) by delegating to the
+/** Build mermaid as self-contained browser bundles (IIFE + ESM) by delegating to the
  * uib-md-utils package build script.  This ensures mermaid is resolved from the same
  * node_modules tree used by the markdown utilities.
  *
@@ -712,15 +724,14 @@ async function buildMermaid() {
         child.on('error', reject)
     })
 
-    // Keep uib-md-utils and the docs mermaid bundle aligned whenever mermaid changes.
+    // Keep uib-md-utils and the docs aligned whenever mermaid changes.
     await runNodeScript('packages/uib-md-utils/build.mjs')
-    await runNodeScript('src/doc-bundle/build.mjs', ['--mermaid-only'])
+    await runNodeScript('packages/uib-docsify/build.mjs')
 }
 
-// #endregion ---- Mermaid Browser Bundle Build ----
+// #endregion ─────────────────────────────────────────────────
 
-/**
- * Build and minify the uib-brand CSS file using LightningCSS.
+/** Build and minify the uib-brand CSS file using LightningCSS.
  *
  * Steps performed:
  *   1. Update the @version date comment in the source file to source file's last modified date.
@@ -734,7 +745,7 @@ async function buildMermaid() {
  * @returns {Promise<void>}
  */
 async function buildCSS() {
-    const config = CSS_BUILD
+    const config = CSS_BRAND_BUILD
     const srcPath = join(ROOT, config.srcFile)
     const outPath = join(ROOT, config.outFile)
     const mapFileName = basename(config.mapFile)
@@ -778,40 +789,9 @@ async function buildCSS() {
     }
 }
 
-// #endregion ---- CSS Build ----
+// #endregion ─────────────────────────────────────────────────
 
-// #region ---- Docs Bundle Build ----
-
-/** Build the Docsify documentation bundle for offline use.
- * Delegates to the existing src/doc-bundle/build.mjs script by spawning a child process so
- * that the doc bundle's top-level await and side effects are fully isolated.
- * @async
- * @returns {Promise<void>}
- * @throws {Error} If the child process exits with a non-zero code
- */
-async function buildDocBundle() {
-    console.log('[docs] Building documentation bundle...')
-    return new Promise((resolve, reject) => {
-        const child = spawn(
-            process.execPath,
-            [join(ROOT, 'src/doc-bundle/build.mjs')],
-            { cwd: ROOT, stdio: 'inherit', }
-        )
-        child.on('close', (code) => {
-            if (code === 0) {
-                console.log('[build] ✓ docs bundle')
-                resolve()
-            } else {
-                reject(new Error(`[docs] Doc bundle build exited with code ${code}`))
-            }
-        })
-        child.on('error', reject)
-    })
-}
-
-// #endregion ---- Docs Bundle Build ----
-
-// #region ---- Git Tag ----
+// #region ──── Git Tag ─────────────────────────────────────────────
 
 /**
  * Create and push a GitHub tag for the current release version.
@@ -848,12 +828,11 @@ async function createGitTag() {
     console.log(`[tag] ✓ Tag ${tagName} created and pushed.`)
 }
 
-// #endregion ---- Git Tag ----
+// #endregion ─────────────────────────────────────────────────
 
-// #region ---- Watch Mode ----
+// #region ──── Watch Mode ─────────────────────────────────────────────
 
-/**
- * Execute an async build function and report any error without crashing the watcher process.
+/** Execute an async build function and report any error without crashing the watcher process.
  * This ensures a single failing rebuild does not stop other modules from being watched.
  * @async
  * @param {() => Promise<void>} buildFn - Async build function to execute safely
@@ -868,8 +847,7 @@ async function safeRebuild(buildFn, label) {
     }
 }
 
-/**
- * Start chokidar file watchers for all configured build targets.
+/** Start chokidar file watchers for all configured build targets.
  * Each module has its own dedicated watcher so only the affected output(s) are rebuilt
  * when a source file changes.  No initial build is performed — only file changes trigger builds.
  * @async
@@ -888,15 +866,13 @@ async function startWatch() {
     // picomatch is used to filter change events against the original patterns.
     const { default: picomatch, } = await import('picomatch') // eslint-disable-line n/no-extraneous-import
 
-    /**
-     * Strip the project root from a path for cleaner log lines.
+    /** Strip the project root from a path for cleaner log lines.
      * @param {string} p - Absolute file path
      * @returns {string} Input path with the project root removed, for concise logging
      */
     const rel = (p) => p.replace(ROOT + '\\', '').replace(ROOT + '/')
 
-    /**
-     * Normalise a path to forward slashes for consistent cross-platform comparisons.
+    /** Normalise a path to forward slashes for consistent cross-platform comparisons.
      * @param {string} p - Path, potentially containing backslashes
      * @returns {string} Path with all backslashes replaced by forward slashes
      */
@@ -905,8 +881,7 @@ async function startWatch() {
     /** Regex that matches any glob special character */
     const GLOB_CHARS_RE = /[*?[\]{!@+]/
 
-    /**
-     * Resolve an array of watchFiles patterns into chokidar-compatible filesystem paths
+    /** Resolve an array of watchFiles patterns into chokidar-compatible filesystem paths
      * and a combined picomatch filter function.
      *
      * Chokidar v5 no longer resolves glob patterns — passing a pattern like
@@ -992,13 +967,13 @@ async function startWatch() {
 
     // ── CSS source ───────────────────────────────────────────────────────
     {
-        const { watchPaths, isMatch, } = resolveWatchEntries(CSS_BUILD.watchFiles)
+        const { watchPaths, isMatch, } = resolveWatchEntries(CSS_BRAND_BUILD.watchFiles)
         chokidar
             .watch(watchPaths, { ignoreInitial: true, })
             .on('change', (p) => {
                 if (!isMatch(p)) return
                 console.log(`[watch] Changed: ${rel(p)}`)
-                safeRebuild(buildCSS, CSS_BUILD.name)
+                safeRebuild(buildCSS, CSS_BRAND_BUILD.name)
             })
     }
 
@@ -1038,9 +1013,9 @@ async function startWatch() {
     console.log('[watch] Watching for changes. Press Ctrl+C to stop.\n')
 }
 
-// #endregion ---- Watch Mode ----
+// #endregion ─────────────────────────────────────────────────
 
-// #region ---- CLI Entry Point ----
+// #region ──── CLI Entry Point ─────────────────────────────────────────────
 
 /**
  * Parse process.argv to determine which build targets to run and whether to enable watch mode.
@@ -1084,7 +1059,6 @@ async function main() {
     const buildFE       = buildAll || targets.includes('fe')
     const buildNode     = buildAll || targets.includes('node')
     const buildCss      = buildAll || targets.includes('css')
-    const buildDocs     = buildAll || targets.includes('docs')
     const updateVersions = targets.includes('versions')
     const tagOnly       = targets.length === 1 && targets.includes('tag')
     const buildTagTarget = targets.includes('tag')
@@ -1124,11 +1098,11 @@ async function main() {
         /** @type {Array<[string, () => Promise<void>]>} */
         const tasks = []
         if (buildFE)         tasks.push(['front-end modules',  buildAllFE])
-        if (buildNode)       tasks.push(['node packages',       buildAllNode])
-        if (buildCss)        tasks.push(['CSS',                 buildCSS])
-        if (buildDocs)       tasks.push(['docs bundle',         buildDocBundle])
+        if (buildNode)       tasks.push(['node packages',      buildAllNode])
+        if (buildCss)        tasks.push(['CSS',                buildCSS])
+        // if (buildDocs)       tasks.push(['docs bundle',        buildDocBundle])
         // 'tag' is intentionally excluded from 'all' — must be invoked explicitly
-        if (buildTagTarget)  tasks.push(['git tag',             createGitTag])
+        if (buildTagTarget)  tasks.push(['git tag',            createGitTag])
         // Individual named FE module builds (e.g. `node bin/build.mjs json-viewer`)
         if (!buildFE && namedFEBuilds.length > 0) {
             for (const name of namedFEBuilds) {
@@ -1164,4 +1138,4 @@ main().catch(err => {
     process.exitCode = 1 // Use exitCode instead of exit() to allow pending logs to flush
 })
 
-// #endregion ---- CLI Entry Point ----
+// #endregion ─────────────────────────────────────────────────
