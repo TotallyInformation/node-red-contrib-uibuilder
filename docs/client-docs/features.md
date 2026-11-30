@@ -3,34 +3,34 @@ title: Features of the modern, modular front-end client `uibuilder.esm.js` and `
 description: |
   Description of the main features of UIBUILDER's browser client library.
 created: 2022-06-11 14:15:26
-updated: 2026-11-25 11:04:22
+updated: 2026-11-27 16:22:30
 ---
 
 > [!TIP]
-> As of v7, clients automatically _filter_ incoming messages based on `pageName`, `clientId`, and `tabId` properties either in `msg._ui` or `msg._uib`. This means that you can send messages to specific clients or pages without needing to filter them in your flows. This is particularly useful when you have multiple clients connected to the same Node-RED instance.
+> Since v7, clients automatically _filter_ incoming messages based on `pageName`, `clientId`, and `tabId` properties either in `msg._ui` or `msg._uib`. This means that you can send messages to specific clients or pages without needing to filter them in your flows. This is particularly useful when you have multiple clients connected to the same Node-RED instance.
 
 ## Dynamic, data-driven HTML content
 
-This feature allows you to dynamically create a UI or part of a UI using just configuration information either send in messages from Node-RED or loaded from a JSON file (or a combination of both).
+This feature allows you to dynamically create a UI or part of a UI using just configuration information either sent in messages from Node-RED or loaded from a JSON file (or a combination of both).
 
 See the [Dynamic, data-driven HTML content](client-docs/config-driven-ui.md) page for details.
 
-## Exposes global uibuilder, uib, $, and $$
+## Exposes global uibuilder, uib, $, $$, and custom components
 
-For ease of use, both `uibuilder`, `$`, and `$$` objects are added to the global `window` context unless they already exist there. `uib` is a global alias for `uibuilder` for brevity.
+For ease of use, both `uibuilder`, `$`, and `$$` objects are added to the global `window` context unless they already exist there. `uib` is a global alias for `uibuilder` for brevity. In addition, the various [built-in custom components](/client-docs/custom-components.md) are also defined globally.
 
 ## $ and $$ functions
 
 uibuilder adds the global `$` and `$$` functions when loaded if it can (it won't do it if there is a name clash, such as if jQuery has been loaded before uibuilder). This is for convenience.
 
-The `$` function acts in a similar way to the version provided by jQuery and the same as in your browser dev console. It is actually bound to [`document.querySelector`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) which lets you get a reference to an HTML element using a CSS selector. If multiple elements match the selection, the element returned will be the first one found.
+The `$` function acts in a similar way to the version provided by jQuery and the same as in your browser dev console. It is actually bound to [`document.querySelector`](https://developer.mozilla.org/en-US/docs/Web/API/Document/querySelector) which lets you get a reference to an HTML element using a CSS selector. If multiple elements match the selection, the element returned will be the first one found. If the element is not found, `undefined` is returned.
 
 > [!NOTE]
 > This function will only ever return a **single** element which is different to jQuery but the same as the dev console.
 
 Example. With the HTML `<button id="button1">Press me</button>` and the JavaScript `$('#button1').innerHTML = 'boo!'`. The label on the button will change from "Press me" to "Boo!".
 
-The `$$` function is the same as in the browser dev console,  it is a reference to `querySelectorAll`. So it returns an array containing all found DOM elements.
+The `$$` function is the same as in the browser dev console,  it is a reference to `querySelectorAll`. So it returns an array containing all found DOM elements (or an empty array if none found).
 
 Should either of these globals already be defined, you can still access them as `uibuilder.$` and `uibuilder.$$` (noting that `uib` is also a global alias for `uibuilder` for us lazy folk).
 
@@ -42,11 +42,15 @@ The `onChange` function lets you monitor for changes to variables that are manag
 
 By caputuring the returned reference, you can also cancel `onChange` callbacks.
 
+> [!TIP]
+> Using the `uib-var="varname` HTML _attribute_ or the `<uib-var variable="varname">` _component_ automates your HTML in the same way that `onChange` does it manually in JavaScript.
+> This means that it is less common to need to write JavaScript simply for updating the web page.
+
 Here are some useful examples:
 
 ```javascript
 let ocRef = uibuilder.onChange('msg', (msg) => {
-    console.log('>> onChange `msg` >>', this, msg)
+    console.log('>> onChange `msg` >>', msg)
     // ... do something useful with the msg here ...
 })
 let ocRefPing = uibuilder.onChange('ping', (data) => {
@@ -71,11 +75,15 @@ uibuilder.cancelChange('ping', ocRefPing)
 
 This is a convenience function pair that lets you take action when a message from Node-RED contains a specific topic. It may save you some awkward coding where you find yourself using `onChange` to listen for `msg` changes but then have to have a long-winded `if` or `switch` statement around the `msg.topic`. That is no longer necessary. Instead just use several different `onTopic` functions.
 
+> [!TIP]
+> Using the `uib-topic="topicname` HTML _attribute_ or the `<uib-var topic="topicname">` _component_ automates your HTML in the same way that `onTopic` does it manually in JavaScript.
+> This means that it is less common to need to write JavaScript simply for updating the web page.
+
 For example, a message from Node-RED such as `{topic: 'mytopic', payload: 42}` could be actioned using the following code:
 
 ```javascript
 let otRef = uibuilder.onTopic('mytopic', (msg) => {
-    console.log('>> onTopic `mytopic` >>', this, msg)
+    console.log('>> onTopic `mytopic` >>', msg)
     // ... do something useful with the msg here ...
 })
 ```
@@ -85,17 +93,6 @@ Note that the `onTopic` function returns a reference value. For the most part, t
 ```javascript
 uibuilder.cancelTopic('mytopic', otRef)
 ```
-
-It is also worth noting that, as written above, you will see that the console message shows 2 copies of the msg. That is because the value of `this` within the callback function is also set to the `msg`. Obviously, this is not accessible if you use an arrow function as with:
-
-```javascript
-let otRef = uibuilder.onTopic('mytopic', (msg) => {
-    console.log('>> onTopic `mytopic` >>', this, msg)
-    // ... do something useful with the msg here ...
-})
-```
-
-Because `this` now points to the parent and not to the callback function. You could use a bound function if you really wanted the correct `this` when using an arrow function but at present, there is no real value in doing that as the content of `this` is identical to the `msg` argument. That may change in future releases.
 
 ## send function
 
@@ -107,28 +104,15 @@ uibuilder.send({payload:'Hello'})
 
 There is an optional second parameter that specifies an originating uib-send node. Where present, it will return a message back to the originating `uib-sender` node. To make use of the sender id, capture it from an incoming message.
 
+> [!TIP]
+> You can turn on additional msg details in the uibuilder node (see the advanced settings tab), this exposes data such as the originalting page name, client id, tab id and more.
+
 ## eventSend function
 
-Takes an suitable event object as an argument and returns a message to Node-RED containing the event details along with any data that was included in `data-*` attributes and any custom properties on the source element.
+Takes an suitable event object as an argument and returns a message to Node-RED containing the event details along with any data that was included in `data-*` attributes (the `el.dataset` object in JavaScript) and any custom properties on the source element.
 
-`data-*` attributes are all automatically added as a collection object to `msg.payload`.
+Details are found in the [client functions, eventSend](/client-docs/functions#eventsend) documentation.
 
-The returned msg has an expanded set of data over the old client libraries eventSend function. All of the relevant data other than the payload is under the `msg._ui` property. The data comes from the "target" element which is the HTML element that was the target of the event. E.g. a button element.
-
-msg._ui contains:
-
-* `id`: The element id if it exists.
-* `name`: The element's name attribute if it exists.
-* `slotText`: The text of the slot if there is any. Max 255 characters.
-* `props`: An object of property name/value pairs. Only contains custom properties which can be set when using this library to add/change elements or might be set when using web or other framework component tags. Element properties who's name starts with `_` are excluded since these are assumed to be private.
-* `attribs`: List of attributes on the target element (without id, name, class attributes). Excludes id, name and class attributes.
-* `classes`: Array of class names applied to the target element when the event fired.
-* `event`: The type of event (e.g. "click").
-* Key modifiers: `altKey`, `ctrlKey`, `shiftKey`, `metaKey`. Any keyboard modifiers that were present when the event fired.
-* `pointerType`: The type of pointer that triggered the event (e.g. "mouse" or "touch")
-* `nodeName`: The name of the tag that triggered the event (e.g. "BUTTON"). Note that this may not be the same as the tag in your HTML - for example when using `<b-button>` from bootstrap-vue, the node is still called "BUTTON".
-* `clientId`: The uibuilder client ID. This is set in a session cookie for the client browser profile/URL combination for that browser's current session (e.g. changes if the browser closes and reopens but otherwise stays the same).
-* `pageName`: The url fragment of the page that contained the event (for multi-page apps).
 
 This function is especially useful for config driven UI's since you can simply send a message with something like:
 

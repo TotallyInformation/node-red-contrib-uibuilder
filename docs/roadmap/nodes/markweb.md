@@ -3,9 +3,20 @@ title: Road map for the markweb node
 description: |
   This page is a working document to track the development of the markweb node. It is not intended to be a comprehensive list of all features or changes, but rather a high-level overview of the main areas of development. It is expected that this page will be updated frequently as development progresses and new features are added or changed.
 created: 2026-07-26 15:34:19
-updated: 2026-11-26 12:01:52
+updated: 2026-11-28 13:12:56
 author: Julian Knight (Totally Information)
 ---
+
+* [_] Add Markweb instances to the list of uibuilder apps/urls. Started, needs app index page and the listApps function node utility updating to show them along with the new `type` property.
+* [ ] Look at switching Mermaid rendering to [Pele](https://pele.run) (used by Obsidian).
+* [ ] Add ability to turn off collapsible prose. Needs an option in Markweb node and need to generate slightly different HTML on rendering Markdown.
+* [ ] Add open and vscode shortcuts to the config.
+* [ ] Add site title and icon to the sidebar.
+* [ ] Allow `[[...]]` cross-page links. [Ref](https://discourse.nodered.org/t/uibuilder-markweb-too-dark/101168/38)
+* [ ] Add copy button to code blocks. [Ref](https://discourse.nodered.org/t/uibuilder-markweb-too-dark/101305/4)
+* [ ] Add schema.org option. Would add `<script type="application/ld+json">` to the page template.
+* [ ] Wrap code blocks in details/summary to allow them to be collapsed/expanded.
+* [ ] With the updated `uib-var` attribute, amend the page template to include the site title in the browser title?
 
 * Allow `readme.md` or `README.md` to be used as folder default pages as well as `index.md`, `.index.md`, and `_index.md`.
 

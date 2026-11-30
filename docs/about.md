@@ -3,7 +3,7 @@ title: About UIBUILDER for Node-RED
 description: |
   UIBUILDER provides tools for easily creating data-driven web applications using the Node-RED low-code programming platform.
 created: 2024-05-02 11:17:20
-updated: 2025-09-24 17:09:39
+updated: 2026-11-30 20:00:23
 ---
 
 Want to get a quick start? See the [Quick Start Guide](using/quickstart). Or maybe you want a [Full Walkthrough](walkthrough1) instead?
@@ -30,23 +30,24 @@ It *requires no complex frameworks*, though it will work with them if you wish. 
 
 > UIBUILDER is a bridge between the Node-RED server and any connected clients (web browser tabs).
 
-Each browser tab pointing at the same uibuilder instance is a client and you can have many clients running from 1 browser, 1 device/many browsers, many different devices, or different users - however you like. It lets you filter communications by client ID, uibuilder url, page name, Socket ID, IP address, and browser tabs. So true multi-user applications can be built. v7 also introduces support for the same authenticated client data as Dashboard 2.0.
+Each browser tab pointing at the same uibuilder instance is a client and you can have many clients running from 1 browser, 1 device/many browsers, many different devices, or different users - however you like. It lets you filter communications by client ID, uibuilder url, page name, Socket ID, IP address, and browser tabs. So true multi-user applications can be built. v7 also introduced support for the same authenticated client data as Dashboard 2.
 
 It includes many helper features that can reduce or eliminate the need to write code for building data-driven web applications and user interfaces. It utilises standard HTML/CSS and is not a framework. You can use it with a front-end framework if you like, but in many cases you won't need one.
 
 > UIBUILDER provides Node-RED users with a flexible alternative to the Dashboard.
 
-Dashboard was extremely simple to start using and great for doing relatively straight-forward UI's very quickly. However, if you want to do more complex things, you may quickly hit the brick-wall that is common with many frameworks. Suddenly things can go from being simple to very complex.
+Dashboard 1 was extremely simple to start using and great for doing relatively straight-forward UI's very quickly. However, if you wanted to do more complex things, you quickly hit the brick-wall that is common with many frameworks. Suddenly things can go from being simple to very complex. Dashboard 2 is a little more complex to get started and arguably may allow more complex work to be done, but at a significant learning cost.
 
 UIBUILDER simply does the complex background tasks for you and then gets out of the way.
 > [!TIP]
-> You can compare the main features of uibuilder with those of Dashboard 2.0 in the [Comparison with Dashboard 2](using/compare-d2.md) document.
+> You can compare the main features of uibuilder with those of Dashboard 2 in the [Comparison with Dashboard 2](using/compare-d2.md) document.
 
 ## What are the main features?
 
 * Easily send data real-time between Node-RED and any connected browser client, and send the other way as well. Target communications to/from specific user ID's, URL's, page names, Socket ID's, IP Addresses or browser tabs.
 * Easily add any number of web pages and other resources to each uibuilder instance.
-* Use simple HTML attributes to enable dynamically updated web elements (eliminating one of the key reasons to use a framework).
+* Easily create entire web sites from collections of Markdown files (Markweb).
+* Use simple HTML attributes to enable dynamically updated web elements (eliminating one of the key reasons to use a framework and eliminating a lot of code writing).
 * Option to use standard web development tools when developing your own front-end code.
 * Manage additional front-end libraries from within the Node-RED Editor, all of which will be made available to client connections.
 * Apply custom middleware to the web server and/or real-time communications server. Allowing you to build your own security or other processing.
@@ -60,7 +61,7 @@ UIBUILDER simply does the complex background tasks for you and then gets out of 
 * Option to use uibuilder's [front-end "router"](client-docs/fe-router.md). This enables the creation of Single Page Apps (SPA's) from single or multiple source files. Making complex interfaces much easier to manage.
 * Option to use Markdown for content. Making the creation of web content much simpler and enabling re-use of content from other common sources such as [Obsidian](https://obsidian.md) or [Typora](https://typora.io).
 
-## What are the dependencies?
+## What are the dependencies?  :closed
 
 ### Node-RED
 
@@ -80,12 +81,6 @@ It is already built into Node-RED and is also used by UIBUILDER to provide all o
 
 UIBUILDER uses Socket.IO to provide real-time communications between Node-RED and the browser clients.
 
-### Degit
-
-[degit](https://github.com/Rich-Harris/degit) is a small tool for making fast, efficient copies of git repositories.
-
-UIBUILDER uses it to enable the use of external templates.
-
 ### JSDOM
 
 [jsdom](https://github.com/jsdom/jsdom) is a pure-JavaScript implementation of many web standards, notably the WHATWG DOM and HTML Standards, for use with Node.js. In general, the goal of the project is to emulate enough of a subset of a web browser to be useful for testing and scraping real-world web applications.
@@ -97,15 +92,21 @@ It is used by the `uib-html` node to hydrate low-code configuration data into fu
 A few other dependencies are used to support the development of UIBUILDER but are not required for its use. They include:
 
 * ESBUILD is used to generate efficient runtime versions of client libraries.
-* ESLINT is used to help eliminate many JavaScript, HTML and CSS coding errors and ensure a consistent code style throughout.
-* GULP is used to automate build and deploy tasks.
-* VSCode is used to do all code editing.
+* ESLINT and StyleLint are used to help eliminate many JavaScript, HTML and CSS coding errors and ensure a consistent code style throughout.
+* LightningCSS is use to enforce CSS standards, bundle multiple CSS files into 1 and enforce CSS browser standards.
+* VSCodium is used to do all code editing.
+
+Some 3rd-party libraries are pre-built into local, configured versions for efficiency and safety.
+
+* DEGIT - a small tool for making fast, efficient copies of git repositories. UIBUILDER uses it to enable the use of external templates.
+* Markdown-IT - used to convert Markdown to HTML on the Node-RED server.
+* Docsify - used to present the UIBUILDER documentation both locally, and from the GitHub cloud.
 
 ## Getting help and contributing
 
 node-red-contrib-uibuilder is contained in a [GitHub repository](https://github.com/TotallyInformation/node-red-contrib-uibuilder) and is [published on npmjs.org](https://www.npmjs.com/package/node-red-contrib-uibuilder) for ease of installation.
 
-Help is available in this documentation, the help sidebar in Node-RED, and the [GitHub WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki). If you get stuck, you can also create a new topic in the [Node-RED Discourse Forum](https://discourse.nodered.org/tag/node-red-contrib-uibuilder) or in the [GitHub discussion section](https://github.com/TotallyInformation/node-red-contrib-uibuilder/discussions).
+Help is available in this documentation, the help sidebar in Node-RED, and the [GitHub WIKI](https://github.com/TotallyInformation/node-red-contrib-uibuilder/wiki). If you get stuck, you can also create a new topic in the [Node-RED Discourse Forum](https://discourse.nodered.org/tag/node-red-contrib-uibuilder) or in the [GitHub discussion section](https://github.com/TotallyInformation/node-red-contrib-uibuilder/discussions). There are also a * [series of YouTube videos](https://www.youtube.com/playlist?list=PL9IEADRqAal3mG3RcF0cJaaxIgFh3GdRQ) covering various aspects of UIBUILDER and its use.
 
 This documentation is accessible from within Node-RED, simply open a uibuilder node and click on the "Docs" button. Alternatively, you can access the docs for the current release via GitHub at: https://totallyinformation.github.io/node-red-contrib-uibuilder/
 
