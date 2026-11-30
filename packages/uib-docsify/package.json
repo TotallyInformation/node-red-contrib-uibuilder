@@ -1,0 +1,37 @@
+{
+  "name": "uib-docsify",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Internal package of Docsify and plugins",
+  "main": "bundle.cjs",
+  "module": "bundle.mjs",
+  "exports": {
+    ".": {
+      "import": "./dist/bundle.mjs",
+      "require": "./dist/bundle.cjs"
+    }
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch"
+  },
+  "devDependencies": {
+    "docsify": "^5.0.0",
+    "docsify-copy-code": "^3.0.0",
+    "docsify-darklight-theme": "^3.2.0",
+    "docsify-pagination": "^2.10.1",
+    "docsify-plugin-flexible-alerts": "^1.1.1",
+    "docsify-themeable": "^0.9.0",
+    "esbuild": "^0.28.0",
+    "lightningcss": "^1.33.0",
+    "mermaid": "^12.4.0"
+  },
+  "engines": {
+    "node": ">=22.9"
+  },
+  "author": {
+    "name": "Julian Knight (TotallyInformation)",
+    "url": "https://github.com/TotallyInformation"
+  },
+  "license": "Apache-2.0"
+}

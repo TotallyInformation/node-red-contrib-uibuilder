@@ -1,0 +1,206 @@
+
+/**  UIBUILDER custom plugin - various docsify enhancements for UIBUILDER documentation
+ * @param {Partial<typeof DEFAULTS>} [options] ?
+ * @return {(hook: object, vm: object) => void} ?
+ */
+export function uibEnhancements(options = {}) {
+    return function uibPlugin(hook, vm) {
+        // console.log('>> hook,vm', { hook, vm, })
+
+        const orgName = 'Julian Knight (Totally Information)'
+        const orgUrl = 'https://it.knightnet.org.uk'
+
+        const footer = [
+            '<hr/>',
+            '<footer>',
+            '<span>',
+            `Copyright &copy; ${(new Date()).getFullYear()}`, // per-page - (c) and date
+            ` <a href="${orgUrl}">${orgName}</a>.`,
+            '', // updated date - {docsify-updated} variable could have been used
+            '</span> ',
+            '',
+            ' <span>Published with <a href="https://docsify.js.org/" target="_blank">docsify</a>.</span> ',
+            '</footer>'
+        ]
+
+        // Runs against the raw markdown for each page
+        hook.beforeEach(function (content) {
+            // content = content.replace(/-UIBUILDER-/g, '<span class="uib-name"><span class="uib-red">UI</span>BUILDER</span>')
+            let mydate = new Date()
+            let strYr = mydate.getFullYear()
+            let yearFrom = 2017
+            let yearTo = strYr
+            footer[5] = ''
+
+            if (vm.frontmatter) { // vm only exists per page, requires plugin
+                const fm = vm.frontmatter
+                // #region --- Add front-matter (YAML) standard metadata to each page if present ---
+                if (fm.description) {
+                    content = `${fm.description}\n\n${content}`
+                    // Update the output page's description meta tag
+                    const desc = document.querySelector('meta[name="description"]')
+                    if (desc) desc.setAttribute('content', fm.description)
+                }
+
+                let statusTxt = ''
+                if (fm.status) {
+                    statusTxt += `<b>Status</b>: ${fm.status}. `
+                }
+                if (fm.since) {
+                    statusTxt += `<b>Since</b>: UIBUILDER ${fm.since}. `
+                }
+                if (statusTxt !== '')
+                    content = `> ${statusTxt}\n\n${content}`
+
+                if (fm.title) {
+                    content = `# ${fm.title}\n\n${content}`
+                }
+                // #endregion ---  ---
+
+                // #region --- Add page specific (c) and last updated date to each page if available from YAML front-matter ---
+                if (fm.created) { // uib docs/Obsidian
+                    mydate = new Date(fm.created)
+                    yearFrom = mydate.getFullYear()
+                } else if (fm.date) { // Hugo
+                    mydate = new Date(fm.date)
+                    yearFrom = mydate.getFullYear()
+                }
+
+                if (fm.updated) { // Obsidian
+                    mydate = new Date(fm.updated)
+                    yearTo = mydate.getFullYear()
+                } else if (fm.lastUpdated) { // uib/IT Stds docs
+                    mydate = new Date(fm.lastUpdated)
+                    yearTo = mydate.getFullYear()
+                } else if (fm.Lastmod) { // Hugo
+                    mydate = new Date(fm.Lastmod)
+                    yearTo = mydate.getFullYear()
+                }
+
+                if (yearFrom === yearTo && yearFrom !== Number(strYr)) {
+                    strYr = yearFrom
+                } else if (yearFrom !== yearTo) {
+                    strYr = yearFrom + '-' + yearTo
+                }
+
+                footer[5] = ` Updated ${mydate.toLocaleString('en-GB', { dateStyle: 'medium', })}.`
+                // #endregion ---  ---
+            } // ---- End of if front-matter ---- //
+
+            footer[3] = `Copyright &copy; ${strYr}`
+
+            // content = `${content}\n\n${footer.join('')}`
+
+            return content
+        })
+
+        // Runs against the rendered HTML for each page
+        hook.afterEach(function (html, next) {
+            // html = html.replace(/UIBUILDER/g, '<span class="uib-name"><span class="uib-red">UI</span>BUILDER</span>')
+            next(html + footer.join(''))
+        })
+
+        // Invoked each time after the data is fully loaded, no arguments,
+        hook.doneEach(() => {
+            // console.log('>> (ti:hook.doneEach) vm', vm)
+            // Set custom page title
+            document.title = vm.frontmatter?.shortTitle || vm.frontmatter?.title || vm.route.path || document.title
+
+            // Make top-level sidebar list items with nested lists collapsible
+            const sidebar = document.querySelector('.sidebar-nav > ul')
+            if (sidebar) {
+                const STORAGE_KEY = 'uib-docs-sidebar-state'
+
+                /** Get saved sidebar state from localStorage
+                 * @return {object} Saved state object or empty object
+                 */
+                const getSavedState = () => {
+                    try {
+                        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {} // eslint-disable-line n/no-unsupported-features/node-builtins
+                    } catch (e) {
+                        return {}
+                    }
+                }
+
+                /** Save sidebar state to localStorage
+                 * @param {string} sectionId - The section identifier
+                 * @param {boolean} isOpen - Whether the section is open
+                 */
+                const saveState = (sectionId, isOpen) => {
+                    try {
+                        const state = getSavedState()
+                        state[sectionId] = isOpen
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(state)) // eslint-disable-line n/no-unsupported-features/node-builtins
+                    } catch (e) {
+                        console.warn('Failed to save sidebar state:', e)
+                    }
+                }
+
+                /** Generate a stable ID from section text content
+                 * @param {HTMLElement} summaryEl - The summary element
+                 * @return {string} A stable identifier for the section
+                 */
+                const getSectionId = (summaryEl) => {
+                    // Use text content, trimmed and lowercased, as the key
+                    return summaryEl.textContent
+                        .trim().toLowerCase()
+                        .replace(/\s+/g, '-')
+                }
+
+                const savedState = getSavedState()
+
+                // Get all top-level list items
+                const topLevelItems = sidebar.querySelectorAll(':scope > li')
+                topLevelItems.forEach((li) => {
+                    const nestedList = li.querySelector(':scope > ul')
+                    // Only convert items that have a nested list (sections with children)
+                    if (nestedList) {
+                        // Check if already converted to details
+                        if (li.querySelector(':scope > details')) return
+
+                        // Get the text/link content (everything before the nested ul)
+                        const summaryContent = []
+                        const childNodes = Array.from(li.childNodes)
+                        for (const node of childNodes) {
+                            if (node === nestedList) break
+                            summaryContent.push(node.cloneNode(true))
+                        }
+
+                        // Create details/summary structure
+                        const details = document.createElement('details')
+                        const summary = document.createElement('summary')
+                        summaryContent.forEach(node => summary.appendChild(node))
+
+                        // Generate section ID and check saved state
+                        const sectionId = getSectionId(summary)
+                        // Default to open if no saved state exists
+                        const isOpen = Object.prototype.hasOwnProperty.call(savedState, sectionId) ? savedState[sectionId] : true
+                        details.open = isOpen
+
+                        // Add toggle event listener to save state
+                        details.addEventListener('toggle', () => {
+                            saveState(sectionId, details.open)
+                        })
+
+                        details.appendChild(summary)
+                        details.appendChild(nestedList)
+
+                        // Clear the li and add the details element
+                        li.innerHTML = ''
+                        li.appendChild(details)
+                    }
+                })
+            }
+
+            // Scroll active link into view
+            const activeLink = document.querySelector('.sidebar-nav li.active')
+            if (activeLink) {
+                activeLink.scrollIntoView({ behavior: 'smooth', block: 'center', })
+            }
+        })
+
+        // Hooks: [ "init", "mounted", "beforeEach", "afterEach", "doneEach", "ready" ]
+    }
+}
+
+export default uibEnhancements
