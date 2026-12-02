@@ -746,8 +746,12 @@ class UibWeb {
                     query: req.query,
                     generatedAt: Date.now(),
                 }
-                if (node.title) pageData.title = node.title
-                if (node.descr) pageData.description = node.descr
+                if (node.title) {
+                    pageData.siteTitle = node.title
+                }
+                if (node.descr) {
+                    pageData.siteDescription = node.descr
+                }
                 res.set('uibuilder-pagedata', encodeURIComponent(safeJson(pageData)))
             }
             return next()
@@ -798,7 +802,7 @@ class UibWeb {
         })
 
         // (2b) THIS IS THE IMPORTANT ONE - It is the main instance handler serving static files
-        this.instanceRouters[node.url].use( handler )
+        this.instanceRouters[node.url].use(handler)
 
         // (3a) & (3b)
         if (fullRoutes) {
