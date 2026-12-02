@@ -21,6 +21,8 @@ On the browser side, UIBUILDER aims to be compatible with over 99% of browsers a
 
 ### 📌 Highlights
 
+This is a big release, as you would expect from a major version uplift.
+
 * Potentially breaking changes - please make sure that you can meet the new baseline requirements before upgrading. More details are available later in the changelog:
   * Baselined to Node-RED v5+.
   * Baselined to Node.js v22.9+.
@@ -30,6 +32,23 @@ On the browser side, UIBUILDER aims to be compatible with over 99% of browsers a
   * `<uib-var>` component and `uib-topic`/`uib-var` attributes have been extensively rewritten. See notes below. Notably, for `<uib-var>`, the `type` attribute is now `output` to avoid processing issues on input elements.
   * The old `uibuilderfe` client library has been removed.
   * The old v2 admin API's have been moved to v3 and so their URL's have changed. All admin API calles are now under `./uibuilder/admin/`.
+
+  Please see the details below.
+
+* Front-end client library
+  * The `uib-var` & `uib-topic` attributes and the `<uib-var>` component now use the same process.
+
+    **This is massive**! The updated processing now opens so many opportunities for easy UI updates. See the default "blank" template for an example. Also see the updated "Easy UI Updates" example in the Node-RED examples.
+
+    * They all now support the `default`, `filter`, `output` (used to be `type`), `undefined`, and `report` HMTL attributes.
+    * The `default` (or `data-default`) attribute is normally text or HTML, however, if you surround the value with `{}` (e.g. `default="{pageData.siteTitle}"`), it is now treated as a uibuilder managed variable and its value will be used.
+    * Msg or variable objects support the `attributes`, `dataset`, `checked`, and `value` properties. The `payload` property will be treated as the slot content except for input elements where it becomes either the `checked` or `value` element property as appropriate.
+    * Primitive (e.g. string/number) values now work for inputs.
+    * Class & style properties in a msg or variable object now also support arrays/objects.
+  
+  * Finally! You can now actually set the `msg` variable in front-end JavaScript and it correctly triggers both `onChange('msg', ...)` and `onTopic(...)` handlers. This hasn't been properly working for the longest time, sorry about that. `uibuilder.set('msg', {topic: 'more', payload: 'Hi'})`. Great for testing without having to keep going back to Node-RED.
+
+  * The `uib-if` custom HTML attribute now also works. Set it to a uibuilder managed variable that is truthy or falsy. Falsy hides the content. `<div uib-if="myif">` `uibuilder.set('myif', true)`.
 
 * New & Updated Templates - The new `ESM` internal template is the `Blank` template but using ES Modules. The new `grid` internal template gives you a 2-column grid layout with full semantic HTML, easily amended to more columns. The new `router` external template gives you a basic Single-Page App (SPA). The new templates use ES Module code rather than the older IIFE as part of the migration to modern code. All of the uibuilder templates now use the new `pageData` which includes the Title and Description you can set on the advanced tab of the uibuilder node. These replace the default text in your `index.html` file. The `pageData` is likely to be expanded in the future to allow setting of more data from within the node.
 
@@ -53,12 +72,6 @@ On the browser side, UIBUILDER aims to be compatible with over 99% of browsers a
 
 * UIBUILDER is now ready for ExpressJS v5 thanks to help from [ryanmurdoc](https://github.com/ryanmurdoc).
 
-* Front-end client library
-  * Handling of the `uib-var` and `uib-topic` attributes has been significantly improved. Primitive (e.g. string/number) values now work for inputs. class & style properties now also support arrays/objects.
-  * Finally! You can now actually set the `msg` variable in front-end JavaScript and it correctly triggers both `onChange('msg', ...)` and `onTopic(...)` handlers. This hasn't been properly working for the longest time, sorry about that. `uibuilder.set('msg', {topic: 'more', payload: 'Hi'})`. Great for testing without having to keep going back to Node-RED.
-  * The `uib-topic` and `uib-var` custom HTML attributes now use the same processing and so fully support `attributes`, `dataset`, `checked`, and `value` properties which will update their target HTML element accordingly.
-  * The `uib-if` custom HTML attribute now also works. Set it to a uibuilder managed variable that is truthy or falsy. Falsy hides the content. `<div uib-if="myif">` `uibuilder.set('myif', true)`.
-
 ### Potential breaking changes
 
 Most of these will not affect anyone, at least if you are staying reasonably current with node.js and node-red.
@@ -76,6 +89,7 @@ Most of these will not affect anyone, at least if you are staying reasonably cur
 * The old `uibuilderfe` client library has been removed. This had not been updated for quite some time but had been retained in case people had old code around. It would not work with recent UIBUILDER builds anyway.
 
 * The old `uib-styles.css` file has been removed. It has not been updated or in use for quite a few years now.
+* Mermaid dependencies in the documentation and Markweb have moved from v11 to v12. It is possible that this may cause some visual changes. See the [Mermaid release notes](https://github.com/mermaid-js/mermaid/releases?q=12.0&expanded=true#release-mermaid%4012.0.0) for details.
 
 * The old v2 API's have been moved to the v3 library which means that their URL's have changed. If you have used these API's manually, you will need to update your code to use the new URL. This should not affect most people.
 
