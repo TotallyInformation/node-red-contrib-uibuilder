@@ -910,3 +910,9 @@ p:has(> a[href*="tips/"]):before {
     }
 }
 
+/* Very specific override for the quickstart page */
+body[data-page="using/quickstart.md"] #main > details:nth-child(8) {
+    border-top: 1px solid hsl(201, 18%, 35%);
+    margin-top: 1em;
+    padding-top: 1em;
+}
