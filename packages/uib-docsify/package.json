@@ -24,7 +24,7 @@
     "docsify-themeable": "^0.9.0",
     "esbuild": "^0.28.0",
     "lightningcss": "^1.33.0",
-    "mermaid": "^12.4.0"
+    "mermaid": "12.*"
   },
   "engines": {
     "node": ">=22.9"
