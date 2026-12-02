@@ -1,3 +1,4 @@
+/* eslint-disable import-x/no-named-as-default */
 // Defines window.$docsify. Keep this the FIRST import in entry.js so the config
 // exists before docsify (or any self-registering docsify plugin) starts up.
 
@@ -7,6 +8,7 @@ import collapsibleHeadings from './collapsible-headings.mjs'
 import sidebarEnhancements from './sidebar-enhancements.mjs'
 import uibEnhancements from './uib-enhancements.mjs'
 import uibTips from './uib-tips.mjs'
+import sidebarCompat from './docsify-sidebar-compat.mjs'
 
 // NB: mermaid must be loaded BEFORE docsify, so it's in a separate bundle. See mermaid-input.mjs
 
@@ -84,5 +86,7 @@ window.$docsify = {
         uibEnhancements(),
         // Sidebar enhancements: resizable divider + Navigation/TOC tab switching
         sidebarEnhancements(),
+        // v4-v5 compatibility plugin to enable the old style burger menu to work
+        sidebarCompat(),
     ],
 }
