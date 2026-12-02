@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="icon" href="../uibuilder/images/uib-world.svg" uib-var="pageData.favicon">
 
-    <title uib-var="pageData.title">Blank template - Node-RED UIBUILDER</title>
-    <meta name="description" content="Node-RED UIBUILDER - Blank template" uib-var="pageData.description">
+    <title uib-var="pageData.title" default="{pageData.siteTitle}">Blank template - Node-RED UIBUILDER</title>
+    <meta name="description" content="Node-RED UIBUILDER - Blank template" uib-var="pageData.description" default="{pageData.siteDescription}">
 
     <!-- Your own CSS (defaults to loading uibuilders css)-->
     <link type="text/css" rel="stylesheet" href="./index.css" media="all">
@@ -18,8 +18,8 @@
 
 </head><body>
     
-    <h1  uib-var="pageData.title" class="with-subtitle">Blank Template</h1>
-    <div uib-var="pageData.subtitle" role="doc-subtitle">Using UIBUILDER for Node-RED</div>
+    <h1  uib-var="pageData.title"  default="{pageData.siteTitle}" class="with-subtitle">Blank Template</h1>
+    <div uib-var="pageData.subtitle"  default="{pageData.siteSubtitle}" role="doc-subtitle">Using UIBUILDER for Node-RED</div>
 
     <!-- '#more' is used as a parent for dynamic HTML content in examples
          Also, send {topic:"more", payload:"Hello from <b>Node-RED</b>"} to auto-display the payload -->
