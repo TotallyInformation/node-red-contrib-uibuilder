@@ -160,6 +160,7 @@
   "name": "node-red-contrib-uibuilder",
   "node-red": {
     "nodes": {
+      "uibuilder": "nodes/uibuilder/uibuilder.js",
       "markweb": "nodes/markweb/customNode.js",
       "uib-cache": "nodes/uib-cache/uib-cache.js",
       "uib-element": "nodes/uib-element/customNode.js",
@@ -169,8 +170,7 @@
       "uib-sender": "nodes/uib-sender/uib-sender.js",
       "uib-sidebar": "nodes/uib-sidebar/customNode.js",
       "uib-tag": "nodes/uib-tag/customNode.js",
-      "uib-update": "nodes/uib-update/customNode.js",
-      "uibuilder": "nodes/uibuilder/uibuilder.js"
+      "uib-update": "nodes/uib-update/customNode.js"
     },
     "plugins": {
       "uib-editor-plugin": "nodes/uib-editor-plugin.html",
