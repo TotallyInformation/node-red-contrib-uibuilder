@@ -17,7 +17,7 @@
 [![Open Issues](https://img.shields.io/github/issues-raw/TotallyInformation/node-red-contrib-uibuilder.svg)](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues)
 [![Closed Issues](https://img.shields.io/github/issues-closed-raw/TotallyInformation/node-red-contrib-uibuilder.svg)](https://github.com/TotallyInformation/node-red-contrib-uibuilder/issues?q=is%3Aissue+is%3Aclosed)
 
-<img class="dhide" align="right"  style="width:124px;" src="front-end/images/node-blue.svg" title="uibuilder icon" />
+<img class="dhide" align="right"  style="width:124px;" src="front-end/images/node-blue.svg" title="uibuilder icon" alt="UIBUILDER Icon"/>
 
 # UIBUILDER FOR Node-RED
 
@@ -63,7 +63,7 @@ You will need to restart Node-RED if installing manually.
 
 ## Quickstart Guide
 
-For a super-quick start, once installed, please see the [Getting Started](quickstart) guide.
+For a super-quick start, once installed, please see the [Getting Started](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/using/quickstart) guide.
 
 For more guidance, check out the [First-timers walkthrough](https://totallyinformation.github.io/node-red-contrib-uibuilder/#/walkthrough1) and the [Introduction Video](https://www.youtube.com/watch?v=IVWR_3cx05A).
 
