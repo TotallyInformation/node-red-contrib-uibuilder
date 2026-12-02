@@ -275,7 +275,7 @@ export function sidebarEnhancements(options = {}) {
             const headings = mainContent ? Array.from(mainContent.querySelectorAll(selector)) : []
             const pname = vm.frontmatter?.title || vm.frontmatter?.shortTitle || vm.route.path
             const pinfo = `${vm.route.path}${vm.route?.query?.id ? `#${vm.route.query.id}` : ''}`
-            const pageH1 = mainContent?.querySelector('h1')
+            const pageH1 = mainContent?.querySelector('h1') || ''
             // Also gives the H1 the hover/focus highlight, via the delegated handlers below
             tocPanel.insertAdjacentHTML('afterBegin', /* html */`
                 <div id="toc-title-grid">

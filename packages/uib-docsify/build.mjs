@@ -63,10 +63,10 @@ async function buildCss() {
             }
         }
     })
-    if (result.warnings.length > 0) {
+    if (result?.warnings.length > 0) {
         console.log(' ')
         console.group('CSS Warnings:')
-        for (const w of result.warnings ?? []) {
+        for (const w of result.warnings) {
             console.warn(w.message)
             console.warn(`${w.loc.filename} [${w.loc.line},${w.loc.column}]`)
         }
