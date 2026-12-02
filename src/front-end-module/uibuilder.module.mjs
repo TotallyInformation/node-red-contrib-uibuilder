@@ -1980,7 +1980,7 @@ export const Uib = class Uib {
         // Process msg.dataset
         if (Object.prototype.hasOwnProperty.call(data, 'dataset')) this.setDataset(el, data.dataset)
 
-        // Process content/slot
+        // Process content/slot (with additional optional attributes)
         if (Object.prototype.hasOwnProperty.call(data, 'payload')) {
             // Restore if undefined unless we want to see undefined. Default, if avail, is set above
             if (data.payload === undefined && el?._uib?.showUndefined === false) {
@@ -2216,10 +2216,22 @@ export const Uib = class Uib {
             const val = el.getAttribute('report')
             el._uib.sendReport = ['', 'on', 'true', 'report'].includes(val)
         }
+        // Get a default value from "default" or "data-default" attributes
+        if (el.hasAttribute('default')) {
+            el._uib.default = el.getAttribute('default')
+        } else if (el.hasAttribute('data-default')) {
+            el._uib.default = el.dataset.default
+        } else el._uib.default = undefined
         // Dig for the actual value
         let value = this.getVarNameNestedValue(el?._uib?.uibVarDetails?.fullVarName)
         // If the value is undefined, replace with default if present
-        if (value === undefined && el.dataset.default) value = el.dataset.default
+        if (value === undefined && el._uib?.default !== undefined) {
+            // If default="{something}", treat as a variable
+            if (el._uib.default.startsWith('{')) {
+                el._uib.default = this.get(el._uib.default.replace('{', []).replace('}', ''))
+            }
+            value = el._uib.default
+        }
         // Update the element
         const result = this._processElVarProps(el, value)
         // Report back to Node-RED if requested

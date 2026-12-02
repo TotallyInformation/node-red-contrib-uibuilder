@@ -2194,7 +2194,7 @@
     let pairs = qs.split("&");
     for (let i = 0, l = pairs.length; i < l; i++) {
       let pair = pairs[i].split("=");
-      qry[decodeURIComponent(pair[0])] = decodeURIComponent(pair[1]);
+      qry[decodeURIComponent(pair[0])] = decodeURIComponent(pair.slice(1).join("="));
     }
     return qry;
   }
@@ -8591,7 +8591,7 @@
      * @return {*} Value of variable (might be a nested path value)
      */
     varChange(el, rootValue, from = "") {
-      var _a3, _b;
+      var _a3, _b, _c;
       if (!(el == null ? void 0 : el._uib)) el._uib = {};
       if (el.hasAttribute("filter")) {
         const val = el.getAttribute("filter");
@@ -8611,8 +8611,18 @@
         const val = el.getAttribute("report");
         el._uib.sendReport = ["", "on", "true", "report"].includes(val);
       }
+      if (el.hasAttribute("default")) {
+        el._uib.default = el.getAttribute("default");
+      } else if (el.hasAttribute("data-default")) {
+        el._uib.default = el.dataset.default;
+      } else el._uib.default = void 0;
       let value2 = this.getVarNameNestedValue((_b = (_a3 = el == null ? void 0 : el._uib) == null ? void 0 : _a3.uibVarDetails) == null ? void 0 : _b.fullVarName);
-      if (value2 === void 0 && el.dataset.default) value2 = el.dataset.default;
+      if (value2 === void 0 && ((_c = el._uib) == null ? void 0 : _c.default) !== void 0) {
+        if (el._uib.default.startsWith("{")) {
+          el._uib.default = this.get(el._uib.default.replace("{", []).replace("}", ""));
+        }
+        value2 = el._uib.default;
+      }
       const result = this._processElVarProps(el, value2);
       if (el._uib.sendReport === true && result === true) this.send({
         topic: el._uib.uibVarDetails.fullVarName,
