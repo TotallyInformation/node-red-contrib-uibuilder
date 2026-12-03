@@ -5582,13 +5582,13 @@
     }
     /** Remove any existing watchers */
     _removeWatchers() {
-      var _a3;
-      if (this._uib.varWatch) {
+      var _a3, _b;
+      if ((_a3 = this._uib) == null ? void 0 : _a3.varWatch) {
         this.uibuilder.cancelChange(this._uib.varWatchName, this._uib.varWatch);
         this._uib.varWatch = void 0;
         this._uib.varWatchName = void 0;
       }
-      if ((_a3 = this._uib) == null ? void 0 : _a3.topicWatchName) {
+      if ((_b = this._uib) == null ? void 0 : _b.topicWatchName) {
         this.uibuilder.cancelTopic(this._uib.topicWatchName, this._uib.topicWatch);
         this._uib.varWatch = null;
         this._uib.varWatchName = null;
@@ -8405,7 +8405,8 @@
         log("error", "uibuilder:_processVarProps", "el is not an HTML element, cannot continue")();
         return false;
       }
-      if ((el == null ? void 0 : el._uib) && !((_a3 = el == null ? void 0 : el._uib) == null ? void 0 : _a3.showUndefined)) el._uib.showUndefined = false;
+      if (!(el == null ? void 0 : el._uib)) el._uib = {};
+      if (!((_a3 = el._uib) == null ? void 0 : _a3.showUndefined)) el._uib.showUndefined = false;
       let payload;
       if (this.isPrimitive(data)) {
         payload = data;
@@ -8419,7 +8420,7 @@
         } else payload = data.payload;
       }
       if (payload === void 0 && el._uib.showUndefined === false && el._uib.default !== void 0) payload = el._uib.default;
-      payload = this.applyFilterFn(el == null ? void 0 : el._uib, payload);
+      payload = this.applyFilterFn(el._uib, payload);
       let attributes = null;
       if (data == null ? void 0 : data.attributes) attributes = data.attributes;
       let dataset = null;
@@ -8441,14 +8442,14 @@
       if (attributes !== null) this.setAttributes(el, attributes);
       if (dataset !== null) this.setDataset(el, dataset);
       if (payload !== null) {
-        if (payload === void 0 && ((_g = el == null ? void 0 : el._uib) == null ? void 0 : _g.showUndefined) === false) {
+        if (payload === void 0 && ((_g = el._uib) == null ? void 0 : _g.showUndefined) === false) {
           if ("originalSlot" in el._uib) this.replaceSlot(el, el._uib.originalSlot);
           return true;
         }
         if (el.hasAttribute("content")) {
           el.setAttribute("content", "".concat(before).concat(payload).concat(after));
         } else {
-          const outputType = (_i = (_h = el == null ? void 0 : el._uib) == null ? void 0 : _h.outputType) != null ? _i : "html";
+          const outputType = (_i = (_h = el._uib) == null ? void 0 : _h.outputType) != null ? _i : "html";
           let out = "";
           switch (outputType) {
             case "markdown": {
@@ -8627,7 +8628,7 @@
       } else if (el.hasAttribute("data-default")) {
         el._uib.default = el.dataset.default;
       } else el._uib.default = void 0;
-      const value2 = ((_b = (_a3 = el == null ? void 0 : el._uib) == null ? void 0 : _a3.uibVarDetails) == null ? void 0 : _b.hasSubPath) ? this.getVarNameNestedValue((_d = (_c = el == null ? void 0 : el._uib) == null ? void 0 : _c.uibVarDetails) == null ? void 0 : _d.fullVarName) : rootValue;
+      const value2 = ((_b = (_a3 = el._uib) == null ? void 0 : _a3.uibVarDetails) == null ? void 0 : _b.hasSubPath) ? this.getVarNameNestedValue((_d = (_c = el._uib) == null ? void 0 : _c.uibVarDetails) == null ? void 0 : _d.fullVarName) : rootValue;
       const result = this._processElVarProps(el, value2);
       if (el._uib.sendReport === true && result === true) this.send({
         topic: el._uib.uibVarDetails.fullVarName,

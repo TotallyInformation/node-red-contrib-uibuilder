@@ -281,7 +281,7 @@ class UibVar extends TiBaseComponent {
     /** Remove any existing watchers */
     _removeWatchers() {
         // Stop any previous variable watch settings
-        if (this._uib.varWatch) {
+        if (this._uib?.varWatch) {
             this.uibuilder.cancelChange(this._uib.varWatchName, this._uib.varWatch)
             this._uib.varWatch = undefined
             this._uib.varWatchName = undefined

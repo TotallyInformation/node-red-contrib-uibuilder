@@ -6,7 +6,7 @@ import { context } from 'esbuild'
 import { bundleAsync } from 'lightningcss'
 import { fileURLToPath } from 'node:url'
 import { dirname, join, isAbsolute, resolve } from 'node:path'
-import { copyFile, mkdir, readFile, writeFile } from 'node:fs/promises'
+import { copyFile, readFile, writeFile } from 'node:fs/promises'
 import { watch as fsWatch } from 'node:fs'
 import { createRequire } from 'node:module'
 
@@ -74,7 +74,7 @@ async function buildCss() {
         console.log(' ')
     }
     // await mkdir(dirname(CSS_OUT), { recursive: true })
-    await writeFile(CSS_OUT, result.code)
+    await writeFile(CSS_OUT, result.code ?? '')
     console.log(`built ${CSS_OUT} (${(result.code.length / 1024).toFixed(1)} KB, ${deps.size} files)`)
     await copyCssTo(CSS_OUT, CSS_DEST)
     cssDeps = deps; // only replaced on success, so a typo mid-edit keeps the old watch list

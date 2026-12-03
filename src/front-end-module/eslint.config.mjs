@@ -5,7 +5,7 @@
 import { defineConfig } from 'eslint/config'
 import globals from 'globals'
 import pluginPromise from 'eslint-plugin-promise' // https://www.npmjs.com/package/eslint-plugin-promise
-import pluginSecurity from 'eslint-plugin-security' // https://www.npmjs.com/package/eslint-plugin-security, node.js only
+// import pluginSecurity from 'eslint-plugin-security' // https://www.npmjs.com/package/eslint-plugin-security, node.js only
 import stylistic from '@stylistic/eslint-plugin' // https://eslint.style
 import js from '@eslint/js'
 import { importX } from 'eslint-plugin-import-x' // https://www.npmjs.com/package/eslint-plugin-import

@@ -1968,9 +1968,10 @@ export const Uib = class Uib {
             log('error', 'uibuilder:_processVarProps', 'el is not an HTML element, cannot continue')()
             return false
         }
+        if (!el?._uib) el._uib = {}
 
         // Don't show undefined unless wanted
-        if (el?._uib && !el?._uib?.showUndefined) el._uib.showUndefined = false
+        if (!el._uib?.showUndefined) el._uib.showUndefined = false
 
         // What is the actual payload?
         let payload
@@ -1988,7 +1989,7 @@ export const Uib = class Uib {
         // If undefined, do we need to show the default?
         if (payload === undefined && el._uib.showUndefined === false && el._uib.default !== undefined) payload = el._uib.default
         // Apply filter to payload
-        payload = this.applyFilterFn(el?._uib, payload)
+        payload = this.applyFilterFn(el._uib, payload)
 
         // Attributes?
         let attributes = null
@@ -2025,7 +2026,7 @@ export const Uib = class Uib {
         // Process content/slot (with additional optional attributes)
         if (payload !== null) {
             // Restore if undefined unless we want to see undefined. Default, if avail, is set above
-            if (payload === undefined && el?._uib?.showUndefined === false) {
+            if (payload === undefined && el._uib?.showUndefined === false) {
                 // Put back the original slot content
                 if ('originalSlot' in el._uib) this.replaceSlot(el, el._uib.originalSlot)
                 return true
@@ -2035,7 +2036,7 @@ export const Uib = class Uib {
                 el.setAttribute('content', `${before}${payload}${after}`)
             } else {
                 // Apply the correct output type (defaults to HTML)
-                const outputType = el?._uib?.outputType ?? 'html'
+                const outputType = el._uib?.outputType ?? 'html'
                 let out = ''
                 switch (outputType) {
                     case 'markdown': {
@@ -2259,8 +2260,8 @@ export const Uib = class Uib {
             el._uib.default = el.dataset.default
         } else el._uib.default = undefined
         // Dig for the actual value
-        const value = el?._uib?.uibVarDetails?.hasSubPath
-            ? this.getVarNameNestedValue(el?._uib?.uibVarDetails?.fullVarName) // returns undefined if not existing
+        const value = el._uib?.uibVarDetails?.hasSubPath
+            ? this.getVarNameNestedValue(el._uib?.uibVarDetails?.fullVarName) // returns undefined if not existing
             : rootValue
         // Update the element
         const result = this._processElVarProps(el, value)
