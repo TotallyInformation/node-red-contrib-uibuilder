@@ -1,5 +1,4 @@
-/**
- * Custom variables plugin for markdown-it
+/** Custom variables plugin for markdown-it
  * Processes {{varname [arg1=value1, arg2=value2]}}
  *
  * Standard arguments recognised by the default handler in customNode.js:
@@ -11,8 +10,8 @@
  * When `before` / `after` are supplied they are also set as `data-before` / `data-after`
  * attributes on the rendered `<fm-var>` element, mirroring the `<uib-var>` component behaviour.
  * @param {object} md - markdown-it instance
- * @param {function} handler - Function to handle variables
- * @returns {void}
+ * @param {Function} handler - Function to handle variables
+ * @return {void}
  */
 function fmVariablesPlugin(md, handler) {
     // Regular expression to match variables
@@ -24,14 +23,14 @@ function fmVariablesPlugin(md, handler) {
      * Values may be double-quoted, single-quoted, or unquoted.
      * Quoted values may contain spaces and HTML.
      * @param {string} argsStr - Arguments string, e.g. `before="<b>Title</b>: " after=" end"` or `key=val, key2=val2`
-     * @returns {object} Parsed arguments as key-value pairs
+     * @return {object} Parsed arguments as key-value pairs
      */
     function parseArgs(argsStr) {
         if (!argsStr || !argsStr.trim()) return {}
 
         const args = {}
         // key=value where value is: double-quoted, single-quoted, or an unquoted non-whitespace token
-        const re = /(\w+)=(?:"([^"]*)"|'([^']*)'|(\S+))/g // eslint-disable-line security/detect-unsafe-regex
+        const re = /(\w+)=(?:"([^"]*)"|'([^']*)'|(\S+))/g
         let match
         while ((match = re.exec(argsStr)) !== null) {
             // groups: 1=key, 2=double-quoted, 3=single-quoted, 4=unquoted
@@ -44,7 +43,7 @@ function fmVariablesPlugin(md, handler) {
     /** Inline rule to process variables
      * @param {object} state - Current state
      * @param {boolean} silent - Silent mode flag
-     * @returns {boolean} Success status
+     * @return {boolean} Success status
      */
     function fmVariablesRule(state, silent) {
         const start = state.pos
@@ -105,7 +104,7 @@ function fmVariablesPlugin(md, handler) {
      * @param {object} options - Options
      * @param {object} env - Environment
      * @param {object} self - Renderer instance
-     * @returns {string} Rendered HTML
+     * @return {string} Rendered HTML
      */
     function renderFmVariables(tokens, idx, options, env, self) {
         const token = tokens[idx]
@@ -117,12 +116,12 @@ function fmVariablesPlugin(md, handler) {
                 return handler(args, env)
             } catch (err) {
                 console.error(`Error executing variable handler '${args.varName}': ${err.message}`, err)
-                return `<fm-var class="fm-${args.varName} variable-error" data-fmvar="${args.varName}">Error in variable: ${args.varName}</fm-var><p>${err.message}</p>`
+                return `<uib-var variable="${args.varName}" class="fm-${args.varName} variable-error">Error in variable: ${args.varName}</uib-var><p>${err.message}</p>`
             }
         }
 
         // No handler found, return as-is or error
-        return `<fm-var class="fm-${args.varName} variable-unknown" data-fmvar="${args.varName}">Unknown variable: ${args.varName}</fm-var>`
+        return `<uib-var variable="args.varName" class="fm-${args.varName} variable-unknown">Unknown variable: ${args.varName}</uib-var>`
     }
 
     // Register the inline rule
