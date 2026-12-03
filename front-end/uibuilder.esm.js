@@ -670,9 +670,9 @@ var Ui = (_a = class {
    * @param {HTMLElement} [context] Optional. The context to search within. Defaults to the document. Must be a DOM element.
    * @return {HTMLElement|string|Array|null} Selected HTML DOM element, innerText, innerHTML, attribute list or null
    */
-  $(cssSelector, output, context) {
+  $(cssSelector, output2, context) {
     if (!context) context = _a.doc;
-    if (!output) output = "el";
+    if (!output2) output2 = "el";
     if (!context || !context.nodeType) {
       _a.log(1, "Uib:$", "Invalid context element. Must be a valid HTML element.", context)();
       return null;
@@ -691,7 +691,7 @@ var Ui = (_a = class {
     }
     let out;
     try {
-      switch (output.toLowerCase()) {
+      switch (output2.toLowerCase()) {
         case "text": {
           out = el.innerText;
           break;
@@ -715,7 +715,7 @@ var Ui = (_a = class {
       }
     } catch (e) {
       out = el;
-      _a.log(1, "Uib:$", 'Could not process output type "'.concat(output, '" for CSS selector ').concat(cssSelector, ", returned the DOM element. ").concat(e.message), e)();
+      _a.log(1, "Uib:$", 'Could not process output type "'.concat(output2, '" for CSS selector ').concat(cssSelector, ", returned the DOM element. ").concat(e.message), e)();
     }
     return out;
   }
@@ -936,7 +936,6 @@ var Ui = (_a = class {
     _a.log("trace", "Ui:include:".concat(type), txtReturn)();
     return txtReturn;
   }
-  // ---- End of include() ---- //
   /** Attach a new remote script to the end of HEAD synchronously
    * NOTE: It takes too long for most scripts to finish loading
    *       so this is pretty useless to work with the dynamic UI features directly.
@@ -1014,7 +1013,6 @@ var Ui = (_a = class {
       _a.log("warn", "Ui:loadui:catch", "Error. ", err)();
     });
   }
-  // --- end of loadui
   /** ! NOT COMPLETE Move an element from one position to another
    * @param {object} opts Options
    * @param {string} opts.sourceSelector Required, CSS Selector that identifies the element to be moved
@@ -1101,7 +1099,6 @@ var Ui = (_a = class {
     }
     return thisOut;
   }
-  // --- end of nodeGet --- //
   /** Show a browser notification if possible. Returns a promise
    * Config can be a simple string, a Node-RED msg (topic as title, payload as body)
    * or a Notifications API options object + config.title string.
@@ -1730,6 +1727,7 @@ var Ui = (_a = class {
     tbodyEl.deleteRow(rowIndex);
   }
   // #endregion --- table handling ---
+  // #endregion ---- External Methods ----
 }, /** Reference to DOM window - must be passed in the constructor
  * Allows for use of this library/class with `jsdom` in Node.JS as well as the browser.
  * @type {Window}
@@ -7114,6 +7112,8 @@ var Uib = (_a2 = class {
     __publicField(this, "urlHash", location.hash);
     // HTTP Headers on initial load - contain useful uibuilder info
     __publicField(this, "httpHeaders", {});
+    // Array of Markdown-IT plugins to use (NB: Has to be set by user, no defaults)
+    __publicField(this, "ui_md_plugins", []);
     // #endregion ---- ----
     // TODO Move to proper getters/setters
     // #region Externally Writable (via .set method, read via .get method)
@@ -7717,9 +7717,9 @@ var Uib = (_a2 = class {
   hasUibRouter() {
     return !!this.uibrouterinstance;
   }
-  /** Check if something is an object
+  /** Check if something is an object and not null
    * @param {*} value value to check
-   * @return {boolean} True if an object
+   * @return {boolean} True if an object & not null
    */
   isObject(value2) {
     return typeof value2 === "object" && value2 !== null;
@@ -8333,17 +8333,18 @@ var Uib = (_a2 = class {
    */
   applyFilterFn(_uib, value2) {
     if (!_uib) return;
-    if (_uib == null ? void 0 : _uib.filterName) {
+    if (_uib == null ? void 0 : _uib.filter) {
       _uib.filterArgs = [];
       try {
-        _uib.filterName = _uib.filterName.slice(0, 127);
+        _uib.filterName = _uib.filter.slice(0, 127);
       } catch (e) {
         log("error", "uibuilder:applyFilterFn", e, _uib)();
+        return value2;
       }
       const f = _uib == null ? void 0 : _uib.filterName.replace(/\s/g, "").match(/([a-zA-Z_$][a-zA-Z_$0-9.-]+)(\((.*)\))?/);
       if (!f) {
         console.warn('\u26A0\uFE0F [uib-var] Filter function "'.concat(value2, '" invalid. Cannot process.'));
-        return;
+        return value2;
       }
       _uib.filterName = f[1];
       if (f[3]) {
@@ -8380,9 +8381,11 @@ var Uib = (_a2 = class {
           value2 = Reflect.apply(fnToCall, value2 != null ? value2 : fnToCall, argList);
         } catch (err) {
           log("warn", "uibuilder:applyFilterFn", '"'.concat(_uib.filterName, '" could not be executed or it raised an unrecoverable error'))();
+          return value2;
         }
       } else {
         log("warn", "uibuilder:applyFilterFn", '"'.concat(_uib.filterName, '" ').concat(typeof fnToCall === "object" ? "is an object not a function" : "not found"))();
+        return value2;
       }
     }
     return value2;
@@ -8401,56 +8404,70 @@ var Uib = (_a2 = class {
       return false;
     }
     if ((el == null ? void 0 : el._uib) && !((_a3 = el == null ? void 0 : el._uib) == null ? void 0 : _a3.showUndefined)) el._uib.showUndefined = false;
+    let payload;
     if (this.isPrimitive(data)) {
-      if (this.isElCheckable(el) && data !== void 0 && data !== null) {
-        data = { attributes: { checked: this.applyFilterFn(el == null ? void 0 : el._uib, data) } };
-      } else if (this.isElFormControl(el) && data !== void 0 && data !== null) {
-        data = { attributes: { value: this.applyFilterFn(el == null ? void 0 : el._uib, data) } };
-      } else {
-        data = { payload: data };
-      }
+      if (el._uib.showUndefined === false && el._uib.default !== void 0) payload = el._uib.default;
+      else payload = data;
     } else {
-      if (Array.isArray(data)) data = { payload: data };
-      else if (this.isObject(data) && !data.payload) data = { payload: data };
+      if (Array.isArray(data)) payload = data;
+      else if (this.isObject(data)) {
+        if ("checked" in data) payload = data.checked;
+        else if ("value" in data) payload = data.value;
+        else if (!data.payload) payload = data;
+        else payload = data.payload;
+      } else payload = data.payload;
+    }
+    payload = this.applyFilterFn(el == null ? void 0 : el._uib, payload);
+    let attributes = null;
+    if (data == null ? void 0 : data.attributes) attributes = data.attributes;
+    let dataset = null;
+    if (data == null ? void 0 : data.dataset) dataset = data.dataset;
+    if (this.isElCheckable(el)) {
+      if (attributes === null) attributes = {};
+      attributes.checked = payload;
+      payload = null;
+    } else if (this.isElFormControl(el) && el.nodeName !== "BUTTON") {
+      if (attributes === null) attributes = {};
+      attributes.value = payload;
+      payload = null;
     }
     const before = (_c = (_b = el == null ? void 0 : el.dataset) == null ? void 0 : _b.before) != null ? _c : "";
     const after = (_e = (_d = el == null ? void 0 : el.dataset) == null ? void 0 : _d.after) != null ? _e : "";
     if ((el == null ? void 0 : el.type) && ((_f = data == null ? void 0 : data.attributes) == null ? void 0 : _f.value) && (before || after)) {
       data.attributes.value = "".concat(before).concat(data.attributes.value).concat(after);
     }
-    if (Object.prototype.hasOwnProperty.call(data, "attributes")) this.setAttributes(el, data.attributes);
-    if (Object.prototype.hasOwnProperty.call(data, "dataset")) this.setDataset(el, data.dataset);
-    if (Object.prototype.hasOwnProperty.call(data, "payload")) {
-      if (data.payload === void 0 && ((_g = el == null ? void 0 : el._uib) == null ? void 0 : _g.showUndefined) === false) {
+    if (attributes !== null) this.setAttributes(el, attributes);
+    if (dataset !== null) this.setDataset(el, dataset);
+    if (payload !== null) {
+      if (payload === void 0 && ((_g = el == null ? void 0 : el._uib) == null ? void 0 : _g.showUndefined) === false) {
         if ("originalSlot" in el._uib) this.replaceSlot(el, el._uib.originalSlot);
         return true;
       }
       if (el.hasAttribute("content")) {
-        el.setAttribute("content", "".concat(before).concat(data.payload).concat(after));
+        el.setAttribute("content", "".concat(before).concat(payload).concat(after));
       } else {
         const outputType = (_i = (_h = el == null ? void 0 : el._uib) == null ? void 0 : _h.outputType) != null ? _i : "html";
-        let output = this.applyFilterFn(el == null ? void 0 : el._uib, data.payload);
         let out = "";
         switch (outputType) {
           case "markdown": {
-            out = this.convertMarkdown("".concat(before).concat(output).concat(after));
+            out = this.convertMarkdown("".concat(before).concat(payload).concat(after));
             break;
           }
           case "json":
           case "object": {
-            out = "".concat(before, '<pre class="syntax-highlight">').concat(this.syntaxHighlight(output), "</pre>").concat(after);
+            out = "".concat(before, '<pre class="syntax-highlight">').concat(this.syntaxHighlight(payload), "</pre>").concat(after);
             break;
           }
           case "table": {
-            if (!output) out = "[undefined]";
-            out = "".concat(before).concat(this.buildHtmlTable(output).outerHTML).concat(after);
+            if (!payload) out = "[undefined]";
+            out = "".concat(before).concat(this.buildHtmlTable(payload).outerHTML).concat(after);
             break;
           }
           case "array":
           case "list": {
-            if (!Array.isArray(output)) output = [output];
+            if (!Array.isArray(payload)) payload = [payload];
             out = "".concat(before, "<ul>");
-            output.forEach((li) => {
+            payload.forEach((li) => {
               out += "<li>".concat(li, "</li>");
             });
             out += "</ul>".concat(after);
@@ -8459,19 +8476,19 @@ var Uib = (_a2 = class {
           case "text":
           case "plain": {
             const div = document.createElement("div");
-            div.innerHTML = "".concat(before).concat(output).concat(after);
+            div.innerHTML = "".concat(before).concat(payload).concat(after);
             out = div.textContent;
             break;
           }
           case "html":
           default: {
-            if (this.isObject(output) || Array.isArray(output)) {
+            if (this.isObject(payload) || Array.isArray(payload)) {
               try {
                 output = JSON.stringify(output);
               } catch (e) {
               }
             }
-            out = "".concat(before).concat(output).concat(after);
+            out = "".concat(before).concat(payload).concat(after);
             break;
           }
         }
@@ -8504,13 +8521,7 @@ var Uib = (_a2 = class {
     el._uib.topicWatchName = topic;
     el._uib.topicWatch = this.onTopic(topic, (msg) => {
       msg._uib_processed_by = "_processUibTopic";
-      const result = this._processElVarProps(el, msg);
-      if (el._uib.sendReport === true && result === true) this.send({
-        topic: el._uib.uibVarDetails.fullVarName,
-        payload: msg.payload,
-        source: el.localName,
-        id: el.id
-      });
+      this.varChange(el, msg, "_processElUibTopic");
     });
   }
   /** split a variable name into sub-paths. e.g. a.b = [a,b], a['b'] = [a,b]
@@ -8589,13 +8600,12 @@ var Uib = (_a2 = class {
    * @return {*} Value of variable (might be a nested path value)
    */
   varChange(el, rootValue, from = "") {
-    var _a3, _b, _c;
+    var _a3, _b, _c, _d;
     if (!(el == null ? void 0 : el._uib)) el._uib = {};
     if (el.hasAttribute("filter")) {
       const val = el.getAttribute("filter");
-      el._uib.filterArgs = [];
-      if (!val) el._uib.filterName = void 0;
-      el._uib.filterName = val;
+      if (!val) el._uib.filter = void 0;
+      el._uib.filter = val;
     }
     if (el.hasAttribute("output")) {
       const val = el.getAttribute("output");
@@ -8614,13 +8624,7 @@ var Uib = (_a2 = class {
     } else if (el.hasAttribute("data-default")) {
       el._uib.default = el.dataset.default;
     } else el._uib.default = void 0;
-    let value2 = this.getVarNameNestedValue((_b = (_a3 = el == null ? void 0 : el._uib) == null ? void 0 : _a3.uibVarDetails) == null ? void 0 : _b.fullVarName);
-    if (value2 === void 0 && ((_c = el._uib) == null ? void 0 : _c.default) !== void 0) {
-      if (el._uib.default.startsWith("{")) {
-        el._uib.default = this.get(el._uib.default.replace("{", []).replace("}", ""));
-      }
-      value2 = el._uib.default;
-    }
+    const value2 = ((_b = (_a3 = el == null ? void 0 : el._uib) == null ? void 0 : _a3.uibVarDetails) == null ? void 0 : _b.hasSubPath) ? this.getVarNameNestedValue((_d = (_c = el == null ? void 0 : el._uib) == null ? void 0 : _c.uibVarDetails) == null ? void 0 : _d.fullVarName) : rootValue;
     const result = this._processElVarProps(el, value2);
     if (el._uib.sendReport === true && result === true) this.send({
       topic: el._uib.uibVarDetails.fullVarName,
@@ -9287,7 +9291,6 @@ var Uib = (_a2 = class {
       }
     }
   }
-  // -- End of websocket receive CONTROL msg from Node-RED -- //
   /** Do we want to process something? Check pageName, clientId, tabId. Defaults to yes.
    * @param {*} obj Either a msg._ui or msg._uib object to check
    * @return {boolean} True if we should process the inbound _ui/_uib msg, false if not.
@@ -9377,7 +9380,7 @@ var Uib = (_a2 = class {
     if (!Object.prototype.hasOwnProperty.call(msgToSend, "topic")) {
       if (this.topic !== void 0 && this.topic !== "") msgToSend.topic = this.topic;
       else {
-        if (Object.prototype.hasOwnProperty.call(this, "msg") && this.msg !== null && Object.prototype.hasOwnProperty.call(this.msg, "topic")) {
+        if (Object.prototype.hasOwnProperty.call(this, "msg") && this.msg !== null && Object.prototype.hasOwn(this.msg, "topic")) {
           msgToSend.topic = this.msg.topic;
         }
       }
@@ -9397,7 +9400,6 @@ var Uib = (_a2 = class {
     log("trace", "Uib:_send", " Channel '".concat(channel, "'. Sending msg #").concat(numMsgs), msgToSend)();
     this._socket.emit(channel, msgToSend);
   }
-  // --- End of Send Msg Fn --- //
   /** Callback handler for messages from Node-RED
    * NOTE: `this` is the class here rather the `socket` as would be normal since we bind the correct `this` in the call.
    *       Use this._socket if needing reference to the socket.
@@ -9421,7 +9423,6 @@ var Uib = (_a2 = class {
     }
     log("log", "Uib:ioSetup:stdMsgFromServer", "Channel '".concat(this._ioChannels.server, "'. Received msg #").concat(this.msgsReceived, "."), receivedMsg)();
   }
-  // -- End of websocket receive DATA msg from Node-RED -- //
   /** Process msg._uib.command - Remember to update #extCommands with new allowed commands
    * @param {object} msg Msg from Node-RED containing a msg._uib object
    * @private
@@ -9551,7 +9552,6 @@ var Uib = (_a2 = class {
       }
     }
   }
-  // --- end of _uibCommand ---
   /** Send a message to Node-RED and return a promise that resolves when a matching response is received.
    * The response must have the same msg.topic and msg._uib.correlationId to match.
    * @param {object} msg The message to send to Node-RED

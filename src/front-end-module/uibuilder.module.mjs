@@ -150,7 +150,9 @@ function log() {
     return Function.prototype.bind.call(
         console[log.LOG_STYLES[strLevel].console],
         console,
-        `%c${log.LOG_STYLES[strLevel].pre}${strLevel}%c [${head}]`, `${log.LOG_STYLES.level} ${log.LOG_STYLES[strLevel].css}`, `${log.LOG_STYLES.head} ${log.LOG_STYLES[strLevel].txtCss}`,
+        `%c${log.LOG_STYLES[strLevel].pre}${strLevel}%c [${head}]`,
+        `${log.LOG_STYLES.level} ${log.LOG_STYLES[strLevel].css}`,
+        `${log.LOG_STYLES.head} ${log.LOG_STYLES[strLevel].txtCss}`,
         ...args
     )
 }
@@ -235,7 +237,7 @@ if (ll === undefined) {
 if (ll !== undefined) {
     ll = Number(ll)
     if (isNaN(ll)) {
-        console.warn( `[Uib:constructor] Cannot set logLevel to "${scriptElement?.getAttribute('logLevel')}". Defaults to 0 (error).`)
+        console.warn(`[Uib:constructor] Cannot set logLevel to "${scriptElement?.getAttribute('logLevel')}". Defaults to 0 (error).`)
         log.default = 0
     } else log.default = ll
 }
@@ -373,9 +375,21 @@ export const Uib = class Uib {
     // #headerWorker = uibHeaderWorker
     // Externally accessible command functions (NB: Case must match) - remember to update _uibCommand for new commands
     #extCommands = [
-        'elementExists', 'get', 'getManagedVarList', 'getWatchedVars', 'htmlSend', 'include',
-        'navigate', 'scrollTo', 'set', 'showMsg', 'showStatus', 'showOverlay',
-        'uiGet', 'uiWatch', 'watchUrlHash',
+        'elementExists',
+        'get',
+        'getManagedVarList',
+        'getWatchedVars',
+        'htmlSend',
+        'include',
+        'navigate',
+        'scrollTo',
+        'set',
+        'showMsg',
+        'showStatus',
+        'showOverlay',
+        'uiGet',
+        'uiWatch',
+        'watchUrlHash',
     ]
     /** @type {Object<string, string>} Managed uibuilder variables */
     #managedVars = {}
@@ -470,6 +484,8 @@ export const Uib = class Uib {
     urlHash = location.hash
     // HTTP Headers on initial load - contain useful uibuilder info
     httpHeaders = {}
+    // Array of Markdown-IT plugins to use (NB: Has to be set by user, no defaults)
+    ui_md_plugins = []
     // #endregion ---- ----
     // TODO Move to proper getters/setters
     // #region Externally Writable (via .set method, read via .get method)
@@ -612,7 +628,7 @@ export const Uib = class Uib {
         if (prop === 'msg' && val && val?._from !== 'server') {
             if (!val?._from) val._from = 'local'
             this._dispatchCustomEvent('uibuilder:stdMsgReceived', val)
-            if ( val.topic ) this._dispatchCustomEvent(`uibuilder:msg:topic:${val.topic}`, val)
+            if (val.topic) this._dispatchCustomEvent(`uibuilder:msg:topic:${val.topic}`, val)
         }
 
         // And return the (root) value for good measure
@@ -1093,9 +1109,9 @@ export const Uib = class Uib {
         return !!this.uibrouterinstance
     }
 
-    /** Check if something is an object
+    /** Check if something is an object and not null
      * @param {*} value value to check
-     * @return {boolean} True if an object
+     * @return {boolean} True if an object & not null
      */
     isObject(value) {
         return typeof value === 'object' && value !== null
@@ -1158,7 +1174,7 @@ export const Uib = class Uib {
             property = 'payload'
         }
         let out = {}
-        if ( thing !== null && thing.constructor.name === 'Object' ) {
+        if (thing !== null && thing.constructor.name === 'Object') {
             out = thing
         } else if (thing !== null) {
             out[property] = thing
@@ -1863,19 +1879,21 @@ export const Uib = class Uib {
      */
     applyFilterFn(_uib, value) {
         if (!_uib) return
-        if (_uib?.filterName) {
+        if (_uib?.filter) {
             _uib.filterArgs = []
             // Filter the input - at least limit the length of the attr
             try {
-                _uib.filterName = _uib.filterName.slice(0, 127)
+                _uib.filterName = _uib.filter.slice(0, 127)
             } catch (e) {
+                // If the filter is too long, just return the value
                 log('error', 'uibuilder:applyFilterFn', e, _uib)()
+                return value
             }
             // Remove spaces and then separate fn name from potential extra arguments
             const f = _uib?.filterName.replace(/\s/g, '').match(/([a-zA-Z_$][a-zA-Z_$0-9.-]+)(\((.*)\))?/)
             if (!f) {
                 console.warn(`⚠️ [uib-var] Filter function "${value}" invalid. Cannot process.`)
-                return
+                return value
             }
             // Fn name
             _uib.filterName = f[1]
@@ -1916,7 +1934,7 @@ export const Uib = class Uib {
             // If not found, search uibuilder scope next
             if (!fnToCall) fnToCall = this[splitFilter[0]]
             // Make sure we got an actual function
-            if (fnToCall && typeof fnToCall !== 'function' ) fnToCall = undefined
+            if (fnToCall && typeof fnToCall !== 'function') fnToCall = undefined
             if (fnToCall) {
                 // prefix args with value if present
                 const argList = value === undefined ? [..._uib.filterArgs] : [value, ..._uib.filterArgs]
@@ -1924,9 +1942,11 @@ export const Uib = class Uib {
                     value = Reflect.apply(fnToCall, value ?? fnToCall, argList)
                 } catch (err) {
                     log('warn', 'uibuilder:applyFilterFn', `"${_uib.filterName}" could not be executed or it raised an unrecoverable error`)()
+                    return value
                 }
             } else {
                 log('warn', 'uibuilder:applyFilterFn', `"${_uib.filterName}" ${typeof fnToCall === 'object' ? 'is an object not a function' : 'not found'}`)()
+                return value
             }
         }
 
@@ -1948,24 +1968,46 @@ export const Uib = class Uib {
             log('error', 'uibuilder:_processVarProps', 'el is not an HTML element, cannot continue')()
             return false
         }
+
         // Don't show undefined unless wanted
         if (el?._uib && !el?._uib?.showUndefined) el._uib.showUndefined = false
 
-        // if data is a primative (string, etc), assume that should be the payload
-        // Unless the el is an input, in that case, set the appropriate attributes instead
+        // What is the actual payload?
+        let payload
         if (this.isPrimitive(data)) {
-            if (this.isElCheckable(el) && data !== undefined && data !== null) {
-                data = { attributes: { checked: this.applyFilterFn(el?._uib, data), }, }
-            } else if (this.isElFormControl(el) && data !== undefined && data !== null) {
-                data = { attributes: { value: this.applyFilterFn(el?._uib, data), }, }
-            } else {
-                data = { payload: data, }
-            }
+            // If undefined, do we need to show the default?
+            if (el._uib.showUndefined === false && el._uib.default !== undefined) payload = el._uib.default
+            else payload = data
         } else {
-            if (Array.isArray(data)) data = { payload: data, }
-            else if (this.isObject(data) && !data.payload) data = { payload: data, }
+            if (Array.isArray(data)) payload = data
+            else if (this.isObject(data)) {
+                if ('checked' in data) payload = data.checked
+                else if ('value' in data) payload = data.value
+                else if (!data.payload) payload = data
+                else payload = data.payload
+            } else payload = data.payload
         }
-        // NB: If data is an object, any slot content HAS to be in data.payload
+        // Apply filter to payload
+        payload = this.applyFilterFn(el?._uib, payload)
+
+        // Attributes?
+        let attributes = null
+        if (data?.attributes) attributes = data.attributes
+
+        // Dataset?
+        let dataset = null
+        if (data?.dataset) dataset = data.dataset
+
+        // If the el is an input, we need to set atttribute not payload (slot) unless is is a button element
+        if (this.isElCheckable(el)) {
+            if (attributes === null) attributes = {}
+            attributes.checked = payload
+            payload = null
+        } else if (this.isElFormControl(el) && el.nodeName !== 'BUTTON') {
+            if (attributes === null) attributes = {}
+            attributes.value = payload
+            payload = null
+        }
 
         const before = el?.dataset?.before ?? ''
         const after = el?.dataset?.after ?? ''
@@ -1976,49 +2018,48 @@ export const Uib = class Uib {
         }
 
         // Process msg.attributes
-        if (Object.prototype.hasOwnProperty.call(data, 'attributes')) this.setAttributes(el, data.attributes)
+        if (attributes !== null) this.setAttributes(el, attributes)
         // Process msg.dataset
-        if (Object.prototype.hasOwnProperty.call(data, 'dataset')) this.setDataset(el, data.dataset)
+        if (dataset !== null) this.setDataset(el, dataset)
 
         // Process content/slot (with additional optional attributes)
-        if (Object.prototype.hasOwnProperty.call(data, 'payload')) {
+        if (payload !== null) {
             // Restore if undefined unless we want to see undefined. Default, if avail, is set above
-            if (data.payload === undefined && el?._uib?.showUndefined === false) {
+            if (payload === undefined && el?._uib?.showUndefined === false) {
                 // Put back the original slot content
                 if ('originalSlot' in el._uib) this.replaceSlot(el, el._uib.originalSlot)
                 return true
             }
             // If el has a `content` attrib, we must apply as text not html
             if (el.hasAttribute('content')) {
-                el.setAttribute('content', `${before}${data.payload}${after}`)
+                el.setAttribute('content', `${before}${payload}${after}`)
             } else {
                 // Apply the correct output type (defaults to HTML)
                 const outputType = el?._uib?.outputType ?? 'html'
-                let output = this.applyFilterFn(el?._uib, data.payload)
                 let out = ''
                 switch (outputType) {
                     case 'markdown': {
-                        out = this.convertMarkdown(`${before}${output}${after}`)
+                        out = this.convertMarkdown(`${before}${payload}${after}`)
                         break
                     }
 
                     case 'json':
                     case 'object': {
-                        out = `${before}<pre class="syntax-highlight">${this.syntaxHighlight(output)}</pre>${after}`
+                        out = `${before}<pre class="syntax-highlight">${this.syntaxHighlight(payload)}</pre>${after}`
                         break
                     }
 
                     case 'table': {
-                        if (!output) out = '[undefined]'
-                        out = `${before}${this.buildHtmlTable(output).outerHTML}${after}`
+                        if (!payload) out = '[undefined]'
+                        out = `${before}${this.buildHtmlTable(payload).outerHTML}${after}`
                         break
                     }
 
                     case 'array':
                     case 'list': {
-                        if (!Array.isArray(output)) output = [output]
+                        if (!Array.isArray(payload)) payload = [payload]
                         out = `${before}<ul>`
-                        output.forEach( (li) => {
+                        payload.forEach( (li) => {
                             out += `<li>${li}</li>`
                         })
                         out += `</ul>${after}`
@@ -2029,19 +2070,19 @@ export const Uib = class Uib {
                     case 'plain': {
                         // get the plain text version of the value by using DOM conversion
                         const div = document.createElement('div')
-                        div.innerHTML = `${before}${output}${after}`
+                        div.innerHTML = `${before}${payload}${after}`
                         out = div.textContent
                         break
                     }
 
                     case 'html':
                     default: {
-                        if (this.isObject(output) || Array.isArray(output)) {
+                        if (this.isObject(payload) || Array.isArray(payload)) {
                             try {
                                 output = JSON.stringify(output)
                             } catch (e) {}
                         }
-                        out = `${before}${output}${after}`
+                        out = `${before}${payload}${after}`
                         break
                     }
                 }
@@ -2082,14 +2123,9 @@ export const Uib = class Uib {
         // When the root property changes, resolve the full nested path to get the value
         el._uib.topicWatch = this.onTopic(topic, (msg) => {
             msg._uib_processed_by = '_processUibTopic' // record that this has already been processed
-            const result = this._processElVarProps(el, msg)
-            // Report back to Node-RED if requested
-            if (el._uib.sendReport === true && result === true) this.send({
-                topic: el._uib.uibVarDetails.fullVarName,
-                payload: msg.payload,
-                source: el.localName,
-                id: el.id,
-            })
+            // const result = this._processElVarProps(el, msg)
+            this.varChange(el, msg, '_processElUibTopic')
+            // NB: varChange does the report back to Node-RED if requested
         })
     }
 
@@ -2194,12 +2230,10 @@ export const Uib = class Uib {
         // Set the filter fn if `filter` attribute is set
         if (el.hasAttribute('filter')) {
             const val = el.getAttribute('filter')
-            el._uib.filterArgs = []
-
             // Handle empty filter
-            if (!val) el._uib.filterName = undefined
-
-            el._uib.filterName = val
+            if (!val) el._uib.filter = undefined
+            el._uib.filter = val
+            // NB: filter actual name and args are set in applyFilterFn
         }
         // Set the output type if `output` attribute is set
         if (el.hasAttribute('output')) {
@@ -2223,15 +2257,9 @@ export const Uib = class Uib {
             el._uib.default = el.dataset.default
         } else el._uib.default = undefined
         // Dig for the actual value
-        let value = this.getVarNameNestedValue(el?._uib?.uibVarDetails?.fullVarName)
-        // If the value is undefined, replace with default if present
-        if (value === undefined && el._uib?.default !== undefined) {
-            // If default="{something}", treat as a variable
-            if (el._uib.default.startsWith('{')) {
-                el._uib.default = this.get(el._uib.default.replace('{', []).replace('}', ''))
-            }
-            value = el._uib.default
-        }
+        const value = el?._uib?.uibVarDetails?.hasSubPath
+            ? this.getVarNameNestedValue(el?._uib?.uibVarDetails?.fullVarName) // returns undefined if not existing
+            : rootValue
         // Update the element
         const result = this._processElVarProps(el, value)
         // Report back to Node-RED if requested
@@ -2422,7 +2450,7 @@ export const Uib = class Uib {
 
         if (startStop === true) {
             // Create an observer instance
-            this.#uiObservers[cssSelector] = new MutationObserver( function( mutationList /* , observer */ ) {
+            this.#uiObservers[cssSelector] = new MutationObserver( function(mutationList /* , observer */) {
                 const out = []
 
                 mutationList.forEach( (mu) => {
@@ -2446,7 +2474,7 @@ export const Uib = class Uib {
                         })
                     }
 
-                    if ( mu.type === 'attributes' ) {
+                    if (mu.type === 'attributes') {
                         oMu.attributeName = mu.attributeName
                         // @ts-ignore
                         oMu.newValue = mu.target.attributes[mu.attributeName].value
@@ -2622,10 +2650,12 @@ export const Uib = class Uib {
         const ignoreAttribs = ['class', 'id', 'name']
         let attribs
         try {
-            attribs = Object.assign({},
-                ...Array.from(el.attributes,
-                    ( { name, value, } ) => {
-                        if ( !ignoreAttribs.includes(name) ) {
+            attribs = Object.assign(
+                {},
+                ...Array.from(
+                    el.attributes,
+                    ({ name, value, }) => {
+                        if (!ignoreAttribs.includes(name)) {
                             return ({ [name]: value, })
                         }
                         return undefined
@@ -2833,7 +2863,7 @@ export const Uib = class Uib {
      * @return {boolean} New state
      */
     showMsg(showHide, parent = 'body') {
-        if ( showHide === undefined ) showHide = !this.#isShowMsg
+        if (showHide === undefined) showHide = !this.#isShowMsg
         this.#isShowMsg = showHide
         let slot = 'Waiting for a message from Node-RED'
 
@@ -2841,7 +2871,7 @@ export const Uib = class Uib {
             slot = this.syntaxHighlight(this.msg)
         }
 
-        if ( showHide === false ) {
+        if (showHide === false) {
             _ui._uiRemove( {
                 components: [
                     '#uib_last_msg_wrap',
@@ -2904,10 +2934,10 @@ export const Uib = class Uib {
      * @return {boolean} New state
      */
     showStatus(showHide, parent = 'body') {
-        if ( showHide === undefined ) showHide = !this.#isShowStatus
+        if (showHide === undefined) showHide = !this.#isShowStatus
         this.#isShowStatus = showHide
 
-        if ( showHide === false ) {
+        if (showHide === false) {
             _ui._uiRemove( {
                 components: [
                     '#uib_status',
@@ -3054,7 +3084,7 @@ export const Uib = class Uib {
                 log('trace', `Uib:ioSetup:${this._ioChannels.control}`, 'Received "client connect" from server', receivedCtrlMsg)()
                 log('log', `Uib:ioSetup:${this._ioChannels.control}`, `✅ Server connected. Version: ${receivedCtrlMsg.version}\nServer time: ${receivedCtrlMsg.serverTimestamp}, Sever time offset: ${this.serverTimeOffset} hours. Max msg size: ${receivedCtrlMsg.maxHttpBufferSize}`)()
 
-                if ( !Uib._meta.version.startsWith(receivedCtrlMsg.version.split('-')[0]) ) {
+                if (!Uib._meta.version.startsWith(receivedCtrlMsg.version.split('-')[0])) {
                     log('warn', `Uib:ioSetup:${this._ioChannels.control}`, `Server version (${receivedCtrlMsg.version}) not the same as the client version (${Uib._meta.version})`)()
                 }
 
@@ -3084,8 +3114,8 @@ export const Uib = class Uib {
                 log('trace', `uibuilder:ioSetup:${this._ioChannels.control}`, `Received ${receivedCtrlMsg.uibuilderCtrl} from server`)
                 // Anything else to do for other control msgs?
             }
-        } // ---- End of process control msg types ---- //
-    } // -- End of websocket receive CONTROL msg from Node-RED -- //
+        }
+    }
 
     /** Do we want to process something? Check pageName, clientId, tabId. Defaults to yes.
      * @param {*} obj Either a msg._ui or msg._uib object to check
@@ -3125,7 +3155,7 @@ export const Uib = class Uib {
         this._dispatchCustomEvent('uibuilder:stdMsgReceived', msg)
 
         // Topic
-        if ( msg.topic ) this._dispatchCustomEvent(`uibuilder:msg:topic:${msg.topic}`, msg)
+        if (msg.topic) this._dispatchCustomEvent(`uibuilder:msg:topic:${msg.topic}`, msg)
 
         // Check whether the msg has already been processed - if so, we don't need to process again
         if (msg._uib_processed_by) return
@@ -3154,18 +3184,18 @@ export const Uib = class Uib {
             }
 
             // Better to request via msg._ui - these are for backwards compatibility
-            if ( msg._uib.componentRef === 'globalNotification' ) {
+            if (msg._uib.componentRef === 'globalNotification') {
                 msg._uib_processed_by = '_msgRcvdEvents - globalNotification'
                 _ui.showDialog('notify', msg._uib.options, msg)
             }
-            if ( msg._uib.componentRef === 'globalAlert' ) {
+            if (msg._uib.componentRef === 'globalAlert') {
                 msg._uib_processed_by = '_msgRcvdEvents - globalAlert'
                 _ui.showDialog('alert', msg._uib.options, msg)
             }
         }
 
         // Handle msg._ui requests
-        if ( msg._ui ) {
+        if (msg._ui) {
             // Don't process if the inbound msg is not for us
             if (!this._forThis(msg._ui)) return
 
@@ -3214,12 +3244,12 @@ export const Uib = class Uib {
         if (originator !== '') Object.assign(msgToSend, { _uib: { originator: originator, }, })
 
         // If the msg does not have a topic - see if we want to add one
-        if ( !Object.prototype.hasOwnProperty.call(msgToSend, 'topic') ) {
+        if (!Object.prototype.hasOwnProperty.call(msgToSend, 'topic')) {
             // From the default (`uibuilder.set('topic', 'some topic')`)
             if (this.topic !== undefined && this.topic !== '') msgToSend.topic = this.topic
             else {
                 // Did the last inbound msg have a topic?
-                if ( Object.prototype.hasOwnProperty.call(this, 'msg') && this.msg !== null && Object.prototype.hasOwnProperty.call(this.msg, 'topic') ) {
+                if (Object.prototype.hasOwnProperty.call(this, 'msg') && this.msg !== null && Object.prototype.hasOwn(this.msg, 'topic')) {
                     msgToSend.topic = this.msg.topic
                 }
             }
@@ -3250,7 +3280,7 @@ export const Uib = class Uib {
         log('trace', 'Uib:_send', ` Channel '${channel}'. Sending msg #${numMsgs}`, msgToSend)()
 
         this._socket.emit(channel, msgToSend)
-    } // --- End of Send Msg Fn --- //
+    }
 
     /** Callback handler for messages from Node-RED
      * NOTE: `this` is the class here rather the `socket` as would be normal since we bind the correct `this` in the call.
@@ -3287,14 +3317,14 @@ export const Uib = class Uib {
         this._msgRcvdEvents(receivedMsg)
 
         // Save the msg for further processing
-        if ( !('_ui' in receivedMsg && !('payload' in receivedMsg)) ) {
+        if (!('_ui' in receivedMsg && !('payload' in receivedMsg))) {
             this.set('msg', receivedMsg)
         }
 
         log('log', 'Uib:ioSetup:stdMsgFromServer', `Channel '${this._ioChannels.server}'. Received msg #${this.msgsReceived}.`, receivedMsg)()
 
         // ! NOTE: Don't try to handle specialist messages here. See _msgRcvdEvents.
-    } // -- End of websocket receive DATA msg from Node-RED -- //
+    }
 
     /** Process msg._uib.command - Remember to update #extCommands with new allowed commands
      * @param {object} msg Msg from Node-RED containing a msg._uib object
@@ -3448,7 +3478,7 @@ export const Uib = class Uib {
                 this.send(msg)
             }
         }
-    } // --- end of _uibCommand ---
+    }
 
     /** Send a message to Node-RED and return a promise that resolves when a matching response is received.
      * The response must have the same msg.topic and msg._uib.correlationId to match.
@@ -3611,12 +3641,12 @@ export const Uib = class Uib {
      */
     eventSend(domevent, originator = '') {
         // @ts-ignore Handle case where vue messes up `this`
-        if ( this.$attrs ) {
-            log('error', 'Uib:eventSend', '`this` has been usurped by VueJS. Make sure that you wrap the call in a function: `doEvent: function (event) { uibuilder.eventSend(event) },`' )()
+        if (this.$attrs) {
+            log('error', 'Uib:eventSend', '`this` has been usurped by VueJS. Make sure that you wrap the call in a function: `doEvent: function (event) { uibuilder.eventSend(event) },`')()
             return
         }
         if (!domevent && !event) {
-            log('warn', 'Uib:eventSend', 'Neither the domevent nor the hidden event properties are set. You probably called this function directly rather than applying to an on click event.' )()
+            log('warn', 'Uib:eventSend', 'Neither the domevent nor the hidden event properties are set. You probably called this function directly rather than applying to an on click event.')()
             return
         }
         // Handle no argument, e.g. <button onClick="uibuilder.eventSend()"> - event is a hidden variable when fn used in addEventListener
@@ -3645,7 +3675,7 @@ export const Uib = class Uib {
 
         // If target is embedded in a form, include ALL the form data in the output
         let formDetails
-        if ( target.form ) {
+        if (target.form) {
             formDetails = {
                 id: this.returnElementId(target.form),
                 valid: target.form.checkValidity(),
@@ -3693,7 +3723,7 @@ export const Uib = class Uib {
 
         // Handle Notification events
         let nprops
-        if ( Object.prototype.toString.call(target) === '[object Notification]') {
+        if (Object.prototype.toString.call(target) === '[object Notification]') {
             // Fixed payload for convenience
             payload = `notification-${target.userAction}`
             // Capture the notification properties
@@ -3777,7 +3807,7 @@ export const Uib = class Uib {
      * @param {*} msg Message to send
      */
     sendRoom(room, msg) {
-        this._socket.emit('uib-room-send', room, msg )
+        this._socket.emit('uib-room-send', room, msg)
     }
 
     joinRoom(room) {
@@ -3958,7 +3988,7 @@ export const Uib = class Uib {
      * @private
      */
     _checkConnect(delay, factor, depth = 1) {
-        if ( navigator.onLine === false ) return // Don't bother if we know we are offline
+        if (navigator.onLine === false) return // Don't bother if we know we are offline
 
         if (!delay) delay = this.retryMs
         if (!factor) factor = this.retryFactor
@@ -4118,7 +4148,7 @@ export const Uib = class Uib {
 
         // Socket.io connection error - probably the wrong ioPath - or client is offline
         this._socket.on('connect_error', (err) => {
-            if ( navigator.onLine === false ) return // Don't bother with an error if we know we are offline
+            if (navigator.onLine === false) return // Don't bother with an error if we know we are offline
             if (!err.message.startsWith('xhr poll error')) {
                 log('error', 'Uib:ioSetup:connect_error', `❌ Socket.IO Connect Error. Reason: ${err.message}`, err)()
             }
@@ -4405,7 +4435,7 @@ export const Uib = class Uib {
         perf.set('start starting', performance.now())
 
         // Cancel the msg event handler if already present
-        if ( this.#MsgHandler ) this.cancelChange('msg', this.#MsgHandler)
+        if (this.#MsgHandler) this.cancelChange('msg', this.#MsgHandler)
 
         if (this.started === true) {
             log('log', 'Uib:start', 'Start function already called. Resetting Socket.IO and msg handler.')()
@@ -4448,8 +4478,8 @@ export const Uib = class Uib {
 
         // Work out pageName
         this.set('pageName', window.location.pathname.replace(`${this.ioNamespace}/`, ''))
-        if ( this.pageName.endsWith('/') ) this.set('pageName', `${this.pageName}index.html`)
-        if ( this.pageName === '' ) this.set('pageName', 'index.html')
+        if (this.pageName.endsWith('/')) this.set('pageName', `${this.pageName}index.html`)
+        if (this.pageName === '') this.set('pageName', 'index.html')
 
         // Delay DOM monitoring by 5ms which is enough for a following script to set some values
         // but not enough to be visible
@@ -4490,7 +4520,7 @@ export const Uib = class Uib {
         // Start up (or restart) Socket.IO connections and listeners. Returns false if io not found
         this.set('started', this._ioSetup())
 
-        if ( this.started === true ) {
+        if (this.started === true) {
             log('trace', 'Uib:start', 'Socket.IO client library loaded.')()
         } else {
             log('error', 'Uib:start', 'ERROR: Socket.IO client library NOT LOADED.')()
