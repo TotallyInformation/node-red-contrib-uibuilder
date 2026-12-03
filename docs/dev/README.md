@@ -70,7 +70,7 @@ Additionally, the following are provided by workspace private packages - these a
   * **lightningcss** - to do CSS builds
   * **mermaid** - Supporting Mermaid diagrams
   * **PrismJS** - Supporting highlighting of code blocks
-  * Several of my own plugins are also provided: 
+  * Several of my own plugins are also provided:
     * `mermaidPlugin` - Mermaid code blocks
     * `collapsibleHeadings` - Makes main text collapsible around headings
     * `uibTips` - rotating callout blocks containing short UIBUILDER hints and tips
