@@ -1,10 +1,10 @@
 /* eslint-disable jsdoc/valid-types */
 /* eslint-disable jsdoc/no-undefined-types */
-// @ts-nocheck
 /* eslint-disable no-irregular-whitespace */
+// @ts-nocheck
 /** Define typedefs for linting and JSDoc/ts checks - does not actually contain live code
  *
- * Copyright (c) 2017-2025 Julian Knight (Totally Information)
+ * Copyright (c) 2017-2026 Julian Knight (Totally Information)
  * https://it.knightnet.org.uk, https://github.com/TotallyInformation/node-red-contrib-uibuilder
  *
  * Licensed under the Apache License, Version 2.0 (the 'License');
