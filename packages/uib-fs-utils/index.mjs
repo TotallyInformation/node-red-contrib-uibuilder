@@ -1,6 +1,4 @@
-import { createRequire } from 'module';
-const require = createRequire(import.meta.url);
-
+/** @file Bundled Markdown utilities for uibuilder (ESM) - includes marked and front-matter */
 var __create = Object.create;
 var __defProp = Object.defineProperty;
 var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -14,7 +12,11 @@ var __require = /* @__PURE__ */ ((x) => typeof require !== "undefined" ? require
   throw Error('Dynamic require of "' + x + '" is not supported');
 });
 var __commonJS = (cb, mod) => function __require2() {
-  return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  try {
+    return mod || (0, cb[__getOwnPropNames(cb)[0]])((mod = { exports: {} }).exports, mod), mod.exports;
+  } catch (e) {
+    throw mod = 0, e;
+  }
 };
 var __copyProps = (to, from, except, desc) => {
   if (from && typeof from === "object" || typeof from === "function") {
@@ -33,9 +35,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
   mod
 ));
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/utils/array.js
+// ../../node_modules/fast-glob/out/utils/array.js
 var require_array = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/utils/array.js"(exports) {
+  "../../node_modules/fast-glob/out/utils/array.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.splitWhen = exports.flatten = void 0;
@@ -60,9 +62,9 @@ var require_array = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/utils/errno.js
+// ../../node_modules/fast-glob/out/utils/errno.js
 var require_errno = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/utils/errno.js"(exports) {
+  "../../node_modules/fast-glob/out/utils/errno.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.isEnoentCodeError = void 0;
@@ -73,9 +75,9 @@ var require_errno = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/utils/fs.js
+// ../../node_modules/fast-glob/out/utils/fs.js
 var require_fs = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/utils/fs.js"(exports) {
+  "../../node_modules/fast-glob/out/utils/fs.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createDirentFromStats = void 0;
@@ -98,9 +100,9 @@ var require_fs = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/utils/path.js
+// ../../node_modules/fast-glob/out/utils/path.js
 var require_path = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/utils/path.js"(exports) {
+  "../../node_modules/fast-glob/out/utils/path.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.convertPosixPathToPattern = exports.convertWindowsPathToPattern = exports.convertPathToPattern = exports.escapePosixPath = exports.escapeWindowsPath = exports.escape = exports.removeLeadingDotSegment = exports.makeAbsolute = exports.unixify = void 0;
@@ -151,9 +153,9 @@ var require_path = __commonJS({
   }
 });
 
-// node_modules/is-extglob/index.js
+// ../../node_modules/is-extglob/index.js
 var require_is_extglob = __commonJS({
-  "node_modules/is-extglob/index.js"(exports, module) {
+  "../../node_modules/is-extglob/index.js"(exports, module) {
     module.exports = function isExtglob(str) {
       if (typeof str !== "string" || str === "") {
         return false;
@@ -168,9 +170,9 @@ var require_is_extglob = __commonJS({
   }
 });
 
-// node_modules/is-glob/index.js
+// ../../node_modules/is-glob/index.js
 var require_is_glob = __commonJS({
-  "node_modules/is-glob/index.js"(exports, module) {
+  "../../node_modules/is-glob/index.js"(exports, module) {
     var isExtglob = require_is_extglob();
     var chars = { "{": "}", "(": ")", "[": "]" };
     var strictCheck = function(str) {
@@ -299,9 +301,9 @@ var require_is_glob = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/glob-parent/index.js
+// ../../node_modules/fast-glob/node_modules/glob-parent/index.js
 var require_glob_parent = __commonJS({
-  "packages/uib-fs-utils/node_modules/glob-parent/index.js"(exports, module) {
+  "../../node_modules/fast-glob/node_modules/glob-parent/index.js"(exports, module) {
     "use strict";
     var isGlob = require_is_glob();
     var pathPosixDirname = __require("path").posix.dirname;
@@ -328,9 +330,9 @@ var require_glob_parent = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/braces/lib/utils.js
+// ../../node_modules/braces/lib/utils.js
 var require_utils = __commonJS({
-  "packages/uib-fs-utils/node_modules/braces/lib/utils.js"(exports) {
+  "../../node_modules/braces/lib/utils.js"(exports) {
     "use strict";
     exports.isInteger = (num) => {
       if (typeof num === "number") {
@@ -410,9 +412,9 @@ var require_utils = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/braces/lib/stringify.js
+// ../../node_modules/braces/lib/stringify.js
 var require_stringify = __commonJS({
-  "packages/uib-fs-utils/node_modules/braces/lib/stringify.js"(exports, module) {
+  "../../node_modules/braces/lib/stringify.js"(exports, module) {
     "use strict";
     var utils = require_utils();
     module.exports = (ast, options = {}) => {
@@ -441,9 +443,9 @@ var require_stringify = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/is-number/index.js
+// ../../node_modules/is-number/index.js
 var require_is_number = __commonJS({
-  "packages/uib-fs-utils/node_modules/is-number/index.js"(exports, module) {
+  "../../node_modules/is-number/index.js"(exports, module) {
     "use strict";
     module.exports = function(num) {
       if (typeof num === "number") {
@@ -457,9 +459,9 @@ var require_is_number = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/to-regex-range/index.js
+// ../../node_modules/to-regex-range/index.js
 var require_to_regex_range = __commonJS({
-  "packages/uib-fs-utils/node_modules/to-regex-range/index.js"(exports, module) {
+  "../../node_modules/to-regex-range/index.js"(exports, module) {
     "use strict";
     var isNumber = require_is_number();
     var toRegexRange = (min, max, options) => {
@@ -668,9 +670,9 @@ var require_to_regex_range = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fill-range/index.js
+// ../../node_modules/fill-range/index.js
 var require_fill_range = __commonJS({
-  "packages/uib-fs-utils/node_modules/fill-range/index.js"(exports, module) {
+  "../../node_modules/fill-range/index.js"(exports, module) {
     "use strict";
     var util = __require("util");
     var toRegexRange = require_to_regex_range();
@@ -862,9 +864,9 @@ var require_fill_range = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/braces/lib/compile.js
+// ../../node_modules/braces/lib/compile.js
 var require_compile = __commonJS({
-  "packages/uib-fs-utils/node_modules/braces/lib/compile.js"(exports, module) {
+  "../../node_modules/braces/lib/compile.js"(exports, module) {
     "use strict";
     var fill = require_fill_range();
     var utils = require_utils();
@@ -914,9 +916,9 @@ var require_compile = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/braces/lib/expand.js
+// ../../node_modules/braces/lib/expand.js
 var require_expand = __commonJS({
-  "packages/uib-fs-utils/node_modules/braces/lib/expand.js"(exports, module) {
+  "../../node_modules/braces/lib/expand.js"(exports, module) {
     "use strict";
     var fill = require_fill_range();
     var stringify = require_stringify();
@@ -1008,9 +1010,9 @@ var require_expand = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/braces/lib/constants.js
+// ../../node_modules/braces/lib/constants.js
 var require_constants = __commonJS({
-  "packages/uib-fs-utils/node_modules/braces/lib/constants.js"(exports, module) {
+  "../../node_modules/braces/lib/constants.js"(exports, module) {
     "use strict";
     module.exports = {
       MAX_LENGTH: 1e4,
@@ -1109,9 +1111,9 @@ var require_constants = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/braces/lib/parse.js
+// ../../node_modules/braces/lib/parse.js
 var require_parse = __commonJS({
-  "packages/uib-fs-utils/node_modules/braces/lib/parse.js"(exports, module) {
+  "../../node_modules/braces/lib/parse.js"(exports, module) {
     "use strict";
     var stringify = require_stringify();
     var {
@@ -1347,9 +1349,9 @@ var require_parse = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/braces/index.js
+// ../../node_modules/braces/index.js
 var require_braces = __commonJS({
-  "packages/uib-fs-utils/node_modules/braces/index.js"(exports, module) {
+  "../../node_modules/braces/index.js"(exports, module) {
     "use strict";
     var stringify = require_stringify();
     var compile = require_compile();
@@ -1410,9 +1412,9 @@ var require_braces = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/picomatch/lib/constants.js
+// ../../node_modules/micromatch/node_modules/picomatch/lib/constants.js
 var require_constants2 = __commonJS({
-  "packages/uib-fs-utils/node_modules/picomatch/lib/constants.js"(exports, module) {
+  "../../node_modules/micromatch/node_modules/picomatch/lib/constants.js"(exports, module) {
     "use strict";
     var path = __require("path");
     var WIN_SLASH = "\\\\/";
@@ -1611,9 +1613,9 @@ var require_constants2 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/picomatch/lib/utils.js
+// ../../node_modules/micromatch/node_modules/picomatch/lib/utils.js
 var require_utils2 = __commonJS({
-  "packages/uib-fs-utils/node_modules/picomatch/lib/utils.js"(exports) {
+  "../../node_modules/micromatch/node_modules/picomatch/lib/utils.js"(exports) {
     "use strict";
     var path = __require("path");
     var win32 = process.platform === "win32";
@@ -1672,9 +1674,9 @@ var require_utils2 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/picomatch/lib/scan.js
+// ../../node_modules/micromatch/node_modules/picomatch/lib/scan.js
 var require_scan = __commonJS({
-  "packages/uib-fs-utils/node_modules/picomatch/lib/scan.js"(exports, module) {
+  "../../node_modules/micromatch/node_modules/picomatch/lib/scan.js"(exports, module) {
     "use strict";
     var utils = require_utils2();
     var {
@@ -2002,9 +2004,9 @@ var require_scan = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/picomatch/lib/parse.js
+// ../../node_modules/micromatch/node_modules/picomatch/lib/parse.js
 var require_parse2 = __commonJS({
-  "packages/uib-fs-utils/node_modules/picomatch/lib/parse.js"(exports, module) {
+  "../../node_modules/micromatch/node_modules/picomatch/lib/parse.js"(exports, module) {
     "use strict";
     var constants = require_constants2();
     var utils = require_utils2();
@@ -3004,9 +3006,9 @@ var require_parse2 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/picomatch/lib/picomatch.js
+// ../../node_modules/micromatch/node_modules/picomatch/lib/picomatch.js
 var require_picomatch = __commonJS({
-  "packages/uib-fs-utils/node_modules/picomatch/lib/picomatch.js"(exports, module) {
+  "../../node_modules/micromatch/node_modules/picomatch/lib/picomatch.js"(exports, module) {
     "use strict";
     var path = __require("path");
     var scan = require_scan();
@@ -3145,17 +3147,17 @@ var require_picomatch = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/picomatch/index.js
+// ../../node_modules/micromatch/node_modules/picomatch/index.js
 var require_picomatch2 = __commonJS({
-  "packages/uib-fs-utils/node_modules/picomatch/index.js"(exports, module) {
+  "../../node_modules/micromatch/node_modules/picomatch/index.js"(exports, module) {
     "use strict";
     module.exports = require_picomatch();
   }
 });
 
-// packages/uib-fs-utils/node_modules/micromatch/index.js
+// ../../node_modules/micromatch/index.js
 var require_micromatch = __commonJS({
-  "packages/uib-fs-utils/node_modules/micromatch/index.js"(exports, module) {
+  "../../node_modules/micromatch/index.js"(exports, module) {
     "use strict";
     var util = __require("util");
     var braces = require_braces();
@@ -3314,9 +3316,9 @@ var require_micromatch = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/utils/pattern.js
+// ../../node_modules/fast-glob/out/utils/pattern.js
 var require_pattern = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/utils/pattern.js"(exports) {
+  "../../node_modules/fast-glob/out/utils/pattern.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.isAbsolute = exports.partitionAbsoluteAndRelative = exports.removeDuplicateSlashes = exports.matchAny = exports.convertPatternsToRe = exports.makeRe = exports.getPatternParts = exports.expandBraceExpansion = exports.expandPatternsWithBraceExpansion = exports.isAffectDepthOfReadingPattern = exports.endsWithSlashGlobStar = exports.hasGlobStar = exports.getBaseDirectory = exports.isPatternRelatedToParentDirectory = exports.getPatternsOutsideCurrentDirectory = exports.getPatternsInsideCurrentDirectory = exports.getPositivePatterns = exports.getNegativePatterns = exports.isPositivePattern = exports.isNegativePattern = exports.convertToNegativePattern = exports.convertToPositivePattern = exports.isDynamicPattern = exports.isStaticPattern = void 0;
@@ -3479,9 +3481,9 @@ var require_pattern = __commonJS({
   }
 });
 
-// node_modules/merge2/index.js
+// ../../node_modules/merge2/index.js
 var require_merge2 = __commonJS({
-  "node_modules/merge2/index.js"(exports, module) {
+  "../../node_modules/merge2/index.js"(exports, module) {
     "use strict";
     var Stream = __require("stream");
     var PassThrough = Stream.PassThrough;
@@ -3598,9 +3600,9 @@ var require_merge2 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/utils/stream.js
+// ../../node_modules/fast-glob/out/utils/stream.js
 var require_stream = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/utils/stream.js"(exports) {
+  "../../node_modules/fast-glob/out/utils/stream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.merge = void 0;
@@ -3621,9 +3623,9 @@ var require_stream = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/utils/string.js
+// ../../node_modules/fast-glob/out/utils/string.js
 var require_string = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/utils/string.js"(exports) {
+  "../../node_modules/fast-glob/out/utils/string.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.isEmpty = exports.isString = void 0;
@@ -3638,9 +3640,9 @@ var require_string = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/utils/index.js
+// ../../node_modules/fast-glob/out/utils/index.js
 var require_utils3 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/utils/index.js"(exports) {
+  "../../node_modules/fast-glob/out/utils/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.string = exports.stream = exports.pattern = exports.path = exports.fs = exports.errno = exports.array = void 0;
@@ -3661,9 +3663,9 @@ var require_utils3 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/managers/tasks.js
+// ../../node_modules/fast-glob/out/managers/tasks.js
 var require_tasks = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/managers/tasks.js"(exports) {
+  "../../node_modules/fast-glob/out/managers/tasks.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.convertPatternGroupToTask = exports.convertPatternGroupsToTasks = exports.groupPatternsByBaseDirectory = exports.getNegativePatternsAsPositive = exports.getPositivePatterns = exports.convertPatternsToTasks = exports.generate = void 0;
@@ -3757,9 +3759,9 @@ var require_tasks = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/providers/async.js
+// ../../node_modules/@nodelib/fs.stat/out/providers/async.js
 var require_async = __commonJS({
-  "node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/providers/async.js"(exports) {
+  "../../node_modules/@nodelib/fs.stat/out/providers/async.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.read = void 0;
@@ -3799,9 +3801,9 @@ var require_async = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/providers/sync.js
+// ../../node_modules/@nodelib/fs.stat/out/providers/sync.js
 var require_sync = __commonJS({
-  "node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/providers/sync.js"(exports) {
+  "../../node_modules/@nodelib/fs.stat/out/providers/sync.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.read = void 0;
@@ -3827,9 +3829,9 @@ var require_sync = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/adapters/fs.js
+// ../../node_modules/@nodelib/fs.stat/out/adapters/fs.js
 var require_fs2 = __commonJS({
-  "node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/adapters/fs.js"(exports) {
+  "../../node_modules/@nodelib/fs.stat/out/adapters/fs.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createFileSystemAdapter = exports.FILE_SYSTEM_ADAPTER = void 0;
@@ -3850,9 +3852,9 @@ var require_fs2 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/settings.js
+// ../../node_modules/@nodelib/fs.stat/out/settings.js
 var require_settings = __commonJS({
-  "node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/settings.js"(exports) {
+  "../../node_modules/@nodelib/fs.stat/out/settings.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var fs = require_fs2();
@@ -3872,9 +3874,9 @@ var require_settings = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/index.js
+// ../../node_modules/@nodelib/fs.stat/out/index.js
 var require_out = __commonJS({
-  "node_modules/@nodelib/fs.scandir/node_modules/@nodelib/fs.stat/out/index.js"(exports) {
+  "../../node_modules/@nodelib/fs.stat/out/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.statSync = exports.stat = exports.Settings = void 0;
@@ -3904,9 +3906,9 @@ var require_out = __commonJS({
   }
 });
 
-// node_modules/queue-microtask/index.js
+// ../../node_modules/queue-microtask/index.js
 var require_queue_microtask = __commonJS({
-  "node_modules/queue-microtask/index.js"(exports, module) {
+  "../../node_modules/queue-microtask/index.js"(exports, module) {
     var promise;
     module.exports = typeof queueMicrotask === "function" ? queueMicrotask.bind(typeof window !== "undefined" ? window : global) : (cb) => (promise || (promise = Promise.resolve())).then(cb).catch((err) => setTimeout(() => {
       throw err;
@@ -3914,9 +3916,9 @@ var require_queue_microtask = __commonJS({
   }
 });
 
-// node_modules/run-parallel/index.js
+// ../../node_modules/run-parallel/index.js
 var require_run_parallel = __commonJS({
-  "node_modules/run-parallel/index.js"(exports, module) {
+  "../../node_modules/run-parallel/index.js"(exports, module) {
     module.exports = runParallel;
     var queueMicrotask2 = require_queue_microtask();
     function runParallel(tasks, cb) {
@@ -3964,9 +3966,9 @@ var require_run_parallel = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/out/constants.js
+// ../../node_modules/@nodelib/fs.scandir/out/constants.js
 var require_constants3 = __commonJS({
-  "node_modules/@nodelib/fs.scandir/out/constants.js"(exports) {
+  "../../node_modules/@nodelib/fs.scandir/out/constants.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.IS_SUPPORT_READDIR_WITH_FILE_TYPES = void 0;
@@ -3984,9 +3986,9 @@ var require_constants3 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/out/utils/fs.js
+// ../../node_modules/@nodelib/fs.scandir/out/utils/fs.js
 var require_fs3 = __commonJS({
-  "node_modules/@nodelib/fs.scandir/out/utils/fs.js"(exports) {
+  "../../node_modules/@nodelib/fs.scandir/out/utils/fs.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createDirentFromStats = void 0;
@@ -4009,9 +4011,9 @@ var require_fs3 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/out/utils/index.js
+// ../../node_modules/@nodelib/fs.scandir/out/utils/index.js
 var require_utils4 = __commonJS({
-  "node_modules/@nodelib/fs.scandir/out/utils/index.js"(exports) {
+  "../../node_modules/@nodelib/fs.scandir/out/utils/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.fs = void 0;
@@ -4020,9 +4022,9 @@ var require_utils4 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/out/providers/common.js
+// ../../node_modules/@nodelib/fs.scandir/out/providers/common.js
 var require_common = __commonJS({
-  "node_modules/@nodelib/fs.scandir/out/providers/common.js"(exports) {
+  "../../node_modules/@nodelib/fs.scandir/out/providers/common.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.joinPathSegments = void 0;
@@ -4036,9 +4038,9 @@ var require_common = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/out/providers/async.js
+// ../../node_modules/@nodelib/fs.scandir/out/providers/async.js
 var require_async2 = __commonJS({
-  "node_modules/@nodelib/fs.scandir/out/providers/async.js"(exports) {
+  "../../node_modules/@nodelib/fs.scandir/out/providers/async.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.readdir = exports.readdirWithFileTypes = exports.read = void 0;
@@ -4146,9 +4148,9 @@ var require_async2 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/out/providers/sync.js
+// ../../node_modules/@nodelib/fs.scandir/out/providers/sync.js
 var require_sync2 = __commonJS({
-  "node_modules/@nodelib/fs.scandir/out/providers/sync.js"(exports) {
+  "../../node_modules/@nodelib/fs.scandir/out/providers/sync.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.readdir = exports.readdirWithFileTypes = exports.read = void 0;
@@ -4205,9 +4207,9 @@ var require_sync2 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/out/adapters/fs.js
+// ../../node_modules/@nodelib/fs.scandir/out/adapters/fs.js
 var require_fs4 = __commonJS({
-  "node_modules/@nodelib/fs.scandir/out/adapters/fs.js"(exports) {
+  "../../node_modules/@nodelib/fs.scandir/out/adapters/fs.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.createFileSystemAdapter = exports.FILE_SYSTEM_ADAPTER = void 0;
@@ -4230,9 +4232,9 @@ var require_fs4 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/out/settings.js
+// ../../node_modules/@nodelib/fs.scandir/out/settings.js
 var require_settings2 = __commonJS({
-  "node_modules/@nodelib/fs.scandir/out/settings.js"(exports) {
+  "../../node_modules/@nodelib/fs.scandir/out/settings.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var path = __require("path");
@@ -4260,9 +4262,9 @@ var require_settings2 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.scandir/out/index.js
+// ../../node_modules/@nodelib/fs.scandir/out/index.js
 var require_out2 = __commonJS({
-  "node_modules/@nodelib/fs.scandir/out/index.js"(exports) {
+  "../../node_modules/@nodelib/fs.scandir/out/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Settings = exports.scandirSync = exports.scandir = void 0;
@@ -4292,9 +4294,9 @@ var require_out2 = __commonJS({
   }
 });
 
-// node_modules/reusify/reusify.js
+// ../../node_modules/reusify/reusify.js
 var require_reusify = __commonJS({
-  "node_modules/reusify/reusify.js"(exports, module) {
+  "../../node_modules/reusify/reusify.js"(exports, module) {
     "use strict";
     function reusify(Constructor) {
       var head = new Constructor();
@@ -4323,9 +4325,9 @@ var require_reusify = __commonJS({
   }
 });
 
-// node_modules/fastq/queue.js
+// ../../node_modules/fastq/queue.js
 var require_queue = __commonJS({
-  "node_modules/fastq/queue.js"(exports, module) {
+  "../../node_modules/fastq/queue.js"(exports, module) {
     "use strict";
     var reusify = require_reusify();
     function fastqueue(context, worker, _concurrency) {
@@ -4504,11 +4506,12 @@ var require_queue = __commonJS({
           current.value = null;
           current.callback = noop;
           current.errorHandler = null;
+          current.next = null;
           if (errorHandler2) {
             errorHandler2(new Error("abort"), val);
           }
           callback.call(context2, new Error("abort"));
-          current.release(current);
+          cache.release(current);
           current = next;
         }
         self.drain = noop;
@@ -4607,9 +4610,9 @@ var require_queue = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.walk/out/readers/common.js
+// ../../node_modules/@nodelib/fs.walk/out/readers/common.js
 var require_common2 = __commonJS({
-  "node_modules/@nodelib/fs.walk/out/readers/common.js"(exports) {
+  "../../node_modules/@nodelib/fs.walk/out/readers/common.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.joinPathSegments = exports.replacePathSegmentSeparator = exports.isAppliedFilter = exports.isFatalError = void 0;
@@ -4641,9 +4644,9 @@ var require_common2 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.walk/out/readers/reader.js
+// ../../node_modules/@nodelib/fs.walk/out/readers/reader.js
 var require_reader = __commonJS({
-  "node_modules/@nodelib/fs.walk/out/readers/reader.js"(exports) {
+  "../../node_modules/@nodelib/fs.walk/out/readers/reader.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var common = require_common2();
@@ -4658,9 +4661,9 @@ var require_reader = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.walk/out/readers/async.js
+// ../../node_modules/@nodelib/fs.walk/out/readers/async.js
 var require_async3 = __commonJS({
-  "node_modules/@nodelib/fs.walk/out/readers/async.js"(exports) {
+  "../../node_modules/@nodelib/fs.walk/out/readers/async.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var events_1 = __require("events");
@@ -4761,9 +4764,9 @@ var require_async3 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.walk/out/providers/async.js
+// ../../node_modules/@nodelib/fs.walk/out/providers/async.js
 var require_async4 = __commonJS({
-  "node_modules/@nodelib/fs.walk/out/providers/async.js"(exports) {
+  "../../node_modules/@nodelib/fs.walk/out/providers/async.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var async_1 = require_async3();
@@ -4797,9 +4800,9 @@ var require_async4 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.walk/out/providers/stream.js
+// ../../node_modules/@nodelib/fs.walk/out/providers/stream.js
 var require_stream2 = __commonJS({
-  "node_modules/@nodelib/fs.walk/out/providers/stream.js"(exports) {
+  "../../node_modules/@nodelib/fs.walk/out/providers/stream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var stream_1 = __require("stream");
@@ -4838,9 +4841,9 @@ var require_stream2 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.walk/out/readers/sync.js
+// ../../node_modules/@nodelib/fs.walk/out/readers/sync.js
 var require_sync3 = __commonJS({
-  "node_modules/@nodelib/fs.walk/out/readers/sync.js"(exports) {
+  "../../node_modules/@nodelib/fs.walk/out/readers/sync.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var fsScandir = require_out2();
@@ -4902,9 +4905,9 @@ var require_sync3 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.walk/out/providers/sync.js
+// ../../node_modules/@nodelib/fs.walk/out/providers/sync.js
 var require_sync4 = __commonJS({
-  "node_modules/@nodelib/fs.walk/out/providers/sync.js"(exports) {
+  "../../node_modules/@nodelib/fs.walk/out/providers/sync.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var sync_1 = require_sync3();
@@ -4922,9 +4925,9 @@ var require_sync4 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.walk/out/settings.js
+// ../../node_modules/@nodelib/fs.walk/out/settings.js
 var require_settings3 = __commonJS({
-  "node_modules/@nodelib/fs.walk/out/settings.js"(exports) {
+  "../../node_modules/@nodelib/fs.walk/out/settings.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var path = __require("path");
@@ -4954,9 +4957,9 @@ var require_settings3 = __commonJS({
   }
 });
 
-// node_modules/@nodelib/fs.walk/out/index.js
+// ../../node_modules/@nodelib/fs.walk/out/index.js
 var require_out3 = __commonJS({
-  "node_modules/@nodelib/fs.walk/out/index.js"(exports) {
+  "../../node_modules/@nodelib/fs.walk/out/index.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.Settings = exports.walkStream = exports.walkSync = exports.walk = void 0;
@@ -4994,160 +4997,13 @@ var require_out3 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/providers/async.js
-var require_async5 = __commonJS({
-  "packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/providers/async.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.read = void 0;
-    function read(path, settings, callback) {
-      settings.fs.lstat(path, (lstatError, lstat3) => {
-        if (lstatError !== null) {
-          callFailureCallback(callback, lstatError);
-          return;
-        }
-        if (!lstat3.isSymbolicLink() || !settings.followSymbolicLink) {
-          callSuccessCallback(callback, lstat3);
-          return;
-        }
-        settings.fs.stat(path, (statError, stat4) => {
-          if (statError !== null) {
-            if (settings.throwErrorOnBrokenSymbolicLink) {
-              callFailureCallback(callback, statError);
-              return;
-            }
-            callSuccessCallback(callback, lstat3);
-            return;
-          }
-          if (settings.markSymbolicLink) {
-            stat4.isSymbolicLink = () => true;
-          }
-          callSuccessCallback(callback, stat4);
-        });
-      });
-    }
-    exports.read = read;
-    function callFailureCallback(callback, error) {
-      callback(error);
-    }
-    function callSuccessCallback(callback, result) {
-      callback(null, result);
-    }
-  }
-});
-
-// packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/providers/sync.js
-var require_sync5 = __commonJS({
-  "packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/providers/sync.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.read = void 0;
-    function read(path, settings) {
-      const lstat3 = settings.fs.lstatSync(path);
-      if (!lstat3.isSymbolicLink() || !settings.followSymbolicLink) {
-        return lstat3;
-      }
-      try {
-        const stat4 = settings.fs.statSync(path);
-        if (settings.markSymbolicLink) {
-          stat4.isSymbolicLink = () => true;
-        }
-        return stat4;
-      } catch (error) {
-        if (!settings.throwErrorOnBrokenSymbolicLink) {
-          return lstat3;
-        }
-        throw error;
-      }
-    }
-    exports.read = read;
-  }
-});
-
-// packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/adapters/fs.js
-var require_fs5 = __commonJS({
-  "packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/adapters/fs.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.createFileSystemAdapter = exports.FILE_SYSTEM_ADAPTER = void 0;
-    var fs = __require("fs");
-    exports.FILE_SYSTEM_ADAPTER = {
-      lstat: fs.lstat,
-      stat: fs.stat,
-      lstatSync: fs.lstatSync,
-      statSync: fs.statSync
-    };
-    function createFileSystemAdapter(fsMethods) {
-      if (fsMethods === void 0) {
-        return exports.FILE_SYSTEM_ADAPTER;
-      }
-      return Object.assign(Object.assign({}, exports.FILE_SYSTEM_ADAPTER), fsMethods);
-    }
-    exports.createFileSystemAdapter = createFileSystemAdapter;
-  }
-});
-
-// packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/settings.js
-var require_settings4 = __commonJS({
-  "packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/settings.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    var fs = require_fs5();
-    var Settings = class {
-      constructor(_options = {}) {
-        this._options = _options;
-        this.followSymbolicLink = this._getValue(this._options.followSymbolicLink, true);
-        this.fs = fs.createFileSystemAdapter(this._options.fs);
-        this.markSymbolicLink = this._getValue(this._options.markSymbolicLink, false);
-        this.throwErrorOnBrokenSymbolicLink = this._getValue(this._options.throwErrorOnBrokenSymbolicLink, true);
-      }
-      _getValue(option, value) {
-        return option !== null && option !== void 0 ? option : value;
-      }
-    };
-    exports.default = Settings;
-  }
-});
-
-// packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/index.js
-var require_out4 = __commonJS({
-  "packages/uib-fs-utils/node_modules/@nodelib/fs.stat/out/index.js"(exports) {
-    "use strict";
-    Object.defineProperty(exports, "__esModule", { value: true });
-    exports.statSync = exports.stat = exports.Settings = void 0;
-    var async = require_async5();
-    var sync = require_sync5();
-    var settings_1 = require_settings4();
-    exports.Settings = settings_1.default;
-    function stat4(path, optionsOrSettingsOrCallback, callback) {
-      if (typeof optionsOrSettingsOrCallback === "function") {
-        async.read(path, getSettings(), optionsOrSettingsOrCallback);
-        return;
-      }
-      async.read(path, getSettings(optionsOrSettingsOrCallback), callback);
-    }
-    exports.stat = stat4;
-    function statSync(path, optionsOrSettings) {
-      const settings = getSettings(optionsOrSettings);
-      return sync.read(path, settings);
-    }
-    exports.statSync = statSync;
-    function getSettings(settingsOrOptions = {}) {
-      if (settingsOrOptions instanceof settings_1.default) {
-        return settingsOrOptions;
-      }
-      return new settings_1.default(settingsOrOptions);
-    }
-  }
-});
-
-// packages/uib-fs-utils/node_modules/fast-glob/out/readers/reader.js
+// ../../node_modules/fast-glob/out/readers/reader.js
 var require_reader2 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/readers/reader.js"(exports) {
+  "../../node_modules/fast-glob/out/readers/reader.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var path = __require("path");
-    var fsStat = require_out4();
+    var fsStat = require_out();
     var utils = require_utils3();
     var Reader = class {
       constructor(_settings) {
@@ -5180,13 +5036,13 @@ var require_reader2 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/readers/stream.js
+// ../../node_modules/fast-glob/out/readers/stream.js
 var require_stream3 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/readers/stream.js"(exports) {
+  "../../node_modules/fast-glob/out/readers/stream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var stream_1 = __require("stream");
-    var fsStat = require_out4();
+    var fsStat = require_out();
     var fsWalk = require_out3();
     var reader_1 = require_reader2();
     var ReaderStream = class extends reader_1.default {
@@ -5237,9 +5093,9 @@ var require_stream3 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/readers/async.js
-var require_async6 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/readers/async.js"(exports) {
+// ../../node_modules/fast-glob/out/readers/async.js
+var require_async5 = __commonJS({
+  "../../node_modules/fast-glob/out/readers/async.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var fsWalk = require_out3();
@@ -5276,9 +5132,9 @@ var require_async6 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/matchers/matcher.js
+// ../../node_modules/fast-glob/out/providers/matchers/matcher.js
 var require_matcher = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/matchers/matcher.js"(exports) {
+  "../../node_modules/fast-glob/out/providers/matchers/matcher.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var utils = require_utils3();
@@ -5327,9 +5183,9 @@ var require_matcher = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/matchers/partial.js
+// ../../node_modules/fast-glob/out/providers/matchers/partial.js
 var require_partial = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/matchers/partial.js"(exports) {
+  "../../node_modules/fast-glob/out/providers/matchers/partial.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var matcher_1 = require_matcher();
@@ -5364,9 +5220,9 @@ var require_partial = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/filters/deep.js
+// ../../node_modules/fast-glob/out/providers/filters/deep.js
 var require_deep = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/filters/deep.js"(exports) {
+  "../../node_modules/fast-glob/out/providers/filters/deep.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var utils = require_utils3();
@@ -5429,9 +5285,9 @@ var require_deep = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/filters/entry.js
+// ../../node_modules/fast-glob/out/providers/filters/entry.js
 var require_entry = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/filters/entry.js"(exports) {
+  "../../node_modules/fast-glob/out/providers/filters/entry.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var utils = require_utils3();
@@ -5517,9 +5373,9 @@ var require_entry = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/filters/error.js
+// ../../node_modules/fast-glob/out/providers/filters/error.js
 var require_error = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/filters/error.js"(exports) {
+  "../../node_modules/fast-glob/out/providers/filters/error.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var utils = require_utils3();
@@ -5538,9 +5394,9 @@ var require_error = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/transformers/entry.js
+// ../../node_modules/fast-glob/out/providers/transformers/entry.js
 var require_entry2 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/transformers/entry.js"(exports) {
+  "../../node_modules/fast-glob/out/providers/transformers/entry.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var utils = require_utils3();
@@ -5570,9 +5426,9 @@ var require_entry2 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/provider.js
+// ../../node_modules/fast-glob/out/providers/provider.js
 var require_provider = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/provider.js"(exports) {
+  "../../node_modules/fast-glob/out/providers/provider.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var path = __require("path");
@@ -5624,12 +5480,12 @@ var require_provider = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/async.js
-var require_async7 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/async.js"(exports) {
+// ../../node_modules/fast-glob/out/providers/async.js
+var require_async6 = __commonJS({
+  "../../node_modules/fast-glob/out/providers/async.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    var async_1 = require_async6();
+    var async_1 = require_async5();
     var provider_1 = require_provider();
     var ProviderAsync = class extends provider_1.default {
       constructor() {
@@ -5653,9 +5509,9 @@ var require_async7 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/stream.js
+// ../../node_modules/fast-glob/out/providers/stream.js
 var require_stream4 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/stream.js"(exports) {
+  "../../node_modules/fast-glob/out/providers/stream.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     var stream_1 = __require("stream");
@@ -5687,12 +5543,12 @@ var require_stream4 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/readers/sync.js
-var require_sync6 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/readers/sync.js"(exports) {
+// ../../node_modules/fast-glob/out/readers/sync.js
+var require_sync5 = __commonJS({
+  "../../node_modules/fast-glob/out/readers/sync.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    var fsStat = require_out4();
+    var fsStat = require_out();
     var fsWalk = require_out3();
     var reader_1 = require_reader2();
     var ReaderSync = class extends reader_1.default {
@@ -5735,12 +5591,12 @@ var require_sync6 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/providers/sync.js
-var require_sync7 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/providers/sync.js"(exports) {
+// ../../node_modules/fast-glob/out/providers/sync.js
+var require_sync6 = __commonJS({
+  "../../node_modules/fast-glob/out/providers/sync.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
-    var sync_1 = require_sync6();
+    var sync_1 = require_sync5();
     var provider_1 = require_provider();
     var ProviderSync = class extends provider_1.default {
       constructor() {
@@ -5764,9 +5620,9 @@ var require_sync7 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/settings.js
-var require_settings5 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/settings.js"(exports) {
+// ../../node_modules/fast-glob/out/settings.js
+var require_settings4 = __commonJS({
+  "../../node_modules/fast-glob/out/settings.js"(exports) {
     "use strict";
     Object.defineProperty(exports, "__esModule", { value: true });
     exports.DEFAULT_FILE_SYSTEM_ADAPTER = void 0;
@@ -5824,15 +5680,15 @@ var require_settings5 = __commonJS({
   }
 });
 
-// packages/uib-fs-utils/node_modules/fast-glob/out/index.js
-var require_out5 = __commonJS({
-  "packages/uib-fs-utils/node_modules/fast-glob/out/index.js"(exports, module) {
+// ../../node_modules/fast-glob/out/index.js
+var require_out4 = __commonJS({
+  "../../node_modules/fast-glob/out/index.js"(exports, module) {
     "use strict";
     var taskManager = require_tasks();
-    var async_1 = require_async7();
+    var async_1 = require_async6();
     var stream_1 = require_stream4();
-    var sync_1 = require_sync7();
-    var settings_1 = require_settings5();
+    var sync_1 = require_sync6();
+    var settings_1 = require_settings4();
     var utils = require_utils3();
     async function FastGlob(source, options) {
       assertPatternsInput(source);
@@ -5931,9 +5787,9 @@ import { stat as statcb, Stats } from "node:fs";
 import { readdir as readdir2, stat as stat3 } from "node:fs/promises";
 import * as sp2 from "node:path";
 
-// node_modules/readdirp/index.js
+// ../../node_modules/readdirp/index.js
 import { lstat, readdir, realpath, stat } from "node:fs/promises";
-import { join as pjoin, relative as prelative, resolve as presolve, sep as psep } from "node:path";
+import { join as pjoin, resolve as presolve, sep as psep } from "node:path";
 import { Readable } from "node:stream";
 var EntryTypes = {
   FILE_TYPE: "files",
@@ -5949,7 +5805,9 @@ var defaultOptions = {
   lstat: false,
   depth: 2147483648,
   alwaysStat: false,
-  highWaterMark: 4096
+  // Throughput is flat from 16 to 65536 (traversal is I/O-bound), but
+  // batches of 1024+ entries survive young-gen GC and bloat RSS ~20-60%.
+  highWaterMark: 256
 };
 Object.freeze(defaultOptions);
 var RECURSIVE_ERROR_CODE = "READDIRP_RECURSIVE_ERROR";
@@ -5989,6 +5847,11 @@ var normalizeFilter = (filter) => {
   return emptyFn;
 };
 var ReaddirpStream = class extends Readable {
+  /**
+   * Directories discovered but not yet emitted from. Listings are read
+   * lazily (on pop, plus one prefetch) instead of eagerly on discovery:
+   * keeping whole listings for every queued dir balloons RAM on wide trees.
+   */
   parents;
   reading;
   parent;
@@ -6003,14 +5866,16 @@ var ReaddirpStream = class extends Readable {
   _rdOptions;
   _fileFilter;
   _directoryFilter;
+  _relStart;
   constructor(options = {}) {
     super({
       objectMode: true,
       autoDestroy: true,
-      highWaterMark: options.highWaterMark
+      highWaterMark: options.highWaterMark ?? defaultOptions.highWaterMark
     });
     const opts = { ...defaultOptions, ...options };
-    const { root, type } = opts;
+    const root = opts.root ?? defaultOptions.root;
+    const type = opts.type ?? defaultOptions.type;
     this._fileFilter = normalizeFilter(opts.fileFilter);
     this._directoryFilter = normalizeFilter(opts.directoryFilter);
     const statMethod = opts.lstat ? lstat : stat;
@@ -6020,14 +5885,17 @@ var ReaddirpStream = class extends Readable {
       this._stat = statMethod;
     }
     this._maxDepth = opts.depth != null && Number.isSafeInteger(opts.depth) ? opts.depth : defaultOptions.depth;
-    this._wantsDir = type ? DIR_TYPES.has(type) : false;
-    this._wantsFile = type ? FILE_TYPES.has(type) : false;
+    this._wantsDir = DIR_TYPES.has(type);
+    this._wantsFile = FILE_TYPES.has(type);
     this._wantsEverything = type === EntryTypes.EVERYTHING_TYPE;
     this._root = presolve(root);
+    this._relStart = this._root.endsWith(psep) ? this._root.length : this._root.length + 1;
     this._isDirent = !opts.alwaysStat;
     this._statsProp = this._isDirent ? "dirent" : "stats";
     this._rdOptions = { encoding: "utf8", withFileTypes: this._isDirent };
-    this.parents = [this._exploreDir(root, 1)];
+    const rootDir = { path: this._root, depth: 1 };
+    rootDir.pending = this._exploreDir(this._root, 1);
+    this.parents = [rootDir];
     this.reading = false;
     this.parent = void 0;
   }
@@ -6042,16 +5910,18 @@ var ReaddirpStream = class extends Readable {
         if (fil && fil.length > 0) {
           const { path, depth } = par;
           const slice = fil.splice(0, batch).map((dirent) => this._formatEntry(dirent, path));
-          const awaited = await Promise.all(slice);
+          const awaited = this._isDirent ? slice : await Promise.all(slice);
           for (const entry of awaited) {
             if (!entry)
               continue;
             if (this.destroyed)
               return;
-            const entryType = await this._getEntryType(entry);
+            let entryType = this._getEntryType(entry);
+            if (typeof entryType !== "string")
+              entryType = await entryType;
             if (entryType === "directory" && this._directoryFilter(entry)) {
               if (depth <= this._maxDepth) {
-                this.parents.push(this._exploreDir(entry.fullPath, depth + 1));
+                this.parents.push({ path: entry.fullPath, depth: depth + 1 });
               }
               if (this._wantsDir) {
                 this.push(entry);
@@ -6070,7 +5940,12 @@ var ReaddirpStream = class extends Readable {
             this.push(null);
             break;
           }
-          this.parent = await parent;
+          const dir = parent.pending ?? this._exploreDir(parent.path, parent.depth);
+          const next = this.parents[this.parents.length - 1];
+          if (next && !next.pending) {
+            next.pending = this._exploreDir(next.path, next.depth);
+          }
+          this.parent = await dir;
           if (this.destroyed)
             return;
         }
@@ -6081,6 +5956,18 @@ var ReaddirpStream = class extends Readable {
       this.reading = false;
     }
   }
+  // NOTE: native `readdir(path, { recursive: true })` was evaluated as a
+  // replacement for this per-directory traversal and rejected:
+  // - Not faster: node implements it in JS, walking directories sequentially
+  //   just like this loop, but with extra path bookkeeping. Benchmarks
+  //   (node 24): ~10% slower on wide trees, ~40% slower on small ones,
+  //   parity on deep ones.
+  // - Much more RAM: it buffers the entire subtree listing in one array,
+  //   instead of one directory at a time, defeating streaming.
+  // - Semantics diverge: it can't limit depth, can't skip directories a
+  //   directoryFilter rejects, doesn't follow symlinked dirs, and fails
+  //   wholesale (all entries lost) if anything in the subtree is unreadable,
+  //   instead of emitting a 'warn' and continuing.
   async _exploreDir(path, depth) {
     let files;
     try {
@@ -6090,18 +5977,22 @@ var ReaddirpStream = class extends Readable {
     }
     return { files, depth, path };
   }
-  async _formatEntry(dirent, path) {
-    let entry;
+  // Synchronous in dirent mode; returns a promise only when stats are needed.
+  _formatEntry(dirent, path) {
     const basename3 = this._isDirent ? dirent.name : dirent;
-    try {
-      const fullPath = presolve(pjoin(path, basename3));
-      entry = { path: prelative(this._root, fullPath), fullPath, basename: basename3 };
-      entry[this._statsProp] = this._isDirent ? dirent : await this._stat(fullPath);
-    } catch (err) {
-      this._onError(err);
-      return;
+    const fullPath = pjoin(path, basename3);
+    const entry = { path: fullPath.slice(this._relStart), fullPath, basename: basename3 };
+    if (this._isDirent) {
+      entry.dirent = dirent;
+      return entry;
     }
-    return entry;
+    return this._stat(fullPath).then((stats) => {
+      entry.stats = stats;
+      return entry;
+    }, (err) => {
+      this._onError(err);
+      return void 0;
+    });
   }
   _onError(err) {
     if (isNormalFlowError(err) && !this.destroyed) {
@@ -6110,8 +6001,10 @@ var ReaddirpStream = class extends Readable {
       this.destroy(err);
     }
   }
-  async _getEntryType(entry) {
-    if (!entry && this._statsProp in entry) {
+  // Synchronous for regular files and directories; returns a promise only for
+  // symlinks, which need realpath() to be classified.
+  _getEntryType(entry) {
+    if (!entry || !(this._statsProp in entry)) {
       return "";
     }
     const stats = entry[this._statsProp];
@@ -6119,28 +6012,32 @@ var ReaddirpStream = class extends Readable {
       return "file";
     if (stats.isDirectory())
       return "directory";
-    if (stats && stats.isSymbolicLink()) {
-      const full = entry.fullPath;
-      try {
-        const entryRealPath = await realpath(full);
-        const entryRealPathStats = await lstat(entryRealPath);
-        if (entryRealPathStats.isFile()) {
-          return "file";
-        }
-        if (entryRealPathStats.isDirectory()) {
-          const len = entryRealPath.length;
-          if (full.startsWith(entryRealPath) && full.substr(len, 1) === psep) {
-            const recursiveError = new Error(`Circular symlink detected: "${full}" points to "${entryRealPath}"`);
-            recursiveError.code = RECURSIVE_ERROR_CODE;
-            return this._onError(recursiveError);
-          }
-          return "directory";
-        }
-      } catch (error) {
-        this._onError(error);
-        return "";
+    if (stats.isSymbolicLink())
+      return this._getSymlinkEntryType(entry);
+    return "";
+  }
+  async _getSymlinkEntryType(entry) {
+    const full = entry.fullPath;
+    try {
+      const entryRealPath = await realpath(full);
+      const entryRealPathStats = await lstat(entryRealPath);
+      if (entryRealPathStats.isFile()) {
+        return "file";
       }
+      if (entryRealPathStats.isDirectory()) {
+        const len = entryRealPath.length;
+        if (full.startsWith(entryRealPath) && full[len] === psep) {
+          const recursiveError = new Error(`Circular symlink detected: "${full}" points to "${entryRealPath}"`);
+          recursiveError.code = RECURSIVE_ERROR_CODE;
+          this._onError(recursiveError);
+          return "";
+        }
+        return "directory";
+      }
+    } catch (error) {
+      this._onError(error);
     }
+    return "";
   }
   _includeAsFile(entry) {
     const stats = entry && entry[this._statsProp];
@@ -6151,8 +6048,6 @@ function readdirp(root, options = {}) {
   let type = options.entryType || options.type;
   if (type === "both")
     type = EntryTypes.FILE_DIR_TYPE;
-  if (type)
-    options.type = type;
   if (!root) {
     throw new Error("readdirp: root argument is required. Usage: readdirp(root, options)");
   } else if (typeof root !== "string") {
@@ -6160,8 +6055,10 @@ function readdirp(root, options = {}) {
   } else if (type && !ALL_TYPES.includes(type)) {
     throw new Error(`readdirp: Invalid type passed. Use one of ${ALL_TYPES.join(", ")}`);
   }
-  options.root = root;
-  return new ReaddirpStream(options);
+  const opts = { ...options, root };
+  if (type)
+    opts.type = type;
+  return new ReaddirpStream(opts);
 }
 
 // node_modules/chokidar/handler.js
@@ -7657,8 +7554,8 @@ function watch(paths, options = {}) {
 }
 var chokidar_default = { watch, FSWatcher };
 
-// packages/uib-fs-utils/src/index.mjs
-var import_fast_glob = __toESM(require_out5(), 1);
+// src/index.mjs
+var import_fast_glob = __toESM(require_out4(), 1);
 var export_fg = import_fast_glob.default;
 export {
   chokidar_default as chokidar,
