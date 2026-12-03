@@ -34,6 +34,8 @@ import { directivePlugin } from './directivePlugin.mjs'
 import { fmVariablesPlugin } from './fmVariablesPlugin.mjs'
 // Private plugin to wrap headings in collapsible <details>/<summary> elements
 import { detailsSummaryPlugin } from './detailsSummaryPlugin.mjs'
+// Private plugin to render definition lists
+import deflist from './markdown-it-deflist.mjs'
 
 const md = markdownit({
     html: true,
@@ -64,8 +66,9 @@ md
     .use(MarkdownItGitHubAlerts)
     .use(taskLists, { enabled: false, label: true, })
     .use(detailsSummaryPlugin)
-    // NB: directivePlugin and fmVariablesPlugin are loaded in customNode.js
-    // so their handlers can access the node instance, index, and page attributes
+    .use(deflist)
+// NB: directivePlugin and fmVariablesPlugin are loaded in customNode.js
+// so their handlers can access the node instance, index, and page attributes
 
 // Use this to render markdown to HTML
 const mdParse = md.render.bind(md)
@@ -77,4 +80,5 @@ export {
     directivePlugin,
     detailsSummaryPlugin,
     fmVariablesPlugin,
+    deflist,
 }
