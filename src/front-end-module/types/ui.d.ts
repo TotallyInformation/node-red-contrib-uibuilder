@@ -106,7 +106,7 @@ declare class Ui {
 
     sanitiseExtraTags: string[]
     sanitiseExtraAttribs: string[]
-    ui_md_plugins: any
+    ui_md_plugins: any[]
 
     constructor(win: Window, extLog?: (...args: any[]) => void, jsonHighlight?: (json: any) => string)
 
