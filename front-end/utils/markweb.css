@@ -288,7 +288,9 @@ main {
             margin-block-end: 0.3em;
         }
     }
-
+}
+#page-title-link {
+     color: inherit; text-decoration: none;
 }
 
 @keyframes markweb-header-scroll {
