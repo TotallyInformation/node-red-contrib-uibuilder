@@ -163,6 +163,8 @@ export class Uib {
     globalMsg?: any
     /** The URL fragment identifier for the current uib instance */
     url?: string
+    /** Optional plugins for Markdown-IT (loaded by user) */
+    ui_md_plugins: any[]
 
     // --- Getters/Setters ---
     logLevel: number
