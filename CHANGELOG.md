@@ -28,7 +28,8 @@ This is a big release, as you would expect from a major version uplift.
   * Baselined to Node.js v22.9+.
   * It is strongly recommended that you use a Node.js LTS version and the latest Node-RED version.
   * Additional Editor security (see below).
-  * If using `<main>` element, it is no longer a grid by default. If `<main>` contains an `<aside>`, that will be floated right. Other content will be to the left. (RTL languages are not catered for in the default CSS I'm afraid, you will need custom CSS.) This will probably not affect most people.
+  * The Markweb default `page-template.html` has changed, please update any custom templates. Page load should now be faster.
+  * If using `<main>` element in your HTML, it is no longer a grid by default. If `<main>` contains an `<aside>`, that will be floated right. Other content will be to the left. (RTL languages are not catered for in the default CSS I'm afraid, you will need custom CSS.) This will probably not affect most people.
   * `<uib-var>` component and `uib-topic`/`uib-var` attributes have been extensively rewritten. See notes below. Notably, for `<uib-var>`, the `type` attribute is now `output` to avoid processing issues on input elements.
   * The old `uibuilderfe` client library has been removed.
   * The old v2 admin API's have been moved to v3 and so their URL's have changed. All admin API calles are now under `./uibuilder/admin/`.
@@ -78,18 +79,21 @@ Most of these will not affect anyone, at least if you are staying reasonably cur
 
 * Baselined to Node-RED v5+ and Node.js v22.9+. Please make sure that you can meet these requirements before upgrading.
 
-* The style of a `<main>` element in the default CSS is no longer a _grid_ by default. Add a grid class to it if you want it to be (`grid`, `grid-2`, `grid-3`, `grid-4`, and `grid-fit` are available classes). Alternatively, add a `<content>` sub-section with a grid class or style. The formating of an `<aside>` within a `<main>` is changed to _float right_. This will probably not affect most people.
+* The Markweb default `page-template.html` has changed, please update any custom templates. This is to speed up the first view on page load. It also adds site title/description to the defaults.
 
 * The `<uib-var>` `type` attribute has been changed to `output` to avoid a clash with HTML input elements. In addition, the default is now "html" instead of "plain". This means you may need to change your HTML for uibuilder and if you have a custom page template for Markweb, that will certainly require a small change.
 
 * In the front-end, the custom `uib-topic` & `uib-var` attributes and the custom `<uib-var>` component have been extensively re-written and rationalised. This means that there is a possibility that previous outputs might work differently. The changes should just be extensions but the logic is complex. Let me know if you spot anything.
+
+* The style of a `<main>` element in the default CSS is no longer a _grid_ by default. Add a grid class to it if you want it to be (`grid`, `grid-2`, `grid-3`, `grid-4`, and `grid-fit` are available classes). Alternatively, add a `<content>` sub-section with a grid class or style. The formating of an `<aside>` within a `<main>` is changed to _float right_. This will probably not affect most people.
+
+* Mermaid dependencies in the documentation and Markweb have moved from v11 to v12. It is possible that this may cause some visual changes. See the [Mermaid release notes](https://github.com/mermaid-js/mermaid/releases?q=12.0&expanded=true#release-mermaid%4012.0.0) for details.
 
 * Additional security checks have been added to all admin API calls. This may affect some _people who use Node-RED admin logins_. Users logged into the Node-RED Editor _must_ have at least `flow.read` authorisation to use any of the API's. API's that have consequences require the admin user to have `flow.write` authorisation. _If you don't use Node-RED Editor authorisation, you will not be affected_.
 
 * The old `uibuilderfe` client library has been removed. This had not been updated for quite some time but had been retained in case people had old code around. It would not work with recent UIBUILDER builds anyway.
 
 * The old `uib-styles.css` file has been removed. It has not been updated or in use for quite a few years now.
-* Mermaid dependencies in the documentation and Markweb have moved from v11 to v12. It is possible that this may cause some visual changes. See the [Mermaid release notes](https://github.com/mermaid-js/mermaid/releases?q=12.0&expanded=true#release-mermaid%4012.0.0) for details.
 
 * The old v2 API's have been moved to the v3 library which means that their URL's have changed. If you have used these API's manually, you will need to update your code to use the new URL. This should not affect most people.
 
@@ -121,6 +125,8 @@ Most of these will not affect anyone, at least if you are staying reasonably cur
 
 ### Markweb
 
+* The Markweb default `page-template.html` has changed, please update any custom templates. This is to speed up the first view on page load. It also adds site title/description to the defaults.
+* HTML Definition lists are now supported in the Markdown.
 * Improved processing of `%%index%%` directive. Attributes now correctly work if the values surrounding quotes are missed off.
 * Added page updated date to the title of index listing links.
 
