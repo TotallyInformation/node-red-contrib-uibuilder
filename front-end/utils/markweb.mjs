@@ -2,18 +2,8 @@
 /* eslint-disable n/no-unsupported-features/node-builtins */
 // ^ This file is browser code, not Node.js - localStorage is a browser API
 
-// Mermaid is bundled locally (no CDN). startOnLoad is disabled because page
-// content arrives asynchronously from the server after the socket connects.
-// mermaid.run() is called explicitly in postDataUpdate() after each content
-// injection so that <pre class="mermaid"> elements are always processed,
-// whether on initial load or after SPA navigation.
-import mermaid from './mermaid.esm.min.js'
-// mermaid.initialize({ startOnLoad: false, theme: 'dark', })
-// mermaid.initialize({ startOnLoad: false, theme: 'redux-dark-color', })
-mermaid.initialize({ startOnLoad: false, theme: 'dark', darkMode: true, })
-
-const clientVersion = '8.0.0-src' // NB: This is replaced with the actual version during the build process by bin/build.mjs
-
+// REQUIRED: uibuilder client library (optional logLevel)
+import uibuilder from '/uibuilder/uibuilder.esm.min.js?logLevel=2' // eslint-disable-line import-x/no-unresolved, n/no-missing-import, n/no-unpublished-import
 /** The uibuilder.pageData object is set on load and when navigating
  * You can use it to do your own processing if desired
  * window.pageData is passed in the initial page load, we use that
@@ -26,6 +16,17 @@ const clientVersion = '8.0.0-src' // NB: This is replaced with the actual versio
 let pageData = window.pageData
 uibuilder.set('pageData', pageData)
 
+/** Mermaid is bundled locally (no CDN). startOnLoad is disabled because page
+ * content arrives asynchronously from the server after the socket connects.
+ * mermaid.run() is called explicitly in postDataUpdate() after each content
+ * injection so that <pre class="mermaid"> elements are always processed,
+ * whether on initial load or after SPA navigation.
+ */
+import mermaid from './mermaid.esm.min.js'
+mermaid.initialize({ startOnLoad: false, theme: 'dark', darkMode: true, })
+
+const clientVersion = '8.0.0-src' // NB: This is replaced with the actual version during the build process by bin/build.mjs
+
 // The uibuilder log display is controlled by the uibuilder.logLevel variable
 const log = uibuilder.log
 
@@ -33,7 +34,7 @@ const log = uibuilder.log
 // It is used to resolve relative links for SPA navigation.
 // It is also set on page load as window.baseUrl. It does not change.
 const baseUrl = window.baseUrl
-uibuilder.log('info', 'markweb:client load', `Base URL: "${baseUrl}". Client version: ${clientVersion}`)
+log('info', 'markweb:client load', `Base URL: "${baseUrl}". Client version: ${clientVersion}`)
 // console.info('🌐🕸️[markweb:client load] Page Data:', pageData)
 
 // Get references to commonly used elements
