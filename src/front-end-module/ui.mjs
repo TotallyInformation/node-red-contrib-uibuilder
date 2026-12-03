@@ -1,4 +1,3 @@
-// @ts-nocheck
 /* Creates HTML UI's based on a standardised data input.
   Works stand-alone, with uibuilder or with Node.js/jsdom.
   See: https://totallyinformation.github.io/node-red-contrib-uibuilder/#/client-docs/config-driven-ui
@@ -6,7 +5,7 @@
   Author: Julian Knight (Totally Information), March 2023
 
   License: Apache 2.0
-  Copyright (c) 2022-2025 Julian Knight (Totally Information)
+  Copyright (c) 2022-2026 Julian Knight (Totally Information)
 
   Licensed under the Apache License, Version 2.0 (the "License");
   you may not use this file except in compliance with the License.
@@ -181,10 +180,10 @@ const Ui = class Ui {
      * @return {Promise} Resolves on close or click event, returns the event.
      */
     _showNotification(config) {
-        if ( config.topic && !config.title ) config.title = config.topic
-        if ( !config.title ) config.title = 'uibuilder notification'
-        if ( config.payload && !config.body ) config.body = config.payload
-        if ( !config.body ) config.body = ' No message given.'
+        if (config.topic && !config.title) config.title = config.topic
+        if (!config.title) config.title = 'uibuilder notification'
+        if (config.payload && !config.body) config.body = config.payload
+        if (!config.body) config.body = ' No message given.'
         // Wrap in try/catch since Chrome Android may throw an error
         try {
             const notify = new Notification(config.title, config)
@@ -760,6 +759,7 @@ const Ui = class Ui {
      * @return {HTMLElement|string|Array|null} Selected HTML DOM element, innerText, innerHTML, attribute list or null
      */
     $(cssSelector, output, context) {
+        // @ts-ignore
         if (!context) context = Ui.doc
         if (!output) output = 'el'
 
@@ -778,7 +778,8 @@ const Ui = class Ui {
             return null
         }
 
-        if ( el.nodeName === 'TEMPLATE' ) {
+        if (el.nodeName === 'TEMPLATE') {
+            // @ts-ignore
             el = el.content.firstElementChild
             if (!el) {
                 Ui.log(0, 'Uib:$', `Template selected for CSS selector ${cssSelector} but it is empty`)()
@@ -819,6 +820,7 @@ const Ui = class Ui {
             Ui.log(1, 'Uib:$', `Could not process output type "${output}" for CSS selector ${cssSelector}, returned the DOM element. ${e.message}`, e)()
         }
 
+        // @ts-ignore
         return out
     }
 
@@ -829,6 +831,7 @@ const Ui = class Ui {
      * @return {HTMLElement[]} Array of DOM elements/nodes. Array is empty if selector is not found.
      */
     $$(cssSelector, context) {
+        // @ts-ignore
         if (!context) context = Ui.doc
 
         // if context is not a valid htmlelement, return null
@@ -864,6 +867,7 @@ const Ui = class Ui {
      *   @param {'insert'|'replace'|'wrap'}  config.mode How to apply the template. Default is 'insert'. 'replace' will replace the targets innerHTML. 'wrap' is like 'replace' but will put any target content into the template's 1ST <slot> (if present).
      */
     applyTemplate(sourceId, targetId, config) {
+        // @ts-ignore
         if (!config) config = {}
         if (!config.onceOnly) config.onceOnly = false
         if (!config.mode) config.mode = 'insert'
@@ -886,7 +890,9 @@ const Ui = class Ui {
         }
 
         let templateContent
+        // @ts-ignore
         if (config.onceOnly === true) templateContent = Ui.doc.adoptNode(template.content) // NB content.childElementCount = 0 after adoption
+        // @ts-ignore
         else templateContent = Ui.doc.importNode(template.content, true)
 
         if (templateContent) {
@@ -1070,7 +1076,7 @@ const Ui = class Ui {
 
         Ui.log('trace', `Ui:include:${type}`, txtReturn)()
         return txtReturn
-    } // ---- End of include() ---- //
+    }
 
     /** Attach a new remote script to the end of HEAD synchronously
      * NOTE: It takes too long for most scripts to finish loading
@@ -1162,7 +1168,7 @@ const Ui = class Ui {
             .catch((err) => {
                 Ui.log('warn', 'Ui:loadui:catch', 'Error. ', err)()
             })
-    } // --- end of loadui
+    }
 
     /** ! NOT COMPLETE Move an element from one position to another
      * @param {object} opts Options
@@ -1170,6 +1176,7 @@ const Ui = class Ui {
      * @param {string} opts.targetSelector Required, CSS Selector that identifies the element to be moved
      */
     moveElement(opts) {
+        // @ts-ignore
         const { sourceSelector, targetSelector, moveType, position, } = opts
         const sourceEl = document.querySelector(sourceSelector)
         if (!sourceEl) {
@@ -1256,7 +1263,7 @@ const Ui = class Ui {
         }
 
         return thisOut
-    } // --- end of nodeGet --- //
+    }
 
     /** Show a browser notification if possible. Returns a promise
      * Config can be a simple string, a Node-RED msg (topic as title, payload as body)
@@ -1847,6 +1854,7 @@ const Ui = class Ui {
         for (const col of colMeta) {
             const cellEl = Ui.doc.createElement('td')
             // Attach the col metadata to the col element as a custom prop
+            // @ts-ignore
             cellEl.colMeta = col
             // If we have a name, add `data-col-name` attribute
             if (col.hasName) cellEl.dataset.colName = col.name
@@ -1860,7 +1868,7 @@ const Ui = class Ui {
             // console.log('++ ROW KEY. i=', i, 'rowKey=', rowKey, 'rowData[rowKey]=', rowData[rowKey])
 
             // Match the new input to one of the columns
-            let foundEl = cols.find( col => col?.colMeta?.name === colKey )
+            let foundEl = cols.find(col => col?.colMeta?.name === colKey)
             let foundRowData
             if (foundEl) { // Find by name
                 foundRowData = rowData[colKey]
@@ -1887,12 +1895,15 @@ const Ui = class Ui {
         // If afterRow is provided, insert the row after the specified row number & return reference to the new row
         if ('afterRow' in options) {
             const afterRow = tbodyEl.rows[options.afterRow]
+            // @ts-ignore
             if (afterRow) return afterRow.after(rowEl)
         } else if ('beforeRow' in options) {
             const beforeRow = tbodyEl.rows[options.beforeRow]
+            // @ts-ignore
             if (beforeRow) return beforeRow.before(rowEl)
         } else if ('replaceRow' in options) {
             const replaceRow = tbodyEl.rows[options.replaceRow]
+            // @ts-ignore
             if (replaceRow) return replaceRow.replaceWith(rowEl)
         }
         // Otherwise adds the row to the end of the table and returns the row reference for further processing if needed
@@ -1931,7 +1942,9 @@ const Ui = class Ui {
         table.querySelector('tbody').addEventListener(options.eventType, (event) => {
             Object.keys(out).forEach(key => delete out[key]) // empty the out object
 
+            // @ts-ignore
             const clickedRow = event.target.closest('tr')
+            // @ts-ignore
             const clickedCell = event.target.closest('td')
             // console.log('element clicked: ', clickedEl)
 
@@ -1979,7 +1992,7 @@ const Ui = class Ui {
         let colDef
         if (colMeta[rowKey]) colDef = colMeta[rowKey]
         else {
-            const find = colMeta.find( c => c.name === rowKey || c.index === Number(rowKey) )
+            const find = colMeta.find(c => c.name === rowKey || c.index === Number(rowKey))
             // console.log('FIND:', find)
             if (find) colDef = find
         }
@@ -2022,6 +2035,7 @@ const Ui = class Ui {
         const colData = []
 
         /** @type {HTMLTableCellElement} */ let cellEl
+        // @ts-ignore
         for (cellEl of cols) {
             const hasName = !!cellEl.dataset.colName
             const colName = cellEl.dataset.colName
@@ -2074,6 +2088,8 @@ const Ui = class Ui {
     }
 
     // #endregion --- table handling ---
+
+    // #endregion ---- External Methods ----
 }
 
 export default Ui

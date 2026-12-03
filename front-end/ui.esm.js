@@ -917,7 +917,6 @@ var Ui = (_a = class {
     _a.log("trace", "Ui:include:".concat(type), txtReturn)();
     return txtReturn;
   }
-  // ---- End of include() ---- //
   /** Attach a new remote script to the end of HEAD synchronously
    * NOTE: It takes too long for most scripts to finish loading
    *       so this is pretty useless to work with the dynamic UI features directly.
@@ -995,7 +994,6 @@ var Ui = (_a = class {
       _a.log("warn", "Ui:loadui:catch", "Error. ", err)();
     });
   }
-  // --- end of loadui
   /** ! NOT COMPLETE Move an element from one position to another
    * @param {object} opts Options
    * @param {string} opts.sourceSelector Required, CSS Selector that identifies the element to be moved
@@ -1082,7 +1080,6 @@ var Ui = (_a = class {
     }
     return thisOut;
   }
-  // --- end of nodeGet --- //
   /** Show a browser notification if possible. Returns a promise
    * Config can be a simple string, a Node-RED msg (topic as title, payload as body)
    * or a Notifications API options object + config.title string.
@@ -1711,6 +1708,7 @@ var Ui = (_a = class {
     tbodyEl.deleteRow(rowIndex);
   }
   // #endregion --- table handling ---
+  // #endregion ---- External Methods ----
 }, /** Reference to DOM window - must be passed in the constructor
  * Allows for use of this library/class with `jsdom` in Node.JS as well as the browser.
  * @type {Window}
