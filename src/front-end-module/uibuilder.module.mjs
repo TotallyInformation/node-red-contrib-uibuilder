@@ -1878,7 +1878,7 @@ export const Uib = class Uib {
      * @return {*} The amended (or original) value
      */
     applyFilterFn(_uib, value) {
-        if (!_uib) return
+        if (!_uib) return value
         if (_uib?.filter) {
             _uib.filterArgs = []
             // Filter the input - at least limit the length of the attr
@@ -1975,18 +1975,18 @@ export const Uib = class Uib {
         // What is the actual payload?
         let payload
         if (this.isPrimitive(data)) {
-            // If undefined, do we need to show the default?
-            if (el._uib.showUndefined === false && el._uib.default !== undefined) payload = el._uib.default
-            else payload = data
+            payload = data
         } else {
             if (Array.isArray(data)) payload = data
             else if (this.isObject(data)) {
                 if ('checked' in data) payload = data.checked
                 else if ('value' in data) payload = data.value
-                else if (!data.payload) payload = data
+                else if (!('payload' in data)) payload = data
                 else payload = data.payload
             } else payload = data.payload
         }
+        // If undefined, do we need to show the default?
+        if (payload === undefined && el._uib.showUndefined === false && el._uib.default !== undefined) payload = el._uib.default
         // Apply filter to payload
         payload = this.applyFilterFn(el?._uib, payload)
 
@@ -2127,6 +2127,8 @@ export const Uib = class Uib {
             this.varChange(el, msg, '_processElUibTopic')
             // NB: varChange does the report back to Node-RED if requested
         })
+        // and process it now
+        this.varChange(el, { topic, payload: undefined, }, 'topic-initial')
     }
 
     /** split a variable name into sub-paths. e.g. a.b = [a,b], a['b'] = [a,b]

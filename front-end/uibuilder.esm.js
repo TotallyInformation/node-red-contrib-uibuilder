@@ -8332,7 +8332,7 @@ var Uib = (_a2 = class {
    * @return {*} The amended (or original) value
    */
   applyFilterFn(_uib, value2) {
-    if (!_uib) return;
+    if (!_uib) return value2;
     if (_uib == null ? void 0 : _uib.filter) {
       _uib.filterArgs = [];
       try {
@@ -8406,17 +8406,17 @@ var Uib = (_a2 = class {
     if ((el == null ? void 0 : el._uib) && !((_a3 = el == null ? void 0 : el._uib) == null ? void 0 : _a3.showUndefined)) el._uib.showUndefined = false;
     let payload;
     if (this.isPrimitive(data)) {
-      if (el._uib.showUndefined === false && el._uib.default !== void 0) payload = el._uib.default;
-      else payload = data;
+      payload = data;
     } else {
       if (Array.isArray(data)) payload = data;
       else if (this.isObject(data)) {
         if ("checked" in data) payload = data.checked;
         else if ("value" in data) payload = data.value;
-        else if (!data.payload) payload = data;
+        else if (!("payload" in data)) payload = data;
         else payload = data.payload;
       } else payload = data.payload;
     }
+    if (payload === void 0 && el._uib.showUndefined === false && el._uib.default !== void 0) payload = el._uib.default;
     payload = this.applyFilterFn(el == null ? void 0 : el._uib, payload);
     let attributes = null;
     if (data == null ? void 0 : data.attributes) attributes = data.attributes;
@@ -8523,6 +8523,7 @@ var Uib = (_a2 = class {
       msg._uib_processed_by = "_processUibTopic";
       this.varChange(el, msg, "_processElUibTopic");
     });
+    this.varChange(el, { topic, payload: void 0 }, "topic-initial");
   }
   /** split a variable name into sub-paths. e.g. a.b = [a,b], a['b'] = [a,b]
    * @param {string} varName var name to check
