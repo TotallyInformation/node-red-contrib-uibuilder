@@ -1831,7 +1831,17 @@ function htmlTemplate(node, attributes = {}) {
     return html
 }
 
-/** Render a prescript block that safely assigns page attributes to window.pageData at load time
+/** Render JSON safe to insert to browser
+ * @param {*} value Input object
+ * @return {string} Safe JSON
+ */
+function safeJson(value) {
+    return JSON.stringify(value)
+        .replace(/<script>/g, '\\u003cscript>')
+        .replace(/<\/script>/g, '\\u003c/script>')
+}
+
+/** Render a prescript block that safely assigns page attributes and converted markdown to window.pageData at load time
  * Uses base64 encoding to prevent processTemplates from matching {{...}} or %%...%%
  * patterns inside the serialized JSON, and to avoid <script> tag injection issues.
  * @param {'prescript'} key The special key being processed
@@ -1841,22 +1851,16 @@ function htmlTemplate(node, attributes = {}) {
  * @return {string} JavaScript code to embed in a script tag
  */
 function renderPrescript(key, attributes, node, options) {
-    // Base64 encode the JSON to avoid:
-    //   1. processTemplates replacing {{...}} / %%...%% patterns found inside the JSON
-    //   2. </script> or other HTML-breaking sequences in the content
-    const b64 = Buffer.from(JSON.stringify(attributes)).toString('base64')
-    const content = Buffer.from(mdParse(node, attributes.content || '', attributes)).toString('base64')
-    // atob() returns a binary (Latin-1) string, not UTF-8 — multi-byte characters like emoji
-    // are corrupted unless we decode via TextDecoder which handles UTF-8 correctly.
-    return `<script>
-    window.baseUrl = '${node.url}';
-    (function () {
-        const _td = new TextDecoder()
-        const _from = (b64) => _td.decode(Uint8Array.from(atob(b64), c => c.charCodeAt(0)))
-        window.pageData = JSON.parse(_from('${b64}'))
-        window.pageData.content = _from('${content}')
-    })()
-</script>`
+    const attribs = { baseUrl: node.url, ...attributes, }
+    // attribs.content = mdParse(node, attributes.content || '', attributes)
+    delete attribs.content
+    return /* html */`
+        <script type="application/json" id="page-data">${safeJson(attribs)}</script>
+        <script>
+            window.pageData = JSON.parse(document.getElementById('page-data').textContent)
+            window.baseUrl = window.pageData.baseUrl
+        </script>
+    `
 }
 
 /** Check if this.configFolder exists and is readable
@@ -1921,6 +1925,8 @@ function processTemplates(htmlText, node, attributes = {}, calledFrom = '') {
         'copyright': renderCopyright,
         // Adds a script tag to create window.pageData BEFORE uibuilder and markweb libraries load
         'prescript': renderPrescript,
+        'pagetitle': () => attributes.title || 'No Title',
+        'pagedescription': () => attributes.description || '',
     }
 
     // Protect backtick-wrapped patterns from processing (e.g., `%%nav%%` or `{{title}}`)
