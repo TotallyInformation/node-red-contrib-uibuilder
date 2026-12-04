@@ -1987,7 +1987,14 @@ export const Uib = class Uib {
             } else payload = data.payload
         }
         // If undefined, do we need to show the default?
-        if (payload === undefined && el._uib.showUndefined === false && el._uib.default !== undefined) payload = el._uib.default
+        if (payload === undefined && el._uib.showUndefined === false && el._uib.default) {
+            let deflt = el._uib.default
+            if (deflt.startsWith('{')) {
+                deflt = deflt.replace('{', '').replace('}', '')
+                deflt = this.get(deflt)
+            }
+            if (deflt !== undefined) payload = deflt
+        }
         // Apply filter to payload
         payload = this.applyFilterFn(el._uib, payload)
 

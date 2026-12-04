@@ -8419,7 +8419,14 @@
           else payload = data.payload;
         } else payload = data.payload;
       }
-      if (payload === void 0 && el._uib.showUndefined === false && el._uib.default !== void 0) payload = el._uib.default;
+      if (payload === void 0 && el._uib.showUndefined === false && el._uib.default) {
+        let deflt = el._uib.default;
+        if (deflt.startsWith("{")) {
+          deflt = deflt.replace("{", "").replace("}", "");
+          deflt = this.get(deflt);
+        }
+        if (deflt !== void 0) payload = deflt;
+      }
       payload = this.applyFilterFn(el._uib, payload);
       let attributes = null;
       if (data == null ? void 0 : data.attributes) attributes = data.attributes;
