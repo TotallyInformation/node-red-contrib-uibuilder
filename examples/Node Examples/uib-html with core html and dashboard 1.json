@@ -2,7 +2,7 @@
     {
         "id": "12846a7d903a43aa",
         "type": "tab",
-        "label": "uib-html tests",
+        "label": "uib-html 2",
         "disabled": false,
         "info": "",
         "env": []
@@ -18,17 +18,18 @@
             "label": true,
             "color": "#000000",
             "fill": "#ffffbf",
-            "fill-opacity": "0.29"
+            "fill-opacity": "0.51"
         },
         "nodes": [
             "e1905e47319cbaa5",
             "c5ec4e21d7a42edc",
             "014ebfef8273c2ec",
             "569b0340e94c3198",
-            "cdadf998527d3d70"
+            "cdadf998527d3d70",
+            "786e784964906f74"
         ],
-        "x": 34,
-        "y": 283,
+        "x": 14,
+        "y": 303,
         "w": 1072,
         "h": 98
     },
@@ -39,7 +40,7 @@
         "name": "HTTP-in node triggers dynamic creation of HTML via no-code uib-element and uib-html. Output is directly returned to the browser via HTTP-out \\n ",
         "style": {
             "fill": "#ffffbf",
-            "fill-opacity": "0.3",
+            "fill-opacity": "0.54",
             "label": true,
             "color": "#000000"
         },
@@ -50,11 +51,12 @@
             "e601a6059b186274",
             "fc0f9c435d433a04",
             "701b364be6b873d3",
-            "8de44408094e38e9"
+            "8de44408094e38e9",
+            "c1ee42f8c4f919cc"
         ],
-        "x": 34,
-        "y": 83,
-        "w": 1052,
+        "x": 18,
+        "y": 123,
+        "w": 1042,
         "h": 158
     },
     {
@@ -64,8 +66,8 @@
         "g": "badd82a2641c7267",
         "name": "",
         "topic": "",
-        "x": 800,
-        "y": 200,
+        "x": 840,
+        "y": 240,
         "wires": [
             [
                 "5c281ef4b7341d18",
@@ -87,8 +89,8 @@
         "targetType": "full",
         "statusVal": "",
         "statusType": "counter",
-        "x": 975,
-        "y": 140,
+        "x": 949,
+        "y": 180,
         "wires": [],
         "l": false
     },
@@ -101,9 +103,10 @@
         "url": "uib-html",
         "method": "get",
         "upload": false,
+        "skipBodyParsing": false,
         "swaggerDoc": "",
-        "x": 140,
-        "y": 200,
+        "x": 114,
+        "y": 240,
         "wires": [
             [
                 "fc0f9c435d433a04"
@@ -118,8 +121,8 @@
         "name": "",
         "statusCode": "",
         "headers": {},
-        "x": 1010,
-        "y": 200,
+        "x": 984,
+        "y": 240,
         "wires": []
     },
     {
@@ -127,7 +130,7 @@
         "type": "change",
         "z": "12846a7d903a43aa",
         "g": "badd82a2641c7267",
-        "name": "",
+        "name": "Send an array",
         "rules": [
             {
                 "t": "set",
@@ -142,8 +145,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 340,
-        "y": 200,
+        "x": 280,
+        "y": 240,
         "wires": [
             [
                 "701b364be6b873d3"
@@ -155,7 +158,7 @@
         "type": "uib-element",
         "z": "12846a7d903a43aa",
         "g": "badd82a2641c7267",
-        "name": "",
+        "name": "Convert to list",
         "topic": "",
         "elementtype": "ul",
         "parent": "#more",
@@ -172,12 +175,12 @@
         "positionSourceType": "str",
         "passthrough": false,
         "confData": {},
-        "x": 560,
-        "y": 200,
+        "x": 460,
+        "y": 240,
         "wires": [
             [
-                "404329eec50a1815",
-                "8de44408094e38e9"
+                "8de44408094e38e9",
+                "c1ee42f8c4f919cc"
             ]
         ]
     },
@@ -188,8 +191,8 @@
         "g": "abd3565abbea5ec0",
         "name": "",
         "topic": "",
-        "x": 800,
-        "y": 340,
+        "x": 840,
+        "y": 360,
         "wires": [
             [
                 "cdadf998527d3d70"
@@ -201,7 +204,7 @@
         "type": "uib-element",
         "z": "12846a7d903a43aa",
         "g": "abd3565abbea5ec0",
-        "name": "",
+        "name": "Convert to list",
         "topic": "",
         "elementtype": "ul",
         "parent": "#more",
@@ -218,11 +221,11 @@
         "positionSourceType": "str",
         "passthrough": false,
         "confData": {},
-        "x": 560,
-        "y": 340,
+        "x": 460,
+        "y": 360,
         "wires": [
             [
-                "e1905e47319cbaa5"
+                "786e784964906f74"
             ]
         ]
     },
@@ -231,7 +234,7 @@
         "type": "change",
         "z": "12846a7d903a43aa",
         "g": "abd3565abbea5ec0",
-        "name": "",
+        "name": "Send an array",
         "rules": [
             {
                 "t": "set",
@@ -246,8 +249,8 @@
         "from": "",
         "to": "",
         "reg": false,
-        "x": 340,
-        "y": 340,
+        "x": 280,
+        "y": 360,
         "wires": [
             [
                 "c5ec4e21d7a42edc"
@@ -266,36 +269,14 @@
         "once": false,
         "onceDelay": 0.1,
         "topic": "",
-        "x": 95,
-        "y": 340,
+        "x": 75,
+        "y": 360,
         "wires": [
             [
                 "014ebfef8273c2ec"
             ]
         ],
         "l": false
-    },
-    {
-        "id": "cdadf998527d3d70",
-        "type": "ui_template",
-        "z": "12846a7d903a43aa",
-        "g": "abd3565abbea5ec0",
-        "group": "f5163715823fa46b",
-        "name": "",
-        "order": 0,
-        "width": "12",
-        "height": "12",
-        "format": "<div ng-bind-html=\"msg.payload\"></div>",
-        "storeOutMessages": true,
-        "fwdInMessages": true,
-        "resendOnRefresh": true,
-        "templateScope": "local",
-        "className": "",
-        "x": 1020,
-        "y": 340,
-        "wires": [
-            []
-        ]
     },
     {
         "id": "8de44408094e38e9",
@@ -311,8 +292,8 @@
         "targetType": "full",
         "statusVal": "",
         "statusType": "counter",
-        "x": 755,
-        "y": 140,
+        "x": 595,
+        "y": 180,
         "wires": [],
         "l": false
     },
@@ -320,37 +301,125 @@
         "id": "ea4ca393e7e5e78f",
         "type": "comment",
         "z": "12846a7d903a43aa",
-        "name": "Examples of using the uib-html node with http-out and Dashboard 1. See the uib-save examples for use with that node",
+        "name": "Examples of using the uib-html node with http-out and Dashboard 1.  \\n See the uib-save examples for use with that node. \\n Will work with Dashboard 2 as well.",
         "info": "",
-        "x": 440,
-        "y": 40,
+        "x": 260,
+        "y": 60,
         "wires": []
     },
     {
-        "id": "f5163715823fa46b",
+        "id": "cdadf998527d3d70",
+        "type": "ui_template",
+        "z": "12846a7d903a43aa",
+        "g": "abd3565abbea5ec0",
+        "group": "4d56b9bf4bd21558",
+        "name": "",
+        "order": 0,
+        "width": "6",
+        "height": "6",
+        "format": "<div ng-bind-html=\"msg.payload\"></div>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1000,
+        "y": 360,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c1ee42f8c4f919cc",
+        "type": "change",
+        "z": "12846a7d903a43aa",
+        "g": "badd82a2641c7267",
+        "name": "Add manual HTML",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "<p style=\"background-color:magenta;\">This is <i>HTML</i> added manually in payload</p>",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 670,
+        "y": 240,
+        "wires": [
+            [
+                "404329eec50a1815"
+            ]
+        ]
+    },
+    {
+        "id": "786e784964906f74",
+        "type": "change",
+        "z": "12846a7d903a43aa",
+        "g": "abd3565abbea5ec0",
+        "name": "Add manual HTML",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "<p style=\"background-color:magenta;\">This is <i>HTML</i> added manually in payload</p>",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 670,
+        "y": 360,
+        "wires": [
+            [
+                "e1905e47319cbaa5"
+            ]
+        ]
+    },
+    {
+        "id": "9bbc6d51837e2511",
+        "type": "comment",
+        "z": "12846a7d903a43aa",
+        "name": "Example updated: 2026-12-06 \\n Requires UIBUILDER v8.0+",
+        "info": "",
+        "x": 660,
+        "y": 51,
+        "wires": []
+    },
+    {
+        "id": "4d56b9bf4bd21558",
         "type": "ui_group",
         "name": "Default",
-        "tab": "dffca17c21bd0853",
+        "tab": "c8ac4f84677aac95",
         "order": 1,
         "disp": true,
-        "width": "12",
+        "width": 6,
         "collapse": false,
         "className": ""
     },
     {
-        "id": "dffca17c21bd0853",
+        "id": "c8ac4f84677aac95",
         "type": "ui_tab",
-        "name": "uib-html",
+        "name": "Home",
         "icon": "dashboard",
         "disabled": false,
         "hidden": false
     },
     {
-        "id": "7f8ef4b7dc2ec333",
+        "id": "cb661e5dd9deb321",
         "type": "global-config",
         "env": [],
         "modules": {
-            "node-red-contrib-uibuilder": "7.5.0",
+            "node-red-contrib-uibuilder": "8.0.0",
             "node-red-dashboard": "3.6.5"
         }
     }
