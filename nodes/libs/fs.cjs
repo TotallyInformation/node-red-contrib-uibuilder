@@ -42,8 +42,18 @@ const fs = require('node:fs/promises')
 const { cp, watch, writeFile, } = require('node:fs')
 // Sync
 const {
-    accessSync, closeSync, cpSync, constants: fsConstants, existsSync, mkdirSync, openSync,
-    readdirSync, readFileSync, renameSync, rmSync, } = require('node:fs')
+    accessSync,
+    closeSync,
+    cpSync,
+    constants: fsConstants,
+    existsSync,
+    mkdirSync,
+    openSync,
+    readdirSync,
+    readFileSync,
+    renameSync,
+    rmSync,
+} = require('node:fs')
 
 /** @type {uibConfig} The uibuilder global configuration object, used throughout all nodes and libraries. */
 const uib = require('./uibGlobalConfig.cjs')
@@ -218,8 +228,8 @@ class UibFs {
      * @return {Promise<string[]>} List of discovered html files with their folder if needed
      */
     async getInstanceLiveHtmlFiles(url) {
-        if ( !uib ) throw new Error('Called without required uib parameter or uib is undefined [UibFs:writeInstanceFile]')
-        if ( uib.RED === null ) throw new Error('uib.RED is null. Check setup order [UibFs:writeInstanceFile]')
+        if (!uib) throw new Error('Called without required uib parameter or uib is undefined [UibFs:writeInstanceFile]')
+        if (uib.RED === null) throw new Error('uib.RED is null. Check setup order [UibFs:writeInstanceFile]')
 
         const RED = uib.RED
 
@@ -273,7 +283,7 @@ class UibFs {
      * @return {Promise<string>} The text contents of the file.
      */
     async getTemplateFile(template, fName) {
-        return await fs.readFile( join(__dirname, '..', '..', 'templates', template, fName), 'utf8') // eslint-disable-line security/detect-non-literal-fs-filename
+        return await fs.readFile(join(__dirname, '..', '..', 'templates', template, fName), 'utf8') // eslint-disable-line security/detect-non-literal-fs-filename
     }
 
     async getUibInstanceRootFolders() {
@@ -330,14 +340,14 @@ class UibFs {
         const { folder, location, dependencies, } = templateDef
 
         // If both location and extTemplate are not set or blank, throw error
-        if ( (location === undefined || location.length === 0) && (extTemplate === undefined || extTemplate.length === 0) ) {
+        if ((location === undefined || location.length === 0) && (extTemplate === undefined || extTemplate.length === 0)) {
             const e = new Error(`External template selected but no template location provided. Cannot procede. url=${url}, cmd=${cmd} [UibFs:doDegit]`)
             e.name = 'NONAME'
             throw e
         }
 
         // If extTemplate is set, use that over location
-        if ( extTemplate === undefined || extTemplate.length === 0 ) {
+        if (extTemplate === undefined || extTemplate.length === 0) {
             extTemplate = location
         }
         extTemplate = extTemplate.trim()
@@ -397,7 +407,7 @@ class UibFs {
         // Get selected template definition from templateConf
         const templateDef = templateConf[template]
         // Error if no definition found
-        if ( !templateDef ) {
+        if (!templateDef) {
             const e = new Error(`Template '${template}' does not exist in template definitions. url=${url}, cmd=${cmd} [UibFs:replaceTemplate]`)
             e.name = 'TEMPLATENOTEXIST'
             throw e
@@ -408,7 +418,7 @@ class UibFs {
         const fullname = join(uib.rootFolder, url)
 
         /** If external - use degit to load - we have to use `location`, not just `folder` to allow for external std templates @since v7.3.0 */
-        if ( folder === 'external' || location ) {
+        if (folder === 'external' || location) {
             return await this.doDegit(templateDef, fullname, opts)
         }
 
@@ -417,7 +427,7 @@ class UibFs {
         // Use internal template - copy whole template folder
         const fsOpts = { force: true, preserveTimestamps: true, recursive: true, }
         /** Source template folder name */
-        const srcTemplate = join( uib.masterTemplateFolder, template )
+        const srcTemplate = join(uib.masterTemplateFolder, template)
         try {
             await fs.cp(srcTemplate, fullname, fsOpts)
             const statusMsg = `Successfully copied template ${template} to ${url}.`
@@ -442,8 +452,8 @@ class UibFs {
      * @return {Promise<any>} List of found files
      */
     async searchInstance(uibId, live, filter, exclude, urlOut, fullPrefix) {
-        if ( !uib ) throw new Error('Called without required uib parameter or uib is undefined [UibFs:searchInstance]')
-        if ( uib.RED === null ) throw new Error('uib.RED is null, check setup order [UibFs:searchInstance] ')
+        if (!uib) throw new Error('Called without required uib parameter or uib is undefined [UibFs:searchInstance]')
+        if (uib.RED === null) throw new Error('uib.RED is null, check setup order [UibFs:searchInstance] ')
         const RED = uib.RED
 
         // Get node instance paths
@@ -545,8 +555,8 @@ class UibFs {
      * @return {Promise} Success if write is successful
      */
     async writeInstanceFile(url, folder, fname, data, createFolder = false, reload = false) {
-        if ( !uib ) throw new Error('Called without required uib parameter or uib is undefined [UibFs:writeInstanceFile]')
-        if ( uib.RED === null ) throw new Error('uib.RED is null, check setup order [UibFs:writeInstanceFile] ')
+        if (!uib) throw new Error('Called without required uib parameter or uib is undefined [UibFs:writeInstanceFile]')
+        if (uib.RED === null) throw new Error('uib.RED is null, check setup order [UibFs:writeInstanceFile] ')
 
         const log = uib.RED.log
 
@@ -595,7 +605,7 @@ class UibFs {
         }
 
         log.trace(`🌐[uibuilder:UibFs:writeInstanceFile] File write SUCCESS. url=${url}, file=${folder}/${fname}`)
-    } // -- End of writeFile -- //
+    }
 
     // #endregion ---- ---- ----
 
@@ -849,7 +859,7 @@ class UibFs {
     }
 
     // #endregion ---- ---- ----
-} // ----- End of UibPackages ----- //
+}
 
 /** Singleton model. Only 1 instance of UibWeb should ever exist.
  * Use as: `const packageMgt = require('./package-mgt.js')`
