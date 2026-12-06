@@ -161,7 +161,7 @@ function nodeInstance(config) {
     this.allowScripts = config.allowScripts ?? false
     this.allowStyles = config.allowStyles ?? false
     this.copyIndex = config.copyIndex ?? true // DEPRECATED
-    this.templateFolder = config.templateFolder ?? templateConf.blank.folder
+    this.templateFolder = config.templateFolder ?? templateConf.default.folder
     this.extTemplate = config.extTemplate
     this.showfolder = config.showfolder ?? false
     this.reload = config.reload ?? false
