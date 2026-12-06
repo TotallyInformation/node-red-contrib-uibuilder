@@ -22,7 +22,7 @@
  * @typedef {import('../../typedefs').runtimeNodeConfig} runtimeNodeConfig
  * @typedef {import('../../typedefs').runtimeNode} runtimeNode
  * @typedef {import('../../typedefs.js').uibCustomLogger} uibCustomLogger
- * @typedef {import('../../typedefs').uibSaveNode} uibSaveNode <= Change this to be specific to this node
+ * @typedef {import('../../typedefs').uibSaveNode} uibSaveNode
  */
 
 // #region ----- Module level variables ---- //
@@ -77,7 +77,7 @@ async function inputMsgHandler(msg, send, done) {
 
         // If "Use pageName"
         if (this.usePageName === true) {
-            if ( (msg._uib && msg._uib.pageName) || (msg._ui && msg._ui.pageName) ) {
+            if ((msg._uib && msg._uib.pageName) || (msg._ui && msg._ui.pageName)) {
                 fname = msg._uib ? msg._uib.pageName : msg._ui.pageName
                 folder = srcNode.sourceFolder
             } else {
@@ -107,7 +107,7 @@ async function inputMsgHandler(msg, send, done) {
             // Call uibuilder shared library to save file (optional sub-folder creation and client reload)
             try {
                 await fslib.writeInstanceFile(this.url, folder, fname, msg.payload, this.createFolder, this.reload)
-                if (this.reload === true ) {
+                if (this.reload === true) {
                     // Reload connected clients if required by sending them a reload msg
                     srcNode.sendToFe(
                         {
@@ -133,7 +133,7 @@ async function inputMsgHandler(msg, send, done) {
     }
 
     this.statusDisplay = { fill: statusColor, shape: 'dot', text: `Saved: ${this.counters.success}, Failed: ${this.counters.fail}`, }
-    setNodeStatus( this )
+    setNodeStatus(this)
 
     // We are done
     done()
@@ -177,7 +177,7 @@ function nodeInstance(config) {
         fail: 0,
     }
     this.statusDisplay = { fill: 'blue', shape: 'dot', text: `Saved: ${this.counters.success}, Failed: ${this.counters.fail}`, }
-    setNodeStatus( this )
+    setNodeStatus(this)
 
     /** Handle incoming msg's - note that the handler fn inherits `this` */
     this.on('input', inputMsgHandler)
