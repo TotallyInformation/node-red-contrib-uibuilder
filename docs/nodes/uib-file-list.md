@@ -2,7 +2,7 @@
 title: uib-file-list - Output a list of files or url's based on filtering a given uibuilder instance source folder
 description: ""
 created: 2024-02-20 16:36:25
-updated: 2024-02-20 18:27:48
+updated: 2026-12-06 19:50:27
 ---
 
 *(This document is a work-in-progress, it is not complete)*
@@ -26,7 +26,7 @@ You can return the list of files either as a local file list for processing insi
   
   You cannot escape that root folder (to ensure basic security).
 
-* Filter: `**/.html`
+* Filter: `**/*.html`
 
   Filters and excludes use the [`fast-glob`](https://www.npmjs.com/package/fast-glob) library. The default will return all HTML files from the root folder and any sub-folders.
 
