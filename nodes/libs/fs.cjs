@@ -241,12 +241,17 @@ class UibFs {
             RED.log.error(`🌐🛑[UibFs:getInstanceLiveHtmlFiles] No node found for url="${url}" - called before all nodes loaded in Node-RED?`)
             return []
         }
+        // Make sure we got a uibuilder node
+        if (!node.instanceFolder) {
+            RED.log.error(`🌐🛑[UibFs:getInstanceLiveHtmlFiles] Node url="${url}" - Is not a uibuilder node? (no instanceFolder property)`)
+            return []
+        }
 
         // Get the served folder from the instance node
         let folder = '' // eslint-disable-line no-useless-assignment
         const allFiles = []
 
-        folder = join(node.customFolder, node.sourceFolder)
+        folder = join(node.instanceFolder, node.sourceFolder)
 
         // Get all *.html files recursively
         for await (const p of await this.walk(folder, '.html')) {
@@ -445,7 +450,7 @@ class UibFs {
     /** Return list of found files as folder/files and/or urls
      * @param {string} uibId The uibuilder node instance id to search
      * @param {boolean} live If true, the search root will be limited to the currently live served folder
-     * @param {[string]} filter A fast-glob search filter array (or string)
+     * @param {Array<string>|string} filter A fast-glob search filter array (or string)
      * @param {[string]} exclude A fast-glob exclude filter array (or string)
      * @param {boolean} urlOut Output will include a url list (relative to the current uib instance root)
      * @param {boolean} fullPrefix Output will be prefixed with the full path for both file and url outputs
@@ -458,11 +463,24 @@ class UibFs {
 
         // Get node instance paths
         const uibnode = RED.nodes.getNode(uibId)
-        const searchFolder = join(uibnode.customFolder, live === true ? uibnode.sourceFolder : '')
+
+        // Make sure we got a node
+        if (!uibnode) {
+            RED.log.error(`🌐🛑[UibFs:getInstanceLiveHtmlFiles] No node found for id="${uibId}" - called before all nodes loaded in Node-RED?`)
+            return []
+        }
+        // Make sure we got a uibuilder node
+        if (!uibnode.instanceFolder) {
+            RED.log.error(`🌐🛑[UibFs:getInstanceLiveHtmlFiles] Node id="${uibId}" - Is not a uibuilder node? (no instanceFolder property)`)
+            return []
+        }
+
+        const searchFolder = join(uibnode.instanceFolder, live === true ? uibnode.sourceFolder : '')
 
         // Defaults to finding everything in the search folder
         if (!filter) filter = ['*']
         if (!Array.isArray(filter)) filter = [filter]
+        if (filter.length === 0) filter = ['*']
 
         // Remove dangerous ../ segments from filters
         filter.forEach( (f, i) => {
@@ -522,7 +540,7 @@ class UibFs {
                 node: {
                     id: uibId,
                     name: uibnode.url,
-                    customFolder: uibnode.customFolder,
+                    instanceFolder: uibnode.instanceFolder,
                     liveFolder: uibnode.sourceFolder,
                 },
             },
