@@ -1,0 +1,517 @@
+[
+    {
+        "id": "39bcc3648d6fb922",
+        "type": "tab",
+        "label": "uib-html 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "2755433ec41a46d2",
+        "type": "group",
+        "z": "39bcc3648d6fb922",
+        "name": "Using a grid layout, \\n Add a new article, \\n append a list to it, \\n add some manual HTML, \\n Merge with the existing grid layout \\n Save to a new page. \\n ",
+        "style": {
+            "label": true,
+            "fill": "#ffefbf",
+            "fill-opacity": "0.6",
+            "color": "#000000"
+        },
+        "nodes": [
+            "96d408fd5c95b78b",
+            "880bc638748b26cc",
+            "a03d405996277874",
+            "32460335ec78fbd7",
+            "82fc23203a6dff35",
+            "130a3ff226f927b5",
+            "4736f215acd30277"
+        ],
+        "env": [
+            {
+                "name": "group",
+                "value": "group-1",
+                "type": "str"
+            }
+        ],
+        "x": 44,
+        "y": 143,
+        "w": 822,
+        "h": 258
+    },
+    {
+        "id": "6a4d6b173921e221",
+        "type": "group",
+        "z": "39bcc3648d6fb922",
+        "name": "This is the same as above. Except that it makes a change direct to the \\n live index.html page instead of saving to a file. (Does not use uib-html but rather another uib-element node)\\n ",
+        "style": {
+            "fill": "#ffffbf",
+            "fill-opacity": "0.5",
+            "label": true,
+            "color": "#000000"
+        },
+        "nodes": [
+            "fab4c7702273aa56",
+            "8ff6a4b91e3e2c67",
+            "c6f1176c318f97e4",
+            "b42c59e304cf5ad8",
+            "26c05ca66cf0efa2",
+            "bb2c109f1c1cb3b4",
+            "c054ed7eb78c83c5"
+        ],
+        "x": 44,
+        "y": 427,
+        "w": 672,
+        "h": 234
+    },
+    {
+        "id": "d6bdb7db0bce2a09",
+        "type": "uibuilder",
+        "z": "39bcc3648d6fb922",
+        "name": "Grid layout",
+        "topic": "",
+        "url": "uibhtml",
+        "instancePath": "",
+        "okToGo": true,
+        "fwdInMessages": false,
+        "allowScripts": false,
+        "allowStyles": false,
+        "copyIndex": true,
+        "templateFolder": "grid",
+        "extTemplate": "",
+        "showfolder": false,
+        "oldUrl": "uib-html",
+        "reload": true,
+        "sourceFolder": "src",
+        "deployedVersion": "8.0.0",
+        "showMsgUib": false,
+        "title": "My layout",
+        "descr": "",
+        "editurl": "vscode://file/D:/src\\nrcleanproj\\data\\projects\\clean1\\uibuilder/uibhtml/?windowId=_blank",
+        "x": 320,
+        "y": 100,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "96d408fd5c95b78b",
+        "type": "uib-element",
+        "z": "39bcc3648d6fb922",
+        "g": "2755433ec41a46d2",
+        "name": "Conv. to list",
+        "topic": "",
+        "elementtype": "ul",
+        "parent": "#myarticle p",
+        "parentSource": "",
+        "parentSourceType": "str",
+        "elementid": "mylist1",
+        "elementId": "",
+        "elementIdSourceType": "str",
+        "heading": "",
+        "headingSourceType": "str",
+        "headingLevel": "h2",
+        "data": "payload",
+        "dataSourceType": "msg",
+        "position": "last",
+        "positionSourceType": "str",
+        "passthrough": false,
+        "confData": {},
+        "x": 590,
+        "y": 280,
+        "wires": [
+            [
+                "4736f215acd30277"
+            ]
+        ]
+    },
+    {
+        "id": "880bc638748b26cc",
+        "type": "inject",
+        "z": "39bcc3648d6fb922",
+        "g": "2755433ec41a46d2",
+        "name": "",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 105,
+        "y": 280,
+        "wires": [
+            [
+                "a03d405996277874"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "a03d405996277874",
+        "type": "uib-tag",
+        "z": "39bcc3648d6fb922",
+        "g": "2755433ec41a46d2",
+        "name": "Create an <article>",
+        "topic": "",
+        "tag": "article",
+        "tagSource": "",
+        "tagSourceType": "str",
+        "parent": "main",
+        "parentSource": "",
+        "parentSourceType": "str",
+        "elementId": "myarticle",
+        "elementIdSourceType": "str",
+        "position": "last",
+        "positionSourceType": "str",
+        "slotSourceProp": "<h2>My new Card</h2><p>Some content</p>",
+        "slotSourcePropType": "str",
+        "attribsSource": "",
+        "attribsSourceType": "msg",
+        "slotPropMarkdown": false,
+        "x": 230,
+        "y": 280,
+        "wires": [
+            [
+                "32460335ec78fbd7"
+            ]
+        ]
+    },
+    {
+        "id": "32460335ec78fbd7",
+        "type": "change",
+        "z": "39bcc3648d6fb922",
+        "g": "2755433ec41a46d2",
+        "name": "Input an array",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "[\t    \"Item 1\",\t    \"Item 2\",\t    \"Item 3\" & $random()\t]",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 420,
+        "y": 280,
+        "wires": [
+            [
+                "96d408fd5c95b78b"
+            ]
+        ]
+    },
+    {
+        "id": "82fc23203a6dff35",
+        "type": "uib-html",
+        "z": "39bcc3648d6fb922",
+        "g": "2755433ec41a46d2",
+        "name": "",
+        "topic": "",
+        "useTemplate": true,
+        "url": "uibhtml",
+        "uibId": "d6bdb7db0bce2a09",
+        "templateFile": "src/index.html",
+        "selector": "",
+        "x": 520,
+        "y": 360,
+        "wires": [
+            [
+                "130a3ff226f927b5"
+            ]
+        ]
+    },
+    {
+        "id": "130a3ff226f927b5",
+        "type": "uib-save",
+        "z": "39bcc3648d6fb922",
+        "g": "2755433ec41a46d2",
+        "url": "uibhtml",
+        "uibId": "d6bdb7db0bce2a09",
+        "folder": "src",
+        "fname": "index2.html",
+        "createFolder": false,
+        "reload": false,
+        "usePageName": false,
+        "encoding": "utf8",
+        "mode": 438,
+        "name": "save to test/src/index2.html",
+        "topic": "",
+        "x": 720,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "4736f215acd30277",
+        "type": "change",
+        "z": "39bcc3648d6fb922",
+        "g": "2755433ec41a46d2",
+        "name": "Manually add HTML",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "<p style=\"background-color:magenta;\">This is <i>HTML</i> added manually in payload</p>",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "parent",
+                "pt": "msg",
+                "to": "#mylist1",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 360,
+        "wires": [
+            [
+                "82fc23203a6dff35"
+            ]
+        ]
+    },
+    {
+        "id": "cba0d76bf43ba664",
+        "type": "comment",
+        "z": "39bcc3648d6fb922",
+        "name": "Examples of using the uib-html node with uibuilder.",
+        "info": "",
+        "x": 230,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "f1d1c82441940d4e",
+        "type": "comment",
+        "z": "39bcc3648d6fb922",
+        "name": "Example updated: 2026-12-06 \\n Requires UIBUILDER v8.0+",
+        "info": "",
+        "x": 680,
+        "y": 51,
+        "wires": []
+    },
+    {
+        "id": "fe96921d08fc32a1",
+        "type": "link in",
+        "z": "39bcc3648d6fb922",
+        "name": "link in 6",
+        "links": [
+            "fab4c7702273aa56"
+        ],
+        "x": 135,
+        "y": 100,
+        "wires": [
+            [
+                "d6bdb7db0bce2a09"
+            ]
+        ]
+    },
+    {
+        "id": "fab4c7702273aa56",
+        "type": "link out",
+        "z": "39bcc3648d6fb922",
+        "g": "6a4d6b173921e221",
+        "name": "link out 6",
+        "mode": "link",
+        "links": [
+            "fe96921d08fc32a1"
+        ],
+        "x": 675,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "8ff6a4b91e3e2c67",
+        "type": "inject",
+        "z": "39bcc3648d6fb922",
+        "g": "6a4d6b173921e221",
+        "name": "",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 105,
+        "y": 500,
+        "wires": [
+            [
+                "c6f1176c318f97e4"
+            ]
+        ],
+        "l": false
+    },
+    {
+        "id": "c6f1176c318f97e4",
+        "type": "uib-tag",
+        "z": "39bcc3648d6fb922",
+        "g": "6a4d6b173921e221",
+        "name": "Create an <article>",
+        "topic": "",
+        "tag": "article",
+        "tagSource": "",
+        "tagSourceType": "str",
+        "parent": "main",
+        "parentSource": "",
+        "parentSourceType": "str",
+        "elementId": "myarticle",
+        "elementIdSourceType": "str",
+        "position": "last",
+        "positionSourceType": "str",
+        "slotSourceProp": "<h2>My new Card</h2><p>Some content</p>",
+        "slotSourcePropType": "str",
+        "attribsSource": "",
+        "attribsSourceType": "msg",
+        "slotPropMarkdown": false,
+        "x": 230,
+        "y": 500,
+        "wires": [
+            [
+                "b42c59e304cf5ad8"
+            ]
+        ]
+    },
+    {
+        "id": "b42c59e304cf5ad8",
+        "type": "change",
+        "z": "39bcc3648d6fb922",
+        "g": "6a4d6b173921e221",
+        "name": "Input an array",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "[\t    \"Item 1\",\t    \"Item 2\",\t    \"Item 3\" & $random()\t]",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 240,
+        "y": 560,
+        "wires": [
+            [
+                "26c05ca66cf0efa2"
+            ]
+        ]
+    },
+    {
+        "id": "26c05ca66cf0efa2",
+        "type": "uib-element",
+        "z": "39bcc3648d6fb922",
+        "g": "6a4d6b173921e221",
+        "name": "Conv. to list",
+        "topic": "",
+        "elementtype": "ul",
+        "parent": "#myarticle p",
+        "parentSource": "",
+        "parentSourceType": "str",
+        "elementid": "mylist1",
+        "elementId": "",
+        "elementIdSourceType": "str",
+        "heading": "",
+        "headingSourceType": "str",
+        "headingLevel": "h2",
+        "data": "payload",
+        "dataSourceType": "msg",
+        "position": "last",
+        "positionSourceType": "str",
+        "passthrough": false,
+        "confData": {},
+        "x": 410,
+        "y": 560,
+        "wires": [
+            [
+                "c054ed7eb78c83c5"
+            ]
+        ]
+    },
+    {
+        "id": "bb2c109f1c1cb3b4",
+        "type": "uib-element",
+        "z": "39bcc3648d6fb922",
+        "g": "6a4d6b173921e221",
+        "name": "Conv. to low-code",
+        "topic": "",
+        "elementtype": "html",
+        "parent": "parent",
+        "parentSource": "",
+        "parentSourceType": "msg",
+        "elementid": "manually-added",
+        "elementId": "",
+        "elementIdSourceType": "str",
+        "heading": "",
+        "headingSourceType": "str",
+        "headingLevel": "h2",
+        "data": "payload",
+        "dataSourceType": "msg",
+        "position": "last",
+        "positionSourceType": "str",
+        "passthrough": false,
+        "confData": {},
+        "x": 550,
+        "y": 620,
+        "wires": [
+            [
+                "fab4c7702273aa56"
+            ]
+        ]
+    },
+    {
+        "id": "c054ed7eb78c83c5",
+        "type": "change",
+        "z": "39bcc3648d6fb922",
+        "g": "6a4d6b173921e221",
+        "name": "Manually add HTML",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "<p style=\"background-color:magenta;\">This is <i>HTML</i> added manually in payload</p>",
+                "tot": "str"
+            },
+            {
+                "t": "set",
+                "p": "parent",
+                "pt": "msg",
+                "to": "#mylist1",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 340,
+        "y": 620,
+        "wires": [
+            [
+                "bb2c109f1c1cb3b4"
+            ]
+        ]
+    },
+    {
+        "id": "3aeccb49e5c323b2",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-uibuilder": "8.0.0"
+        }
+    }
+]
