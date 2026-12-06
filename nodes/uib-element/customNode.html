@@ -49,7 +49,7 @@
                     <input type="text" id="node-input-elementtype" style="width:70%;"></input>
                 </div>
 
-                <div id="type-info" aria-label="Type information" class="form-row form-tips node-help" style="width:89%"></div>
+                <div id="type-info" aria-label="Type information" class="form-row form-tips node-help"></div>
                 
                 <div aria-label="If supplied, must be unique on the page & retrigger of the node will REPLACE the element.&#10;If not supplied, element will always be ADDED to page." class="form-row">
                     <label for="node-input-elementid"><i class="fa fa-file-code-o"></i> HTML ID</label>
@@ -104,22 +104,19 @@
                     <input type="text" id="node-input-name">
                 </div>
                 
-                <div aria-label="Additional information" class="form-row form-tips node-help" style="width:89%">
+                <div aria-label="Additional information" class="form-row form-tips node-help">
                     <p>
                         Outputs a uibuilder <code>_ui</code> configuration object.
-                    </p>
-                    <p>
+                    </p><p>
                         Each output element is wrapped in a containing <code>&lt;div></code> tag
                         (except for the add table/list rows and the title element). It is that
                         tag that has the <code>id</code> on it.
-                    </p>
-                    <p>
+                    </p><p>
                         Send the output to a uibuilder main node and the resulting page(s) will have some
                         new UI elements added dynamically without the need for any coding. Use the default
                         "Blank" template to get a simple web page that will "just work". However, any of the 
-                        templates should easily accept the output of this node without coding needed.
-                    </p>
-                    <p>
+                        templates should easily accept the output of this node without coding needed.                        
+                    </p><p>
                         The output of the node can be further processed for more complex requirements. uib-element
                         nodes can also be chained together, simply use a change or function node to replace the
                         <code>msg.payload</code> in readiness for the next <code>uib-element</code> node. Leave
