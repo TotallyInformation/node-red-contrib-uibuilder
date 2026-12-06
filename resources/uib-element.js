@@ -4,7 +4,7 @@
 // NOTE: window.uibuilder is added - see `resources` folder
 
 // Isolate this code
-;(function () {
+;(function () { // eslint-disable-line @stylistic/no-extra-semi
     'use strict'
 
     // #region --------- module variables for the panel --------- //
@@ -22,8 +22,13 @@
      * @type {WidgetTypedInputType}
      */
     const stdStrTypes = [
-        'msg', 'flow', 'global',
-        'str', 'env', 'jsonata', 're',
+        'msg',
+        'flow',
+        'global',
+        'str',
+        'env',
+        'jsonata',
+        're',
     ]
     // Standard width for typed input fields
     const tiWidth = uibuilder.typedInputWidth
@@ -44,7 +49,7 @@
                 elTypes = data
             },
             fail: (_jqXHR, textStatus, errorThrown) => {
-                console.error( '🌐🛑[uib-element:onEditPrepare:getElTypes] Error ' + textStatus, errorThrown )
+                console.error('🌐🛑[uib-element:onEditPrepare:getElTypes] Error ' + textStatus, errorThrown)
             },
             error: function() {}, // No nr notify needed
         })
@@ -70,7 +75,7 @@
                 elTypes[elType].options = data.optsHtml
             },
             error: (xhr, textStatus, err) => { // No nr notify needed
-                console.error( '🌐🛑[uib-element:getOneType:getEl] Error ' + textStatus, err )
+                console.error('🌐🛑[uib-element:getOneType:getEl] Error ' + textStatus, err)
             },
         })
     }
@@ -91,7 +96,7 @@
         // console.log('confFns', confFns.type, confFns)
         // Re-constitute node.conf properties and values to the conf tab
         // TODO Deal with select tags
-        Object.keys(node.confData).forEach( conf => {
+        Object.keys(node.confData).forEach( (conf) => {
             $(`#conf-${type}-${conf}`).val(node.confData[conf])
         })
     }
@@ -103,7 +108,7 @@
         // Initial config data
         if (!node.confData) node.confData = {}
         if (node.parent === '' || !node.parent) $('#node-input-parent').val('body')
-        if (node.position === '' || !node.position ) {
+        if (node.position === '' || !node.position) {
             $('#node-input-position').val('last')
             node.position = 'last'
         }
@@ -121,40 +126,37 @@
                     value: 'elementType',
                     options: Object.values(elTypes),
                 }
-            ]
-        // On-change of element type, update the info panel
-        }).on('change', function() {
-            log('[uib-element:onEditPrepare] Element type changed. ', this.value)
-            // Get the description and adv options HTML, updates elTypes
-            getOneType(this.value)
-            log('[uib-element:onEditPrepare] Element description & adv. opts updated. ', this.value)
-
-            // @ts-ignore
-            if (elTypes[this.value].description === undefined) elTypes[this.value].description = 'No description available.'
-            // @ts-ignore
-            $('#type-info').html(elTypes[this.value].description)
-
-            // @ts-ignore
-            if ( elTypes[this.value].allowsParent === false ) $('#node-input-parent').prop('disabled', true)
-            else $('#node-input-parent').prop('disabled', false)
-
-            // @ts-ignore
-            if ( elTypes[this.value].allowsHead === false ) $('#node-input-heading').typedInput('disable')
-            else $('#node-input-heading').typedInput('enable')
-
-            // @ts-ignore
-            if ( elTypes[this.value].allowsPos === false ) $('#node-input-position').prop('disabled', true)
-            else $('#node-input-position').prop('disabled', false)
-
-            // TODO If type is heading - change parent to disabled (perhaps hide the input)
+            ],
         })
+            // On-change of element type, update the info panel
+            .on('change', function() {
+                log('[uib-element:onEditPrepare] Element type changed. ', this.value)
+                // Get the description and adv options HTML, updates elTypes
+                getOneType(this.value)
+                log('[uib-element:onEditPrepare] Element description & adv. opts updated. ', this.value)
+
+                // TODO If type is heading - change parent to disabled (perhaps hide the input)
+
+                if (elTypes[this.value].description === undefined) elTypes[this.value].description = 'No description available.'
+                $('#type-info').html(elTypes[this.value].description)
+
+                if (elTypes[this.value].allowsParent === false) $('#node-input-parent').prop('disabled', true)
+                else $('#node-input-parent').prop('disabled', false)
+
+                if (elTypes[this.value].allowsHead === false) $('#node-input-heading').typedInput('disable')
+                else $('#node-input-heading').typedInput('enable')
+
+                if (elTypes[this.value].allowsPos === false) $('#node-input-position').prop('disabled', true)
+                else $('#node-input-position').prop('disabled', false)
+            })
 
         // parent selector typed input - https://nodered.org/docs/api/ui/typedInput/
         $('#node-input-parent').typedInput({
             types: stdStrTypes,
             default: 'str',
             typeField: $('#node-input-parentSourceType'),
-        }).typedInput('width', tiWidth)
+        })
+            .typedInput('width', tiWidth)
 
         // element id typed input
         $('#node-input-elementid')
@@ -162,34 +164,39 @@
                 types: stdStrTypes,
                 default: 'str',
                 typeField: $('#node-input-elementIdSourceType'),
-            }).typedInput('width', tiWidth)
+            })
+            .typedInput('width', tiWidth)
 
         // Set up optional heading input
         $('#node-input-heading').typedInput({
             types: stdStrTypes,
             default: 'str',
             typeField: $('#node-input-headingSourceType'),
-        }).typedInput('width', '40%')
+        })
+            .typedInput('width', '40%')
 
         // @ts-ignore core data typed input
         $('#node-input-data').typedInput({
             // types: stdStrTypes,
             default: 'msg',
             typeField: $('#node-input-dataSourceType'),
-        }).on('change', function(event, type, value) {
+        })
+            .on('change', function(event, type, value) {
             // console.log('change')
-            if ( type === 'msg' && !this.value ) {
-                $('#node-input-data').typedInput('value', 'payload')
+                if (type === 'msg' && !this.value) {
+                    $('#node-input-data').typedInput('value', 'payload')
                 // console.log('change 2')
-            }
-        } ).typedInput('width', tiWidth)
+                }
+            } )
+            .typedInput('width', tiWidth)
 
         // position typed input
         $('#node-input-position').typedInput({
             types: stdStrTypes,
             default: 'str',
             typeField: $('#node-input-positionSourceType'),
-        }).typedInput('width', tiWidth)
+        })
+            .typedInput('width', tiWidth)
 
         // Ensure data value never blank
         // $('#node-input-data').on('change', function(event, type, value) {
@@ -222,27 +229,28 @@
             // scrollable: true,
             // collapsible: true,
             onchange: function (tab) {
-                $('#el-tabs-content').children().hide()
+                $('#el-tabs-content').children()
+                    .hide()
                 // Populate the element config tab based on type
-                if ( tab.id === 'el-tab-conf') {
+                if (tab.id === 'el-tab-conf') {
                     advElTab(node)
                 } else {
                     $('#el-tab-conf').empty()
                 }
                 $('#' + tab.id).show()
-            }
+            },
         })
         tabs.addTab({
             id: 'el-tab-main',
-            label: 'Main'
+            label: 'Main',
         })
         tabs.addTab({
             id: 'el-tab-conf',
-            label: 'Element Config'
+            label: 'Element Config',
         })
 
         uibuilder.doTooltips('#ti-edit-panel') // Do this at the end
-    } // ----- end of onEditPrepare() ----- //
+    }
 
     /** Prep for save
      * @param {*} node A node instance as seen from the Node-RED Editor
@@ -253,9 +261,9 @@
             node.changed = true
             RED.nodes.dirty(true)
         })
-    } // ----- end of onEditPrepare() ----- //
+    }
 
-    //#region ---- Validation functions ---- //
+    // #region ---- Validation functions ---- //
 
     /** Validate a typed input as a string
      * Must not be JSON. Can be a number only if allowNum=true. Can be an empty string only if allowBlank=true
@@ -264,7 +272,7 @@
      * @param {string} inpName Input field name
      * @param {boolean} allowBlank true=allow blank string. Default=true
      * @param {boolean} allowNum true=allow numeric input. Default=false
-     * @returns {boolean} True if valid
+     * @return {boolean} True if valid
      */
     function tiValidateOptString(value, inpName, allowBlank = true, allowNum = false) {
         let isValid = true
@@ -278,48 +286,48 @@
             // console.log({ name: inpName, why: 'Blank failed', value: value, allowBlank: allowBlank })
         }
 
-        if ( allowNum === false && (value !== '' && !isNaN(Number(value))) ) {
+        if (allowNum === false && (value !== '' && !isNaN(Number(value)))) {
             isValid = false
             // console.log({ name: inpName, why: 'Num failed', value: value, allowNum: allowNum })
         }
 
-        if ( f === '{' || f === '[' ) isValid = false
+        if (f === '{' || f === '[') isValid = false
 
         $(`#node-input-${inpName} + .red-ui-typedInput-container`).css('border-color', isValid ? 'var(--red-ui-form-input-border-color)' : 'red')
         return isValid
     }
 
-    //#endregion ---- Validation functions ---- //
+    // #endregion ---- Validation functions ---- //
 
     RED.nodes.registerType(moduleName, {
         defaults: {
-            name: { value: '' },
-            topic: { value: '' },
+            name: { value: '', },
+            topic: { value: '', },
 
-            elementtype: { value: 'table', required: true },
+            elementtype: { value: 'table', required: true, },
 
-            parent: { value: 'body', validate: (v) => tiValidateOptString(v, 'parent', false, false) },
-            parentSource: { value: '' }, // ! only here to allow for migration to parentSource field - remove after go-live of v6.1
-            parentSourceType: { value: 'str' },
+            parent: { value: 'body', validate: v => tiValidateOptString(v, 'parent', false, false), },
+            parentSource: { value: '', }, // ! only here to allow for migration to parentSource field - remove after go-live of v6.1
+            parentSourceType: { value: 'str', },
 
-            elementid: { value: '', validate: (v) => tiValidateOptString(v, 'elementid', true, false) },
-            elementId: { value: '' }, // ! TODO remove after go-live 6.1
-            elementIdSourceType: { value: 'str' },
+            elementid: { value: '', validate: v => tiValidateOptString(v, 'elementid', true, false), },
+            elementId: { value: '', }, // ! TODO remove after go-live 6.1
+            elementIdSourceType: { value: 'str', },
 
-            heading: { value: '', validate: (v) => tiValidateOptString(v, 'heading', true, false) },
-            headingSourceType: { value: 'str' },
-            headingLevel: { value: 'h2', required: true },
+            heading: { value: '', validate: v => tiValidateOptString(v, 'heading', true, false), },
+            headingSourceType: { value: 'str', },
+            headingLevel: { value: 'h2', required: true, },
 
-            data: { value: 'payload' },
-            dataSourceType: { value: 'msg' },
+            data: { value: 'payload', },
+            dataSourceType: { value: 'msg', },
 
-            position: { value: 'last', validate: (v) => tiValidateOptString(v, 'position', false, true) },
-            positionSourceType: { value: 'str' },
+            position: { value: 'last', validate: v => tiValidateOptString(v, 'position', false, true), },
+            positionSourceType: { value: 'str', },
 
-            passthrough: { value: false },
+            passthrough: { value: false, },
 
             // Configuration data specific to the chosen type
-            confData: { value: {} },
+            confData: { value: {}, },
         },
         align: 'left',
         inputs: 1,
