@@ -48,16 +48,17 @@
 #ti-edit-panel {
     line-height: 1.5;
     /* width: 450px; */
+    /* intrinsic inline size is treated as 0, so the tray ignores the text, needs Chrome 105+, Firefox 101+ or Safari 16+ */
+    contain: inline-size;
 }
 
 #ti-edit-panel .form-tips {
-    margin-bottom: var(--uib-margin-bottom);
-    /* margin-left: auto; */
-    /* margin-right: auto; */
     max-width: unset;
-    width: 95%;
-    font-size: smaller;
-    line-height: 1.5;
+    overflow-wrap: break-word;
+}
+
+#ti-edit-panel .form-tips hr,  #ti-edit-panel fieldset hr {
+    margin: 0.5em 0;
 }
 
 #ti-edit-panel .red-ui-typedInput-container {
@@ -68,9 +69,8 @@
     border-style: groove;
     border-color: var(--red-ui-primary-background);
     border-width: 2px;
-    padding-left: .3em;
-    min-inline-size: calc(var(--min-editor-panel-width) - 8px);
-    /* display: inline-block; */
+    padding: .5em;
+    min-inline-size: calc(var(--min-editor-panel-width) - 5em);
 }
 #ti-edit-panel legend {
     width:fit-content;
@@ -85,6 +85,10 @@
     display: inline-block;
     width: auto; 
     vertical-align: top;
+}
+
+#ti-edit-panel .tabs-row {
+    margin-bottom: 0.5em;
 }
 
 #ti-edit-panel .form-row {
@@ -142,12 +146,10 @@
     --typedInput-width-adjust: 160px;
 }
 
+/* uibuilder node info buttons */
 .uib-info-bar {
     display: flex;
     justify-content: space-between;
-    width: var(--min-editor-panel-width);
-    margin-left: auto;
-    margin-right: auto;
 }
 
 /* Context selectors () e.g. uib-cache */
@@ -168,4 +170,31 @@
 /* Sidebar UI content */
 #uib-sidebar-ui {
     margin: 0.5rem;
+}
+
+/* #region ──── Merge text on the right of a checkbox ─────────── */
+/* Add uib-merge-row to the containing div, then wrap the text
+   with a <span class="uib-merge-row-text"> */
+.uib-merge-row {
+    display: flex;
+    align-items:start;
+    gap: 0.5em;
+}
+.uib-merge-row label {
+    flex: none;            /* keep Node-RED's label width */
+}
+.uib-merge-row input[type='checkbox'] {
+    flex: none;
+    margin-right: 1em;
+}
+.uib-merge-row-text {
+    flex: 1 1 0;
+    min-width: 0;
+    contain: inline-size;  /* stops the text widening the tray, as before */
+    overflow-wrap: anywhere;
+}
+/* #endregion ───────────────────────────────────────────────── */
+
+.hidden {
+    display: none !important;
 }
