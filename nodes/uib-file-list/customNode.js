@@ -22,7 +22,7 @@
  * @typedef {import('../../typedefs').runtimeNodeConfig} runtimeNodeConfig
  * @typedef {import('../../typedefs').runtimeNode} runtimeNode
  * @typedef {import('../../typedefs.js').uibCustomLogger} uibCustomLogger
- * @typedef {import('../../typedefs').uibFileListNode} uibFileListNode <= Change this to be specific to this node
+ * @typedef {import('../../typedefs').uibFileListNode} uibFileListNode
  */
 
 // #region ----- Module level variables ---- //
@@ -74,7 +74,7 @@ function ModuleDefinition(RED) {
 /** 2) This is run when an actual instance of our node is committed to a flow
  * type {function(this:runtimeNode&senderNode, runtimeNodeConfig & senderNode):void}
  * @param {runtimeNodeConfig & uibFileListNode} config The Node-RED node instance config object
- * @this {runtimeNode & uibFileListNode}
+ * @this {uibFileListNode & runtimeNode}
  */
 function nodeInstance(config) {
     // As a module-level named function, it will inherit `mod` and other module-level variables
@@ -83,7 +83,7 @@ function nodeInstance(config) {
     const RED = mod.RED
     if (RED === null) return
 
-    // @ts-ignore Create the node instance - `this` can only be referenced AFTER here
+    // Create the node instance - `this` can only be referenced AFTER here
     RED.nodes.createNode(this, config)
 
     /** Transfer config items from the Editor panel to the runtime */
@@ -92,11 +92,12 @@ function nodeInstance(config) {
     this.url = config.url ?? ''
     this.uibId = config.uibId ?? ''
     this.folder = config.folder ?? ''
-    // @ts-ignore
+    this.fullPath = config.fullPath ?? ''
+    // @ts-ignore We know that if it exists, it will be a string in config
     this.filter = config.filter ? config.filter.split(',') : []
     this.exclude = config.exclude ?? ''
     this.urlOut = config.urlOut ?? true
-    this.live = config.live ?? true
+    this.uselive = config.uselive ?? true
     this.fullPrefix = config.fullPrefix ?? true
 
     if (this.url === '' || this.uibId === '') {
@@ -106,7 +107,7 @@ function nodeInstance(config) {
 
     /** Handle incoming msg's - note that the handler fn inherits `this` */
     this.on('input', inputMsgHandler)
-} // ---- End of nodeInstance ---- //
+}
 
 /** 3) Run whenever a node instance receives a new input msg
  * NOTE: `this` context is still the parent (nodeInstance).
@@ -119,10 +120,12 @@ function nodeInstance(config) {
 async function inputMsgHandler(msg, send, done) {
     // const RED = mod.RED
 
-    msg.payload = await fslib.searchInstance(this.uibId, this.live, this.filter, this.exclude, this.urlOut, this.fullPrefix)
+    // @ts-ignore exclude can be string or array<string>
+    msg.payload = await fslib.searchInstance(this.uibId, this.uselive, this.filter, this.exclude, this.urlOut, this.fullPrefix)
+    const resultsLength = msg.payload?.results.length ?? 0
 
-    this.statusDisplay = { fill: 'blue', shape: 'dot', text: `Found: ${msg.payload.length}`, }
-    setNodeStatus( this )
+    this.statusDisplay = { fill: 'blue', shape: 'dot', text: `Found: ${resultsLength}`, }
+    setNodeStatus(this)
 
     if (this.topic) msg.topic = this.topic
 
@@ -130,7 +133,7 @@ async function inputMsgHandler(msg, send, done) {
 
     // We are done
     done()
-} // ----- end of inputMsgHandler ----- //
+}
 
 // Export the module definition (1), this is consumed by Node-RED on startup.
 module.exports = ModuleDefinition

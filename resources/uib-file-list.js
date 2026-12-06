@@ -1,5 +1,5 @@
 // NOTE: window.uibuilder is added - see `resources` folder
-;(function () {
+;(function () { // eslint-disable-line @stylistic/no-extra-semi
     'use strict'
 
     // #region --------- module variables for the panel --------- //
@@ -40,7 +40,10 @@
     function srchRoot(node) {
         if (node.uibId) {
             const uibNode = RED.nodes.node(node.uibId)
-            if (uibNode) $('#srch-root').text(`${RED.settings.uibFileListRootFolder}/${uibNode.url}/${node.live ? uibNode.sourceFolder : ''}`)
+            if (uibNode) {
+                const path = node.fullPath = `${RED.settings.uibFileListRootFolder}/${uibNode.url}/${node.uselive ? uibNode.sourceFolder : ''}`
+                $('#srch-root').text(path)
+            }
         } else {
             $('#srch-root').text('⟪ Select UIBUILDER instance above ⟫')
         }
@@ -50,13 +53,22 @@
      * @param {*} node A node instance as seen from the Node-RED Editor
      */
     function onEditPrepare(node) {
+        // initial checkbox states
+        if (node.uselive === undefined) node.uselive = true
+        $('#node-input-uselive').prop('checked', node.uselive)
+
         // Deal with the url
         getUrls()
 
-        $('#node-input-live')
-            .on('change', function() {
-                node.live = this.checked
-                srchRoot(node)
+        $('#node-input-uselive')
+            .on('change', function(evt) {
+                if (this.checked !== node.uselive) {
+                    // Still don't know why I need to do these next 2 lines!
+                    node.dirty = true
+                    node.changed = true
+                    node.uselive = this.checked
+                    srchRoot(node)
+                }
             })
 
         $('#node-input-url')
@@ -68,7 +80,7 @@
                 srchRoot(node)
             })
 
-        if ( node.url && node.url.length > 0 ) {
+        if (node.url && node.url.length > 0) {
             $(`#node-input-url option[value="${node.url}"]`).prop('selected', true)
             $('#node-input-url').val(node.url)
         }
@@ -79,7 +91,7 @@
     /** Validation function for the URL field - Also updates uibId or url if needed - incl blank on import
      * @param {*} v Value
      * @param {undefined} opt Enables none-bool returns
-     * @returns {boolean|string} TRUE if the URL is valid
+     * @return {boolean|string} TRUE if the URL is valid
      */
     function chkUrl(v, opt) {
         this.valid = true
@@ -94,7 +106,7 @@
             this.uibId = ''
             this.valid = false
             this.changed = true
-        } else if ( this.uibId && this.uibId in uibInstances ) {
+        } else if (this.uibId && this.uibId in uibInstances) {
             // console.log( 'uibuilder node ID is known', url, this.url, this.uibId)
             // We know the ID, always look up the latest name
             const chkUrl = uibInstances[this.uibId]
@@ -104,7 +116,7 @@
                 this.changed = true
             }
             this.url = uibInstances[this.uibId]
-        } else if ( Object.values(uibInstances).includes(url) ) {
+        } else if (Object.values(uibInstances).includes(url)) {
             // console.log( 'We didnt know the id but we found the url', url, this.uibId, Object.keys(uibInstances)[Object.values(uibInstances).indexOf(url)])
             // We didn't know the ID but we know the last url so set the ID - always force a redeploy in this case
             this.uibId = uibInstances[Object.keys(uibInstances)[Object.values(uibInstances).indexOf(url)]]
@@ -128,11 +140,12 @@
             uibId: { value: '', }, // ID of selected uibuilder instance
 
             folder: { value: 'src', },
+            fullPath: { value: '', },
             filter: { value: '', },
             exclude: { value: '', },
 
             urlOut: { value: true, },
-            live: { value: true, },
+            uselive: { value: true, },
             fullPrefix: { value: true, },
         },
         align: 'left',
