@@ -26,10 +26,43 @@
             <input type="text" id="node-input-name">
         </div>
 
-        <div aria-label="If selected, msg.template or the uibuilder blank template will be used as a wrapper for the output HTML" class="form-row">
+        <div aria-label="If selected, msg.template or the uibuilder blank template will be used as a wrapper for the output HTML" class="form-row uib-merge-row">
             <label for="node-input-useTemplate">Merge HTML Template?</label>
-            <input type="checkbox" id="node-input-useTemplate" style="width: auto;vertical-align: top;">
+            <input type="checkbox" id="node-input-useTemplate">
+            <span class="uib-merge-row-text">
+                If selected, input is merged with source HTML.
+                If not selected and saving to a uibuilder instance, ensure that you include uibuilder's requisites.
+            </span>
         </div>
+        <fieldset id="uib-url-select">
+            <div aria-label="uibuilder instance URL used to fetch the merge source from" class="form-row" title="uibuilder instance URL used to fetch the merge source from">
+                <label for="node-input-url"><i class="fa fa-globe"></i> Src URL</label>
+                <select id="node-input-url">
+                    <option value="" name="">--choose a uibuilder instance--</option>
+                </select>
+            </div>
+            <div aria-label="Instance file to use as template" class="form-row" title="Instance file to use as template">
+                <label for="node-input-templateFile"><i class="fa fa-file"></i> Src File</label>
+                <input type="text" id="node-input-templateFile">
+            </div>
+            <div aria-label="CSS Selector of element that will be the parent of the inserted data" class="form-row" title="CSS Selector of element that will be the parent of the inserted data">
+                <label for="node-input-selector"><i class="fa fa-level-up"></i> Parent</label>
+                <input type="text" id="node-input-selector">
+            </div>            
+            <div aria-label="Information" class="form-row form-tips node-help">
+                <p>
+                    UIBUILDER no-/low-code inputs are merged according to their configuration.
+                    They should have appropriate parent selectors specified.
+                </p>
+                <p>
+                    Straight HTML payloads must either set the "Parent" above or leave that blank and provide a
+                    <code>msg.parent</code> property, a CSS selector that will be used as the merge parent.
+                </p>
+                <p>
+                    If the parent cannot be found or is not set, the content will be merged at the end of the body.
+                </p>
+            </div>
+        </fieldset>
         
     </div>
 </script>
