@@ -588,12 +588,17 @@
  */
 
 /** uibHtmlNode (HTML Node)
- * @typedef {{
- *   name: string;
- *   topic: string;
- *   useTemplate: boolean;
- *   _ui: any;
- * }} uibHtmlNode
+ * @typedef {object} uibHtmlNode uib-html node definition
+ * @property {string} name Descriptive name, only used by Editor
+ * @property {string} topic msg.topic overrides incoming msg.topic
+ * @property {boolean} useTemplate Whether to use a merge template (default=false)
+ * @property {string} url uibuilder url as template source
+ * @property {string} templateFile Source uibuilder instance template folder (defalt="src/index.html")
+ * @property {string} uibId The node id of the source uibuilder instance
+ * @property {string} selector CSS Selector of the parent element - new content merged to the end of this
+ * @property {any} _ui ??
+ * @property {string} templateFolder DEPRECATED
+ * @property {string} extTemplate DEPRECATED
  */
 
 /** uibSaveNode (Save Node)
