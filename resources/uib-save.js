@@ -1,11 +1,14 @@
-// NOTE: window.uibuilder is added - see `resources` folder
-;(function () {
+/** Editor code for uib-save
+ * @author Julian Knight (Totally Information)
+ * (c) Julian Knight (Totally Information), 2013-2026
+ */
+;(function () { // eslint-disable-line @stylistic/no-extra-semi
     'use strict'
 
     // #region --------- module variables for the panel --------- //
 
     // NOTE: window.uibuilder is added by editor-common.js - see `resources` folder
-    const uibuilder = window['uibuilder'] // eslint-disable-line no-redeclare
+    const uibuilder = window['uibuilder']
     // const log = uibuilder.log
 
     /** Module name must match this nodes html file @constant {string} moduleName */
@@ -25,12 +28,12 @@
         // Rebuild the drop-down
         Object.keys(uibuilder.sortInstances(uibInstances)).forEach( (key, i, arr) => {
             $('#node-input-url').append($('<option>', {
-                value: uibInstances[key],
-                text: uibInstances[key],
+                'value': uibInstances[key],
+                'text': uibInstances[key],
                 'data-id': key,
             }))
         })
-    } // ---- end of getUrls ---- //
+    }
 
     /** Prep for edit
      * @param {*} node A node instance as seen from the Node-RED Editor
@@ -52,7 +55,7 @@
                 // console.log('>> URL Change >>', this.value, node.uibId, Object.keys(uibInstances)[Object.values(uibInstances).indexOf(this.value)])
             })
 
-        if ( node.url && node.url.length > 0 ) {
+        if (node.url && node.url.length > 0) {
             $(`#node-input-url option[value="${node.url}"]`).prop('selected', true)
             $('#node-input-url').val(node.url)
         }
@@ -79,12 +82,12 @@
         })
 
         uibuilder.doTooltips('#ti-edit-panel') // Do this at the end
-    } // ----- end of onEditPrepare() ----- //
+    }
 
     /** Validation function for the URL field - Also updates uibId or url if needed - incl blank on import
      * @param {*} v Value
      * @param {undefined} opt Enables none-bool returns
-     * @returns {boolean|string} TRUE if the URL is valid
+     * @return {boolean|string} TRUE if the URL is valid
      */
     function chkUrl(v, opt) {
         this.valid = true
@@ -99,7 +102,7 @@
             this.uibId = ''
             this.valid = false
             this.changed = true
-        } else if ( this.uibId && this.uibId in uibInstances ) {
+        } else if (this.uibId && this.uibId in uibInstances) {
             // console.log( 'uibuilder node ID is known', url, this.url, this.uibId)
             // We know the ID, always look up the latest name
             const chkUrl = uibInstances[this.uibId]
@@ -109,7 +112,7 @@
                 this.changed = true
             }
             this.url = uibInstances[this.uibId]
-        } else if ( Object.values(uibInstances).includes(url) ) {
+        } else if (Object.values(uibInstances).includes(url)) {
             // console.log( 'We didnt know the id but we found the url', url, this.uibId, Object.keys(uibInstances)[Object.values(uibInstances).indexOf(url)])
             // We didn't know the ID but we know the last url so set the ID - always force a redeploy in this case
             this.uibId = uibInstances[Object.keys(uibInstances)[Object.values(uibInstances).indexOf(url)]]
@@ -126,17 +129,17 @@
     // @ts-ignore
     RED.nodes.registerType(moduleName, {
         defaults: {
-            url: { value: '', required: true, validate: chkUrl },
-            uibId: { value: '' }, // ID of selected uibuilder instance
+            url: { value: '', required: true, validate: chkUrl, },
+            uibId: { value: '', }, // ID of selected uibuilder instance
             folder: { value: 'src', },
             fname: { value: '', },
             createFolder: { value: false, },
             reload: { value: false, },
             usePageName: { value: false, },
-            encoding: { value: 'utf8' },
-            mode: { value: 0o666 },
-            name: { value: '' },
-            topic: { value: '' },
+            encoding: { value: 'utf8', },
+            mode: { value: 0o666, },
+            name: { value: '', },
+            topic: { value: '', },
         },
         align: 'left',
         inputs: 1,
