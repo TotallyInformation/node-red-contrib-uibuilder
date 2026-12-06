@@ -30,8 +30,9 @@
             <label for="node-input-useTemplate">Merge HTML Template?</label>
             <input type="checkbox" id="node-input-useTemplate">
             <span class="uib-merge-row-text">
-                If selected, input is merged with source HTML.
-                If not selected and saving to a uibuilder instance, ensure that you include uibuilder's requisites.
+                If selected, input merged with source HTML.
+                If not & saving to uibuilder instance, ensure uibuilder's requisites included.
+                <code>msg.payload</code> is merged after <code>msg._ui</code>.
             </span>
         </div>
         <fieldset id="uib-url-select">
@@ -57,9 +58,9 @@
                 <p>
                     Straight HTML payloads must either set the "Parent" above or leave that blank and provide a
                     <code>msg.parent</code> property, a CSS selector that will be used as the merge parent.
-                </p>
-                <p>
                     If the parent cannot be found or is not set, the content will be merged at the end of the body.
+                </p><p>
+                    <code>msg.payload</code> is treated as HTML and merged after any no-/low-code (<code>msg._ui</code>)
                 </p>
             </div>
         </fieldset>

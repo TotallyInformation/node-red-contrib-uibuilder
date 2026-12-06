@@ -2,23 +2,35 @@
 <script type="text/html" data-help-name="uib-html">
 
 <p>
-    Converts <span class="uib-name"><span class="uib-red">UI</span>BUILDER</span> low-code UI description data into HTML. Send a <code>msg._ui</code> object to the node, 
-    the output will be HTML in <code>msg.payload</code>. 
-    <a href="../docs/nodes/uib-html" target="_blank">Details</a>.
+    Converts <code>msg.payload</code> input & <span class="uib-name"><span class="uib-red">UI</span>BUILDER</span>
+    low-code UI description data into HTML. Send a payload and/or <code>msg._ui</code> object to the node, 
+    the output is HTML in <code>msg.payload</code>. 
+</p>
+<p><a href="../docs/nodes/uib-html" target="_blank">Documentation</a>.</p>
+<p>
+    Note that any <code>msg.payload</code> is treated as HTML and merged <i>after</i> any
+    no-/low-code (<code>msg._ui</code>). Payload is wrapped in a div with an id of "uib-html-merged".
 </p>
 
 <h3>Inputs</h3>
 <dl class="message-properties">
-    <dt>_ui <span class="property-type">object</span></dt>
+    <dt class="optional">_ui <span class="property-type">object</span></dt>
     <dd>
         uibuilder low-code UI definition that will be "hydrated" to full HTML
         by this node.
     </dd>
 
-    <dt class="optional">template <span class="property-type">string</span></dt>
+    <dt class="optional">payload <span class="property-type">string</span></dt>
     <dd>
-        HTML string that will be wrapped around the <code>msg._ui</code> generated
-        HTML output if the template option is ticked in the settings.
+        Merged into the output <i>after</i> any <code>msg._ui</code> content
+        as HTML wrapped in a div with id="uib-html-merged".
+    </dd>
+
+    <dt class="optional">parent <span class="property-type">CSS selector string</span></dt>
+    <dd>
+        CSS Selector specifying the parent element on-page that the <code>payload</code> output
+        is attached to (at the end). Ignored by <code>_ui</code> inputs. If not found, payload
+        content will be added to the end of the <code>&lt;body></code> element.
     </dd>
 
     <dt class="optional">topic <span class="property-type">string</span></dt>
@@ -28,15 +40,16 @@
 </dl>
 
 <h3>Outputs</h3>
+<p>Note that the output message is a new message.</p>
 <dl class="message-properties">
     <dt>payload <span class="property-type">string</span></dt>
     <dd>
-        Display name (only used in the Editor for display).
+        The resulting HTML string.
     </dd>
 
     <dt>topic <span class="property-type">string</span></dt>
     <dd>
-        The input topic.
+        The input topic or the topic set in the node.
     </dd>
 </dl>
 
@@ -57,9 +70,24 @@
     <dd>
         If selected, the input will be wrapped in an HTML template.
     </dd>
+
+    <p>These are only visible if the merge flag is checked.</p>
+    <dt class="optional">Src URL <span class="property-type">selection</span></dt>
     <dd>
-        The template can be provided in msg.template as a string.
-        Or, if not provided, the node will add uibuilder's default "blank" template.
+        A drop-down showing all deployed uibuilder node instances by their URL.
+    </dd>
+    <dd>
+        Select one in order to determine which template file will be used.
+    </dd>
+
+    <dt class="optional">Merge HTML Template? <span class="property-type">boolean</span></dt>
+    <dd>
+        If selected, the input will be wrapped in an HTML template.
+    </dd>
+
+    <dt class="optional">Merge HTML Template? <span class="property-type">boolean</span></dt>
+    <dd>
+        If selected, the input will be wrapped in an HTML template.
     </dd>
 </dl>
 

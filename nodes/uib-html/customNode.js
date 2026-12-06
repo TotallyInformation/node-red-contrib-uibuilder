@@ -22,7 +22,7 @@
  * @typedef {import('../../typedefs').runtimeNodeConfig} runtimeNodeConfig
  * @typedef {import('../../typedefs').runtimeNode} runtimeNode
  * @typedef {import('../../typedefs.js').uibCustomLogger} uibCustomLogger
- * @typedef {import('../../typedefs').uibHtmlNode} uibHtmlNode <= Change this to be specific to this node
+ * @typedef {import('../../typedefs').uibHtmlNode} uibHtmlNode
  */
 
 // #region ----- Module level variables ---- //
@@ -33,6 +33,7 @@ clog.debug('Loading')
 // NOTE: Since v8.0.0 lazy load jsdom since it is slow to load
 let JSDOM
 
+const { join, } = require('node:path')
 // Ui class copied from src/front-end-module/ui.js
 const Ui = require('../libs/ui.cjs').default // Grab default otherwise this fails thanks to ESBUILD
 // uibuilder file handler
@@ -63,53 +64,97 @@ const mod = {
  * @this {runtimeNode & uibHtmlNode}
  */
 async function inputMsgHandler(msg, send, done) {
-    // const RED = mod.RED
+    const RED = mod.RED
 
     // TODO: Add config switch to wrap in template
 
     // If msg has _ui property - is it from the client? If so, remove it.
-    if (msg._ui && msg._ui.from && msg._ui.from === 'client') delete msg._ui
+    if (msg?._ui?.from === 'client') delete msg._ui
 
-    let template = /* html*/'<!DOCTYPE html>'
+    let selector = 'body'
+    let template = ''
     if (this.useTemplate === true) {
-        if (msg.template && (typeof msg.template) === 'string') template = msg.template
-        else template = await fs.getTemplateFile('blank', 'src/index.html')
-    }
-
-    if (msg._ui) {
-        if (!JSDOM) { // Lazy load jsdom since it is slow to load
-            JSDOM = require('jsdom').JSDOM
+        const srcNode = RED.nodes.getNode(this.uibId)
+        if (!srcNode) {
+            this.error(`Source node not found. Node ID="${this.uibId}"`)
+            done()
+            return
+        }
+        if (!this.templateFile) {
+            this.error('No template file path specified.')
+            done()
+            return
         }
 
-        const dom = new JSDOM(template)
+        selector = this.selector
+        if (msg.parent && !selector) {
+            selector = msg.parent
+        }
+        if (selector === '') selector = 'body'
 
-        // Create instance of ui class
-        const ui = new Ui(dom.window, null, null)
+        const filePath = join(srcNode.instanceFolder, this.templateFile)
 
-        // Updates the virtual DOM
-        ui.ui(msg._ui)
-
-        // Copy the input msg
-        const out = { ...msg, }
-        // remove _ui
-        delete out._ui
-
-        // Add the topic defined in the editor if not supplied by the msg
-        if (!msg.topic && this.topic) out.topic = this.topic
-
-        // add the HTML
         try {
-            out.payload = dom.serialize()
-        } catch (err) {
-            mod.RED.log.error(`🌐🛑[uib-html:inputMsgHandler] Cannot serialise the DOM. ${err.message} `, err)
+            template = await fs.readFile(filePath, 'utf8')
+        } catch (e) {
+            this.error(`Could not read template. ${e.message}`)
+            done()
+            return
         }
+        // clog.info('template', this.url, this.uibId, this.templateFile, srcNode.instancePath, srcNode.sourceFolder, srcNode.instanceFolder, { selector, filePath, srcContent, })
+        // clog.info('template', { selector, filePath, template, })
 
-        // And send it on its way
-        send(out)
-
-        // Make sure that the v DOM is closed down
-        dom.window.close()
+        // if (msg.template && (typeof msg.template) === 'string') template = msg.template
+        // else template = await fs.getTemplateFile('blank', 'src/index.html')
     }
+
+    if (!JSDOM) { // Lazy load jsdom since it is slow to load
+        JSDOM = require('jsdom').JSDOM
+    }
+    const dom = new JSDOM(template)
+
+    // Make sure we have a uibuilder _ui prop. See https://totallyinformation.github.io/node-red-contrib-uibuilder/#/client-docs/config-driven-ui
+    if (!msg._ui) msg._ui = { mode: 'update', _ui: [], }
+
+    // Merge the payload - assumes that the payload is an HTML string
+    msg._ui.push({
+        method: 'replace',
+        components: [{
+            id: 'uib-html-merged',
+            type: 'html',
+            parent: selector,
+            position: 'last',
+            slot: msg.payload,
+        }],
+    })
+
+    // Create instance of ui class
+    const ui = new Ui(dom.window, null, null)
+
+    // Updates the virtual DOM
+    ui.ui(msg._ui)
+
+    // Copy the input msg
+    const out = {
+        topic: msg.topic ?? this.topic ?? '',
+    }
+
+    // Keep req & res from core http-in node as these are needed for http-response
+    if (msg.req) {
+        out.req = msg.req
+        out.res = msg.res
+    }
+
+    // add the HTML And send it on its way
+    try {
+        out.payload = dom.serialize()
+        send(out)
+    } catch (err) {
+        mod.RED.log.error(`🌐🛑[uib-html:inputMsgHandler] Cannot serialise the DOM. ${err.message} `, err)
+    }
+
+    // Make sure that the v DOM is closed down
+    dom.window.close()
 
     // We are done
     done()
@@ -118,7 +163,7 @@ async function inputMsgHandler(msg, send, done) {
 /** 2) This is run when an actual instance of our node is committed to a flow
  * type {function(this:runtimeNode&senderNode, runtimeNodeConfig & senderNode):void}
  * @param {runtimeNodeConfig & uibHtmlNode} config The Node-RED node instance config object
- * @this {runtimeNode & uibHtmlNode}
+ * @this {uibHtmlNode & runtimeNode}
  */
 function nodeInstance(config) {
     // As a module-level named function, it will inherit `mod` and other module-level variables
@@ -134,6 +179,10 @@ function nodeInstance(config) {
     this.name = config.name ?? ''
     this.topic = config.topic ?? ''
     this.useTemplate = config.useTemplate ?? false
+    this.url = config.url ?? ''
+    this.uibId = config.uibId ?? ''
+    this.templateFile = config.templateFile ?? ''
+    this.selector = config.selector ?? ''
 
     this._ui = undefined // set in inputMsgHandler
 

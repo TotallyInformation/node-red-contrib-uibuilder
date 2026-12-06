@@ -102,7 +102,10 @@
         getUrls()
 
         $('#node-input-url')
-            .on('change', function() {
+            .on('change', function(evt) {
+                if (!evt.target.value) {
+                    return
+                }
                 node.uibId = Object.keys(uibInstances)[Object.values(uibInstances).indexOf(this.value)]
                 const n = RED.nodes.node(node.uibId)
                 node.templateFile = `${n.sourceFolder}/index.html`
