@@ -631,7 +631,7 @@
  * filter: string|Array<string>;
  * exclude: string|Array<string>;
  * urlOut: boolean;
- * live: boolean;
+ * uselive: boolean;
  * fullPrefix: boolean;
  * statusDisplay: object;
  * }} uibFileListNode
