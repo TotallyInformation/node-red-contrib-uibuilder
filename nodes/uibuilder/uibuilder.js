@@ -135,12 +135,12 @@ function Uib(RED) {
  * @this {uibNode}
  */
 function nodeInstance(config) {
-    if ( uib.RED === null ) return
+    if (uib.RED === null) return
     const RED = uib.RED
     const log = RED.log
 
     // If someone deploys but ignored the error about blank URL's - don't set up the node.
-    if (!config.url || config.okToGo === false ) {
+    if (!config.url || config.okToGo === false) {
         RED.log.error(`🌐🛑[uibuilder] uibuilder node ${config.id} deployed with invalid URL in flow ${config.z} - not configuring`)
         return
     }
@@ -178,17 +178,17 @@ function nodeInstance(config) {
     log.trace(`🌐[uibuilder[:nodeInstance:${this.url}] config keys: ${JSON.stringify(Object.keys(config))}`)
     log.trace(`🌐[uibuilder[:nodeInstance:${this.url}] Deployed Version: ${this.deployedVersion}`)
 
-    if ( !this.url || typeof this.url !== 'string' || this.url.length < 1 ) {
+    if (!this.url || typeof this.url !== 'string' || this.url.length < 1) {
         log.error('🌐🛑[uibuilder:nodeInstance] No valid URL provided. Cannot set up this uibuilder instance')
         this.statusDisplay = { fill: 'red', shape: 'dot', text: 'ERROR:NOT CONFIGURED - No URL', }
-        uiblib.setNodeStatus( this )
+        uiblib.setNodeStatus(this)
         return
     }
 
     this.statusDisplay = { fill: 'blue', shape: 'dot', text: 'Configuring node', }
     // if ( this.useSecurity === true ) this.statusDisplay.fill = 'yellow'
     // if ( this.allowUnauth === true ) this.statusDisplay.shape = 'ring'
-    uiblib.setNodeStatus( this )
+    uiblib.setNodeStatus(this)
 
     // #region ====== Instance logging/audit ====== //
 
@@ -207,9 +207,9 @@ function nodeInstance(config) {
 
     // Keep track of the number of times each instance is deployed.
     // The initial deployment = 1
-    if ( Object.prototype.hasOwnProperty.call(uib.deployments, this.id) ) uib.deployments[this.id]++
+    if (Object.prototype.hasOwnProperty.call(uib.deployments, this.id)) uib.deployments[this.id]++
     else uib.deployments[this.id] = 1
-    log.trace(`🌐[uibuilder[:nodeInstance:${this.url}] Number of uib.Deployments: ${uib.deployments[this.id]}` )
+    log.trace(`🌐[uibuilder[:nodeInstance:${this.url}] Number of uib.Deployments: ${uib.deployments[this.id]}`)
 
     // Track the number of messages received by this instance
     this.rcvMsgCount = 0
@@ -221,7 +221,7 @@ function nodeInstance(config) {
     // NB: uibRoot folder checks done in runtimeSetup()
 
     // Double-check that this.instancePath has a valid value
-    if ( !this.instancePath ) this.instancePath = this.url
+    if (!this.instancePath) this.instancePath = this.url
 
     /** Name of the fs path used to hold custom files & folders for THIS INSTANCE of uibuilder
      *   Files in this folder are also served to URL but take preference
@@ -230,7 +230,7 @@ function nodeInstance(config) {
     this.instanceFolder = path.join(uib.rootFolder, this.instancePath)
     // Check if the instanceFolder exists already
     let instanceFolderExists = false
-    if ( fslib.existsSync(this.instanceFolder) ) {
+    if (fslib.existsSync(this.instanceFolder)) {
         instanceFolderExists = true
         log.trace(`🌐[uibuilder:nodeInstance:${this.url}] Instance folder already exists at start: "${this.instanceFolder}"`)
     } else {
@@ -238,18 +238,18 @@ function nodeInstance(config) {
     }
 
     // Check whether the url has been changed. If so, rename the folder - but only if the old folder exists
-    if ( this.oldUrl !== undefined && this.oldUrl !== '' && this.url !== this.oldUrl && instanceFolderExists === true) {
+    if (this.oldUrl !== undefined && this.oldUrl !== '' && this.url !== this.oldUrl && instanceFolderExists === true) {
         // rename (move) folder if possible - but don't overwrite
         try {
             fslib.moveSync(path.join(/** @type {string} */ (uib.rootFolder), this.oldUrl), this.instanceFolder, { overwrite: false, })
             log.info(`🌐[uibuilder:nodeInstance:${this.url}] Folder renamed from ${this.oldUrl} to ${this.url}`)
             // Notify other nodes
-            RED.events.emit('UIBUILDER/URL-change', { oldURL: this.oldUrl, newURL: this.url, folder: this.instanceFolder, } )
-            RED.events.emit(`UIBUILDER/URL-change/${this.oldUrl}`, { oldURL: this.oldUrl, newURL: this.url, folder: this.instanceFolder, } )
+            RED.events.emit('UIBUILDER/URL-change', { oldURL: this.oldUrl, newURL: this.url, folder: this.instanceFolder, })
+            RED.events.emit(`UIBUILDER/URL-change/${this.oldUrl}`, { oldURL: this.oldUrl, newURL: this.url, folder: this.instanceFolder, })
         } catch (e) {
             log.trace(`🌐[uibuilder[:nodeInstance:${this.url}] Could not rename folder. ${e.message}`)
             // Not worried if the source doesn't exist - this will regularly happen when changing the name BEFORE first deploy.
-            if ( e.code !== 'ENOENT' ) {
+            if (e.code !== 'ENOENT') {
                 log.error(`🌐🛑[uibuilder:nodeInstance] RENAME OF INSTANCE FOLDER FAILED. Fatal. Manually change the URL back to the original. newUrl=${this.url}, oldUrl=${this.oldUrl}, Fldr=${this.instanceFolder}. Error=${e.message}`, e)
             }
         }
@@ -264,7 +264,7 @@ function nodeInstance(config) {
 
     // Does the instance folder exist? If not, create it and copy requested template to it. Otherwise make sure it is accessible.
     let instanceFoldersOK = true
-    if ( instanceFolderExists === false ) {
+    if (instanceFolderExists === false) {
         // Folder does not exist so create it
         try {
             fslib.ensureDirSync(this.instanceFolder) // creates the folder if it doesn't exist
@@ -313,8 +313,8 @@ function nodeInstance(config) {
     }
 
     // We've checked that the instance folder is there and is accessible
-    if ( instanceFoldersOK === true && uib.nrStarted === true ) { // Report only after initial NR startup
-        log.info(`🌐[uibuilder:nodeInstance:${this.url}] Using local folder: ${this.instanceFolder}` )
+    if (instanceFoldersOK === true && uib.nrStarted === true) { // Report only after initial NR startup
+        log.info(`🌐[uibuilder:nodeInstance:${this.url}] Using local folder: ${this.instanceFolder}`)
     } // else - we've already logged the reason
 
     // NOTE: We cannot check for a valid template folder structure because the template application is async so might
@@ -331,11 +331,11 @@ function nodeInstance(config) {
     // Save a reference to sendToFe to allow this and other nodes referencing this to send direct to clients
     this.sendToFe = sockets.sendToFe.bind(sockets)
 
-    log.trace(`🌐[uibuilder:nodeInstance:${this.url}] URL . . . . .  : ${tilib.urlJoin( uib.nodeRoot, this.url )}`)
+    log.trace(`🌐[uibuilder:nodeInstance:${this.url}] URL . . . . .  : ${tilib.urlJoin(uib.nodeRoot, this.url)}`)
     log.trace(`🌐[uibuilder:nodeInstance:${this.url}] Source files . : ${this.instanceFolder}`)
-    if ( instanceFoldersOK === true ) this.statusDisplay.text = 'Node Initialised'
+    if (instanceFoldersOK === true) this.statusDisplay.text = 'Node Initialised'
 
-    uiblib.setNodeStatus( this )
+    uiblib.setNodeStatus(this)
 
     // 3) Add event handler to process inbound messages
     this.on('input', inputMsgHandler)
@@ -344,7 +344,7 @@ function nodeInstance(config) {
     externalEvents(this)
 
     // If this.reload is true, then we want to trigger a reload of the client when FE files change
-    if ( this.reload === true ) {
+    if (this.reload === true) {
         try {
             // this is a local npm workspace package and so not in package.json dependencies
             if (!chokidar) ({ chokidar, } = require('../../packages/uib-fs-utils'))
@@ -421,16 +421,16 @@ function inputMsgHandler (msg, send, done) {
     log.trace(`🌐[uibuilder[:${this.url}] nodeInstance:nodeInputHandler - emit received msg - Namespace: ${this.url}`) // debug
 
     // If msg is null, nothing will be sent
-    if ( msg !== null ) {
+    if (msg !== null) {
         // if msg isn't null and isn't an object
         // NOTE: This is paranoid and shouldn't be possible!
-        if ( typeof msg !== 'object' ) {
+        if (typeof msg !== 'object') {
             // Force msg to be an object with payload of original msg
             msg = { payload: msg, }
         }
         // Add topic from node config if present and not present in msg
-        if ( !(Object.prototype.hasOwnProperty.call(msg, 'topic')) || msg.topic === '' ) {
-            if ( this.topic !== '' ) msg.topic = this.topic
+        if (!(Object.prototype.hasOwnProperty.call(msg, 'topic')) || msg.topic === '') {
+            if (this.topic !== '') msg.topic = this.topic
             else msg.topic = uib.moduleName
         }
     }
@@ -440,7 +440,7 @@ function inputMsgHandler (msg, send, done) {
     log.trace(`🌐[uibuilder[:uiblib:inputHandler:${this.url}] msg received via FLOW. ${this.rcvMsgCount} messages received. ${JSON.stringify(msg)}`)
 
     // If the input msg is a uibuilder control msg, then drop it to prevent loops
-    if ( Object.prototype.hasOwnProperty.call(msg, 'uibuilderCtrl') ) return null
+    if (Object.prototype.hasOwnProperty.call(msg, 'uibuilderCtrl')) return null
 
     // If msg has _ui property - is it from the client? If so, remove it.
     if (msg._ui && msg._ui.from && msg._ui.from === 'client') delete msg._ui
@@ -448,12 +448,12 @@ function inputMsgHandler (msg, send, done) {
     // setNodeStatus({fill: 'yellow', shape: 'dot', text: 'Message Received #' + this.rcvMsgCount}, node)
 
     // Remove script/style content if admin settings don't allow
-    if ( this.allowScripts !== true && Object.prototype.hasOwnProperty.call(msg, 'script') ) delete msg.script
-    if ( this.allowStyles !== true && Object.prototype.hasOwnProperty.call(msg, 'style') ) delete msg.style
+    if (this.allowScripts !== true && Object.prototype.hasOwnProperty.call(msg, 'script')) delete msg.script
+    if (this.allowStyles !== true && Object.prototype.hasOwnProperty.call(msg, 'style')) delete msg.style
 
     // pass the complete msg object to the uibuilder client
-    if ( (!Object.prototype.hasOwnProperty.call(msg, 'topic')) && (this.topic !== '') ) msg.topic = this.topic
-    sockets.sendToFe( msg, this, uib.ioChannels.server )
+    if ((!Object.prototype.hasOwnProperty.call(msg, 'topic')) && (this.topic !== '')) msg.topic = this.topic
+    sockets.sendToFe(msg, this, uib.ioChannels.server)
 
     // Pass on to output port 1 if wanted
     if (this.fwdInMessages) {
