@@ -15,44 +15,39 @@
 -->
 
 <script type="text/html" data-template-name="uib-file-list">
-
     <div id="ti-edit-panel">
-        
         <div aria-label="uibuilder URL to associate with" class="form-row" title="uibuilder URL to associate with">
             <label for="node-input-url"><i class="fa fa-globe"></i> URL</label>
             <select id="node-input-url" style="width:70%">
                 <option value="" name="">--choose a uibuilder instance--</option>
             </select>
         </div>
-        <div class="form-tips">
+        <div class="form-row form-tips node-help">
             Search root folder: <b id="srch-root"></b>
         </div>
 
-        <!-- <div aria-label="Folder to save to (relative to node instance root folder). Leave blank to use `msg.folder`. `..` not allowed." class="form-row" id="folder">
-            <label for="node-input-folder"><i class="fa fa-folder-open-o"></i> Sub-folder</label>
-            <input type="text" id="node-input-folder" placeholder="Optional subfolder">
-        </div>
-        <div class="form-tips">This will always be added to the folder shown above. Escaping using <code>../</code> is not permitted. No wildcard allowed here, use filter specs instead.</div> -->
-
         <div aria-label="Use glob wildcards. See fast-glob for details." class="form-row" id="filter">
             <label for="node-input-filter"><i class="fa fa-file-code-o"></i> Filter</label>
-            <input type="text" id="node-input-filter" placeholder="Inclusion wildcard(s)" list="filters">
+            <input type="text" id="node-input-filter" placeholder="Inclusion wildcard(s), default=**/*.html" list="filters" autocomplete="on">
         </div>
-        <div class="form-tips">Uses <code><a href="https://www.npmjs.com/package/fast-glob" target="_blank">fast-glob</a></code>, please see its documentation for filter and exclusion formats.</div>
+        <div class="form-row form-tips node-help">
+            Uses <code><a href="https://www.npmjs.com/package/fast-glob" target="_blank">fast-glob</a></code>,
+            please see its documentation for filter and exclusion formats.
+        </div>
 
         <div aria-label="Use glob wildcards. See fast-glob for details." class="form-row" id="exclude">
             <label for="node-input-exclude"><i class="fa fa-file-code-o"></i> Exclude</label>
             <input type="text" id="node-input-exclude" placeholder="Exclusion wildcard(s)">
         </div>
 
-        <div aria-label="Output url data?." class="form-row">
+        <div aria-label="Output url data?. (as opposed to file/folder)" class="form-row">
             <label for="node-input-urlOut">URL Output?</label>
             <input type="checkbox" id="node-input-urlOut">
         </div>
 
         <div aria-label="Set the search root to the folder that is being currently served. Without this, the search root is the instance root folder" class="form-row">
-            <label for="node-input-live">Use live served folder?</label>
-            <input type="checkbox" id="node-input-live">
+            <label for="node-input-uselive">Use live served folder?</label>
+            <input type="checkbox" id="node-input-uselive">
         </div>
 
         <div aria-label="Returns an absolute rather than relative path" class="form-row">
@@ -72,9 +67,11 @@
     </div>
 
     <datalist id="filters">
-        <option value="**/*.html">All HTML files in search root and sub-folders</option>
-        <option value="*.html">All HTML files in search root</option>
-        <option value="** ">All files in search root and sub-folders</option>
+        <option value="**/*.html">All HTML files in search root and sub-folders (default if blank)</option>
+        <option value="*.html">All HTML files in search root (no sub-folders)</option>
+        <option value="*.js,*.cjs,*.mjs">All JavaScript files in search root (no sub-folders)</option>
+        <option value="*.css">All CSS (style) files in search root (no sub-folders)</option>
+        <option value="**/*">All files in search root and sub-folders</option>
     </datalist>
 </script>
 
