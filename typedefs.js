@@ -627,8 +627,9 @@
  * url: string;
  * uibId: string;
  * folder: string;
- * filter: Array<string>;
- * exclude: string;
+ * fullPath: string;
+ * filter: string|Array<string>;
+ * exclude: string|Array<string>;
  * urlOut: boolean;
  * live: boolean;
  * fullPrefix: boolean;
