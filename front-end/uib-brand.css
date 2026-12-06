@@ -19,7 +19,7 @@
  * https://chromatichq.com/insights/understanding-and-using-hsl-your-css gives calculations for the color wheel
  *
  * NB: The version is updated automatically by the build process to the current date - see gulpfile.js
- * @version: 2026-11-19
+ * @version: 2026-12-06
  * @author: Julian Knight (TotallyInformation)
  * @license: Apache 2.0
  * @created: 2022-05-02
@@ -1268,19 +1268,20 @@ button.compact {
     gap:0.5rem;
 }
 .grid-2 {
+    /* Allow override of column numbers using --grid-columns */
     display:grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--grid-columns, 2), minmax(0, 1fr));
     gap:0.5rem;
 }
 .grid-3 {
     display:grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--grid-columns, 3), minmax(0, 1fr));
     /* grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); */
     gap:0.5rem;
 }
 .grid-4 {
     display:grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--grid-columns, 4), minmax(0, 1fr));
     gap:0.5rem;
 }
 .grid-fit {
@@ -1315,6 +1316,22 @@ button.compact {
     display: flex;
     flex-wrap: wrap;
     gap:0.5rem;
+}
+
+/* for narrow width */
+@media all and (max-width: 30em) {
+    .grid-2 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .grid-3 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .grid-4 {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .grid-fit {
+        grid-template-columns: minmax(0, 1fr);
+    }
 }
 
 /*#endregion ---- ---- ---- */
