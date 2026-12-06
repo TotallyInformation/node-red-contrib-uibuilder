@@ -478,9 +478,9 @@ class UibFs {
         const searchFolder = join(uibnode.instanceFolder, live === true ? uibnode.sourceFolder : '')
 
         // Defaults to finding everything in the search folder
-        if (!filter) filter = ['*']
+        if (!filter) filter = ['**/*.html']
         if (!Array.isArray(filter)) filter = [filter]
-        if (filter.length === 0) filter = ['*']
+        if (filter.length === 0) filter = ['**/*.html']
 
         // Remove dangerous ../ segments from filters
         filter.forEach( (f, i) => {
