@@ -126,21 +126,27 @@ RED.plugins.registerPlugin('uib-editor-plugin', {
             log: function(...args) {},
 
             /** Add jQuery UI formatted tooltips - add as the last line of oneditprepare in a node
-             * @param {string} baseSelector CSS Selector that is the top of the hierarchy to impact
+             * @param {string} [baseSelector] CSS Selector that is the top of the hierarchy to impact. Default='#ti-edit-panel'
              */
             doTooltips: function doTooltips(baseSelector) {
+                if (!baseSelector) baseSelector = '#ti-edit-panel'
                 // Select our page elements
                 $(baseSelector).tooltip({
-                    items: 'img[alt], [aria-label], [title]',
+                    items: 'img[alt], [aria-label], [title], .form-tips',
                     track: true,
+                    /** Set the jQuery tooltip to ...
+                     * @return {string} Content of attribute or empty string
+                     */
                     content: function() {
-                        const element = $( this )
-                        if ( element.is( '[title]' ) ) {
-                            return element.attr( 'title' )
-                        } else if ( element.is( '[aria-label]' ) ) {
-                            return element.attr( 'aria-label' )
-                        } else if ( element.is( 'img[alt]' ) ) {
-                            return element.attr( 'alt' )
+                        const element = $(this)
+                        if (element.is('.form-tips')) {
+                            return ''
+                        } else if (element.is('[title]')) {
+                            return element.attr('title')
+                        } else if (element.is('[aria-label]')) {
+                            return element.attr('aria-label')
+                        } else if (element.is('img[alt]')) {
+                            return element.attr('alt')
                         }
                         return ''
                     },
@@ -266,7 +272,7 @@ RED.plugins.registerPlugin('uib-editor-plugin', {
              * @return {string|null} The sanitised url or null if path is invalid
              */
             sanitiseUrl: function sanitiseUrl(urlPath) {
-                if ( !urlPath || typeof urlPath !== 'string' || urlPath.length > 255 || !/^[a-z\d_-]+(?:\/[a-z\d_-]+)*$/i.test(urlPath) ) {
+                if (!urlPath || typeof urlPath !== 'string' || urlPath.length > 255 || !/^[a-z\d_-]+(?:\/[a-z\d_-]+)*$/i.test(urlPath)) {
                     console.error(`🌐🛑[uibuilder:sanitiseUrl] Invalid URL path "${urlPath}"`)
                     // throw new Error('Invalid URL path')
                     return null
@@ -318,13 +324,13 @@ RED.plugins.registerPlugin('uib-editor-plugin', {
          */
         RED.events.on('nodes:add', function(node) {
             // For any newly added uib node, track what type of addition this is
-            if ( uibuilder.uibNodeTypes.includes(node.type) ) {
+            if (uibuilder.uibNodeTypes.includes(node.type)) {
                 if (node.changed === false && !('moved' in node)) node.addType = 'load'
                 else if (!('_config' in node)) node.addType = 'new'
                 else if (node.changed === true && ('_config' in node)) node.addType = 'paste/import'
             }
 
-            if ( node.type === 'uibuilder') {
+            if (node.type === 'uibuilder') {
                 // Remove the URL on paste or import
                 if (node.addType === 'paste/import') {
                     delete node.url
@@ -342,7 +348,7 @@ RED.plugins.registerPlugin('uib-editor-plugin', {
             }
         })
         RED.events.on('nodes:change', function(node) {
-            if ( node.type === 'uibuilder') {
+            if (node.type === 'uibuilder') {
                 // Update list
                 if (node.url) uibuilder.editorUibInstances[node.id] = node.url
                 else delete uibuilder.editorUibInstances[node.id]
@@ -353,7 +359,7 @@ RED.plugins.registerPlugin('uib-editor-plugin', {
             }
         })
         RED.events.on('nodes:remove', function(node) {
-            if ( node.type === 'uibuilder') {
+            if (node.type === 'uibuilder') {
                 // update list
                 delete uibuilder.editorUibInstances[node.id]
                 // Inform interested functions that something was deleted
@@ -410,29 +416,41 @@ RED.plugins.registerPlugin('uib-editor-plugin', {
                 console.groupCollapsed('🌐⚙️[uibuilder:editor-common] Settings ...')
                 console.log(
                     // The server's NODE_ENV environment var (e.g. PRODUCTION or DEVELOPMENT)
-                    'NodeEnv: ', RED.settings.uibuilderNodeEnv,
+                    'NodeEnv: ',
+                    RED.settings.uibuilderNodeEnv,
                     // Current version of uibuilder
-                    '\nCurrentVersion: ', RED.settings.uibuilderCurrentVersion,
+                    '\nCurrentVersion: ',
+                    RED.settings.uibuilderCurrentVersion,
                     // Should the editor tell the user that a redeploy is needed (based on uib versions)
-                    '\nRedeployNeeded: ', RED.settings.uibuilderRedeployNeeded,
+                    '\nRedeployNeeded: ',
+                    RED.settings.uibuilderRedeployNeeded,
                     // uibRoot folder
-                    '\nRootFolder: ', RED.settings.uibuilderRootFolder,
+                    '\nRootFolder: ',
+                    RED.settings.uibuilderRootFolder,
 
                     // Available templates and details
-                    '\n\nTemplates: ', RED.settings.uibuilderTemplates,
+                    '\n\nTemplates: ',
+                    RED.settings.uibuilderTemplates,
                     // Custom server details
-                    '\n\nCustomServer: ', RED.settings.uibuilderCustomServer,
+                    '\n\nCustomServer: ',
+                    RED.settings.uibuilderCustomServer,
 
                     // List of the deployed uib instances at Editor load time [{node_id: url}]
-                    `\n\nDeployed Instances (${Object.keys(RED.settings.uibuilderInstances).length}): `, RED.settings.uibuilderInstances,
+                    `\n\nDeployed Instances (${Object.keys(RED.settings.uibuilderInstances).length}): `,
+                    RED.settings.uibuilderInstances,
                     // ALL possible nodes in the editor
-                    `\n\nEditor Instances (${Object.keys(uibuilder.editorUibInstances).length}, incl undeployed & disabled): `, uibuilder.editorUibInstances,
+                    `\n\nEditor Instances (${Object.keys(uibuilder.editorUibInstances).length}, incl undeployed & disabled): `,
+                    uibuilder.editorUibInstances,
                     // Currently installed FE packages
-                    `\n\nFE installed packages - (${Object.keys(uibuilder.packages).length}): `, uibuilder.packages,
+                    `\n\nFE installed packages - (${Object.keys(uibuilder.packages).length}): `,
+                    uibuilder.packages,
 
-                    '\n\nRED Keys: ', Object.keys(RED),
-                    '\n\nRED.events Keys: ', Object.keys(RED.events),
-                    '\n\nRED.utils Keys: ', Object.keys(RED.utils)
+                    '\n\nRED Keys: ',
+                    Object.keys(RED),
+                    '\n\nRED.events Keys: ',
+                    Object.keys(RED.events),
+                    '\n\nRED.utils Keys: ',
+                    Object.keys(RED.utils)
                 )
                 console.groupEnd()
             }, 1500)
