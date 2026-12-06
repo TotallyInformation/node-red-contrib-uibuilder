@@ -3,7 +3,7 @@ title: UIBUILDER events
 description: |
   This document details the Node-RED runtime and Editor events produced and consumed by UIBUILDER.
 created: 2021-09-29 20:04:36
-updated: 2025-01-17 16:21:27
+updated: 2026-12-06 13:54:24
 ---
 
 Node-RED's `RED.events` node.js-based event handlers are used to enable decoupled communications, even between different nodes.
@@ -105,7 +105,7 @@ See "[How to create extension nodes that work with UIBUILDER](dev/3rd-party-exte
   RED.events.emit(`uibuilder/URL-change`, { 
     "oldURL": node.oldUrl,
     "newURL": node.url,
-    "folder": node.customFolder
+    "folder": node.instanceFolder
   } )
   ```
   
@@ -115,7 +115,7 @@ See "[How to create extension nodes that work with UIBUILDER](dev/3rd-party-exte
   RED.events.emit(`uibuilder/URL-change/${node.oldUrl}`, {
     "oldURL": node.oldUrl,
     "newURL": node.url,
-    "folder": node.customFolder
+    "folder": node.instanceFolder
   } )
   ```
   

@@ -3,7 +3,7 @@ title: Developer documentation for `uibuilder.js`
 description: |
   `uibuilder.js` is the main file that defines the uibuilder node. It is this that is _required_ into Node-RED when it starts.
 created: 2019-05-18 18:25:00
-updated: 2025-12-20 16:50:25
+updated: 2026-12-06 13:53:48
 ---
 
 ## Key processing elements
@@ -65,7 +65,7 @@ The global function `nodeInstance` is called for each instance.
 > [!WARNING]
 > This section needs updating, it is incomplete, especially for UIBUILDER v7.
 
-Call `uiblib.checkInstalledPackages`. Reads the packageList and masterPackageList, updates the package list file and uib.installedPackages. 
+Call `uiblib.checkInstalledPackages`. Reads the packageList and masterPackageList, updates the package list file and uib.installedPackages.
 
 `tilib.findPackage` is called for each package to check. New packages result in a call to `uiblib.servePackage` which serves up the package folder. REmoved packages result in a call to `uiblib.unservePackage` which removes the folder from ExpressJS.
 
@@ -125,7 +125,7 @@ Note that if a client disconnects then reconnects it will have a different `_soc
 
 * `commonFolderName` {String}: Default `<uibRoot>/common`. Filing system folder name of the `common` folder for shared resources.
   
-* `configFolder` {String}: Default `<uibRoot>/.config`. 
+* `configFolder` {String}: Default `<uibRoot>/.config`.
   Filing system path to the folder containing any uibuilder global configuration files.
   e.g. package lists, security and middleware modules.
 
@@ -133,10 +133,10 @@ Note that if a client disconnects then reconnects it will have a different `_soc
   
 * `deployments` {Object}: Track across redeployments.
   
-* `installedPackages` {Object}: Track the vendor packages installed and their paths - updated by uiblib.checkInstalledPackages(). 
-  Populated initially from packageList file once the configFolder is known & master list has been copied. 
+* `installedPackages` {Object}: Track the vendor packages installed and their paths - updated by uiblib.checkInstalledPackages().
+  Populated initially from packageList file once the configFolder is known & master list has been copied.
 
-  Schema: 
+  Schema:
   
   ```json
   {
@@ -149,25 +149,25 @@ Note that if a client disconnects then reconnects it will have a different `_soc
   }
   ```
 
-* `instances` {Object}: When nodeGo is run, the node.id is added as a key with the value being the url. 
+* `instances` {Object}: When nodeGo is run, the node.id is added as a key with the value being the url.
   
-  Schema: 
+  Schema:
   
   ```json
   {"<node.id>": "<url>"}
   ```
 
-* `masterPackageListFilename` {String}: Default `masterPackageList.json`. 
+* `masterPackageListFilename` {String}: Default `masterPackageList.json`.
   File name of the master package list used to check for commonly installed FE libraries.
 
-* `masterStaticFeFolder` {String}: Default: `__dirname/../front-end`. 
+* `masterStaticFeFolder` {String}: Default: `__dirname/../front-end`.
   Location of the distribution (built) versions of the core master static files.
 
   Contains `uibuilderfe.js`, `uibuilderfe.min.js`, `uib-styles.css` and an `images` folder containing some standard uibuilder images and `ico` files. Also a fallback `index.html` which will be served if your custom index.html page cannot be found.
 
   Anything in the `masterStaticFeFolder` folder will be served on the `./` URL path.
 
-* `masterTemplateFolder` {String}: Default: `__dirname/../templates`. 
+* `masterTemplateFolder` {String}: Default: `__dirname/../templates`.
   Location of master template folders (containing default front-end code).
   Holds a set of master templates to use. These are copied over to the instance src folder when needed.
 
@@ -181,7 +181,7 @@ Note that if a client disconnects then reconnects it will have a different `_soc
   
 * `packageListFilename` {String}: Default `packageList.json`. File name of the installed package list.
   
-* `rootFolder` {String}: Root folder (on the server FS) for all uibuilder front-end data. 
+* `rootFolder` {String}: Root folder (on the server FS) for all uibuilder front-end data.
   Name of the fs path used to hold custom files & folders for all uib.instances of uibuilder.
   Default: `<userDir>/<uib.moduleName>` or `<userDir>/projects/<activeProjectName>/<uib.moduleName>` if Node-RED projects are in use.
 
@@ -256,11 +256,11 @@ Each instance of the uibuilder node has the following variables.
 
 ### Locally configured (not set in Editor)
 
-* `node.customFolder` {String}: Default `<uib.rootFolder>/<node.url>`. 
+* `node.instanceFolder` {String}: Default `<uib.rootFolder>/<node.url>`.
   Name of the fs path used to hold custom files & folders for THIS INSTANCE of uibuilder.
-  Files in either the `src` or `dist` sub-folders are also served to the instance's URL. 
+  Files in either the `src` or `dist` sub-folders are also served to the instance's URL.
   The `dist` folder will only be used if `index.html` exists in that folder.
-  Any resource names that clash with files in the `<uib.rootFolder>/common/` or 
+  Any resource names that clash with files in the `<uib.rootFolder>/common/` or
   `./nodes/src/` folders will take preference ensuring local control is available.
 
 * `node.ioClientsCount` {Integer}: How many Socket clients connected to this instance?
