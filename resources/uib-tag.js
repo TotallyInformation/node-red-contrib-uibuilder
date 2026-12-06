@@ -1,5 +1,5 @@
 /* eslint-disable @stylistic/arrow-parens */
-;(function () {
+;(function () { // eslint-disable-line @stylistic/no-extra-semi
     'use strict'
 
     // #region --------- module variables for the panel --------- //
@@ -12,15 +12,28 @@
     const moduleName = 'uib-tag'
 
     const inputTypes = [
-        'msg', 'flow', 'global',
-        'str', 'num', 'bool', 'date',
-        'env', 'jsonata', 're', 'json',
+        'msg',
+        'flow',
+        'global',
+        'str',
+        'num',
+        'bool',
+        'date',
+        'env',
+        'jsonata',
+        're',
+        'json',
         // 'bin', 'cred',
     ]
     // Standard typed input types for string fields
     const stdStrTypes = [
-        'msg', 'flow', 'global',
-        'str', 'env', 'jsonata', 're',
+        'msg',
+        'flow',
+        'global',
+        'str',
+        'env',
+        'jsonata',
+        're',
     ]
 
     // #endregion ------------------------------------------------- //
@@ -100,7 +113,7 @@
      * @param {string} inpName Input field name
      * @param {boolean} allowBlank true=allow blank string. Default=true
      * @param {boolean} allowNum true=allow numeric input. Default=false
-     * @returns {boolean} True if valid
+     * @return {boolean} True if valid
      */
     function tiValidateOptString(value, inpName, allowBlank = true, allowNum = false) {
         let isValid = true
@@ -114,12 +127,12 @@
             // console.log({ name: inpName, why: 'Blank failed', value: value, allowBlank: allowBlank })
         }
 
-        if ( allowNum === false && (value !== '' && !isNaN(Number(value))) ) {
+        if (allowNum === false && (value !== '' && !isNaN(Number(value)))) {
             isValid = false
             // console.log({ name: inpName, why: 'Num failed', value: value, allowNum: allowNum })
         }
 
-        if ( f === '{' || f === '[' ) isValid = false
+        if (f === '{' || f === '[') isValid = false
 
         $(`#node-input-${inpName} + .red-ui-typedInput-container`).css('border-color', isValid ? 'var(--red-ui-form-input-border-color)' : 'red')
         return isValid
@@ -164,7 +177,7 @@
             return this.name || `[${this.tag}] ${this.parent ? `${this.parent}.` : ''}${this.elementId || moduleName}`
         },
         paletteLabel: 'single tag',
-        category: uibuilder.paletteCategory,
+        category: uibuilder.paletteCategory + '-no-code',
         color: 'var(--uib-node-colour)', // '#E6E0F8'
 
         /** Prepares the Editor panel */

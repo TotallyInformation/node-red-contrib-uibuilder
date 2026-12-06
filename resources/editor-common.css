@@ -198,3 +198,40 @@
 .hidden {
     display: none !important;
 }
+
+/* #region ──── Palette customisation ───────────────────────── */
+#red-ui-palette-uibuilder-extras,
+#red-ui-palette-uibuilder-editor,
+#red-ui-palette-uibuilder-no-code {
+    &::before {
+        content: var(--uib-palette-sub-before);
+        font-size: 8px;
+        text-transform: uppercase;
+        opacity: 0.6;
+    }
+    > .red-ui-palette-node {
+        margin-top: 0;
+        margin-bottom: 5px;
+    }
+}
+#red-ui-palette-uibuilder-extras {
+    --uib-palette-sub-before: 'Extras'
+}
+#red-ui-palette-uibuilder-editor {
+    --uib-palette-sub-before: 'Editor'
+}
+#red-ui-palette-uibuilder-no-code {
+    --uib-palette-sub-before: 'No-/Low-Code'
+}
+#red-ui-palette-uibuilder > .red-ui-palette-node {
+    margin-top: 0;
+    margin-bottom: 5px;
+}
+#red-ui-palette-uibuilder > .red-ui-palette-node:first-of-type {
+    margin-top: 10px
+}
+#red-ui-palette-base-category-uibuilder:last-child >div:last-child > .red-ui-palette-node:last-of-type {
+    margin-bottom: 15px;
+}
+/* #endregion ───────────────────────────────────────────────── */
+

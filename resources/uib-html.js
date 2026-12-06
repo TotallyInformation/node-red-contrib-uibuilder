@@ -121,7 +121,7 @@
         }
 
         uibuilder.doTooltips('.ti-edit-panel') // Do this at the end
-    } // ----- end of onEditPrepare() ----- //
+    }
 
     // @ts-ignore
     RED.nodes.registerType(moduleName, {
@@ -145,11 +145,10 @@
             return this.name || moduleName
         },
         paletteLabel: 'to HTML',
-        category: uibuilder.paletteCategory,
+        category: uibuilder.paletteCategory + '-extras',
         color: 'var(--uib-node-colour)', // '#E6E0F8' '"hsl(248 100% 91%)"'
 
         /** Prepares the Editor panel */
         oneditprepare: function () { onEditPrepare(this) },
-
     })
 }())

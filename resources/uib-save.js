@@ -152,7 +152,7 @@
             return this.name || this.url || 'choose uibuilder node'
         },
         paletteLabel: 'to file',
-        category: uibuilder.paletteCategory,
+        category: uibuilder.paletteCategory + '-extras',
         color: 'var(--uib-node-colour)', // '#E6E0F8'
 
         /** Prepares the Editor panel */

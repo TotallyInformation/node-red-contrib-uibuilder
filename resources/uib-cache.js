@@ -30,7 +30,7 @@
     }
 
     /** Return a text string showing if caching by a key
-     * @returns {string} Text to show if "Cache By" is set
+     * @return {string} Text to show if "Cache By" is set
      */
     function helpTextNumMsgsCacheBy() {
         return ` <b>for each msg.${$('#node-input-cacheKey').val()} value</b>`
@@ -60,9 +60,9 @@
         if (!node.cacheall) node.persistence = false
 
         // Make sure that the key always has a value (and is not '') - default to msg.topic
-        if ( !node.cacheKey ) node.cacheKey = 'topic'
+        if (!node.cacheKey) node.cacheKey = 'topic'
 
-        if ( !node.varName ) {
+        if (!node.varName) {
             node.varName = 'uib_cache'
             $('#node-input-varName').val('uib_cache')
         }
@@ -88,7 +88,7 @@
 
         // Update help text if Cache By value changes
         $('#node-input-cacheKey').on('change', function() {
-            $('#help-per').html( helpTextNumMsgsCacheBy() )
+            $('#help-per').html(helpTextNumMsgsCacheBy())
         })
 
         // Either all or by prop, not both
@@ -97,14 +97,14 @@
         })
 
         $('#node-input-storeContext').on('change', function() {
-            if ( $(this).val() === 'context' ) {
+            if ($(this).val() === 'context') {
                 $('#node-input-varName')
                     .val('uib_cache')
-                    .prop( 'disabled', true )
+                    .prop('disabled', true)
             } else {
                 $('#node-input-varName')
                     .val(`uib_cache_${node.id}`)
-                    .prop( 'disabled', false )
+                    .prop('disabled', false)
             }
         })
 
@@ -132,11 +132,11 @@
         outputLabels: ['Through msg or msg from cache'],
         icon: 'uib-parser-json.svg',
         label: function () {
-            if ( this.cacheall === true ) return this.name || `Cache All (${this.num})`
+            if (this.cacheall === true) return this.name || `Cache All (${this.num})`
             return this.name || `Cache by msg.${this.cacheKey} (${this.num})`
         },
         paletteLabel: 'data cache',
-        category: uibuilder.paletteCategory,
+        category: uibuilder.paletteCategory + '-extras',
         color: 'var(--uib-node-colour)', // '#E6E0F8'
 
         oneditprepare: function() { onEditPrepare(this) },

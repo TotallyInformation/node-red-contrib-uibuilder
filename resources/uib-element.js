@@ -339,7 +339,7 @@
             return this.name || `[${this.elementtype}] ${this.parent ? `${this.parent}.` : ''}${this.elementid || moduleName}`
         },
         paletteLabel: 'UI Elements',
-        category: uibuilder.paletteCategory,
+        category: uibuilder.paletteCategory + '-no-code',
         color: 'var(--uib-node-colour)', // '#E6E0F8'
 
         /** Prepares the Editor panel */

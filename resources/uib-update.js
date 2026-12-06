@@ -1,26 +1,39 @@
 // NOTE: window.uibuilder is added - see `resources` folder
-;(function () {
+;(function () { // eslint-disable-line @stylistic/no-extra-semi
     'use strict'
 
     // #region --------- module variables for the panel --------- //
 
     // NOTE: window.uibuilder is added by editor-common.js - see `resources` folder
-    const uibuilder = window['uibuilder'] // eslint-disable-line no-redeclare
+    const uibuilder = window['uibuilder']
     // const log = uibuilder.log
 
     /** Module name must match this nodes html file @constant {string} moduleName */
     const moduleName = 'uib-update'
 
     const inputTypes = [
-        'msg', 'flow', 'global',
-        'str', 'num', 'bool', 'date',
-        'env', 'jsonata', 're', 'json',
+        'msg',
+        'flow',
+        'global',
+        'str',
+        'num',
+        'bool',
+        'date',
+        'env',
+        'jsonata',
+        're',
+        'json',
         // 'bin', 'cred',
     ]
     // Standard typed input types for string fields
     const stdStrTypes = [
-        'msg', 'flow', 'global',
-        'str', 'env', 'jsonata', 're',
+        'msg',
+        'flow',
+        'global',
+        'str',
+        'env',
+        'jsonata',
+        're',
     ]
     // #endregion ------------------------------------------------- //
 
@@ -69,7 +82,7 @@
         $('#node-input-slotSourceProp').typedInput({
             types: inputTypes,
             default: 'msg',
-            typeField: $('#node-input-slotSourcePropType')
+            typeField: $('#node-input-slotSourcePropType'),
         })
 
         $('#node-input-slotPropMarkdown').on('change', function() {
@@ -84,9 +97,9 @@
 
         // attribsSource typed input - https://nodered.org/docs/api/ui/typedInput/
         $('#node-input-attribsSource').typedInput({
-            types: ['msg', 'flow', 'global', 'json', 'jsonata',],
+            types: ['msg', 'flow', 'global', 'json', 'jsonata'],
             default: 'msg',
-            typeField: $('#node-input-attribsSourceType')
+            typeField: $('#node-input-attribsSourceType'),
         })
 
         uibuilder.doTooltips('#ti-edit-panel') // Do this at the end
@@ -99,7 +112,7 @@
      * @param {string} inpName Input field name
      * @param {boolean} allowBlank true=allow blank string. Default=true
      * @param {boolean} allowNum true=allow numeric input. Default=false
-     * @returns {boolean} True if valid
+     * @return {boolean} True if valid
      */
     function tiValidateOptString(value, inpName, allowBlank = true, allowNum = false) {
         let isValid = true
@@ -113,12 +126,12 @@
             // console.log({ name: inpName, why: 'Blank failed', value: value, allowBlank: allowBlank })
         }
 
-        if ( allowNum === false && (value !== '' && !isNaN(Number(value))) ) {
+        if (allowNum === false && (value !== '' && !isNaN(Number(value)))) {
             isValid = false
             // console.log({ name: inpName, why: 'Num failed', value: value, allowNum: allowNum })
         }
 
-        if ( f === '{' || f === '[' ) isValid = false
+        if (f === '{' || f === '[') isValid = false
 
         $(`#node-input-${inpName} + .red-ui-typedInput-container`).css('border-color', isValid ? 'var(--red-ui-form-input-border-color)' : 'red')
         return isValid
@@ -127,22 +140,22 @@
     // @ts-ignore
     RED.nodes.registerType(moduleName, {
         defaults: {
-            name: { value: '' },
-            topic: { value: '' },
+            name: { value: '', },
+            topic: { value: '', },
 
-            mode: { value: 'update', required: true },
-            modeSourceType: { value: 'update', required: true },
+            mode: { value: 'update', required: true, },
+            modeSourceType: { value: 'update', required: true, },
 
-            cssSelector: { value: '', validate: (v) => tiValidateOptString(v, 'cssSelector', false, true) },
-            cssSelectorType: { value: 'str', required: true },
+            cssSelector: { value: '', validate: v => tiValidateOptString(v, 'cssSelector', false, true), },
+            cssSelectorType: { value: 'str', required: true, },
 
-            slotSourceProp: { value: '', validate: () => true }, // allow anything including blank
-            slotSourcePropType: { value: 'msg' },
+            slotSourceProp: { value: '', validate: () => true, }, // allow anything including blank
+            slotSourcePropType: { value: 'msg', },
 
-            attribsSource: { value: '', validate: () => true },
-            attribsSourceType: { value: 'msg' },
+            attribsSource: { value: '', validate: () => true, },
+            attribsSourceType: { value: 'msg', },
 
-            slotPropMarkdown: { value: false },
+            slotPropMarkdown: { value: false, },
         },
         align: 'left',
         inputs: 1,
@@ -151,10 +164,10 @@
         outputLabels: ['uibuilder dynamic UI configuration'],
         icon: 'pencilProgressWhiteSmaller.svg',
         label: function () {
-            return this.name || `${this.mode}${this.cssSelectorType === 'str' ? ` ${this.cssSelector.replace(/.*::/, '')}` : ''}`  || moduleName
+            return this.name || `${this.mode}${this.cssSelectorType === 'str' ? ` ${this.cssSelector.replace(/.*::/, '')}` : ''}` || moduleName
         },
         paletteLabel: 'update UI',
-        category: uibuilder.paletteCategory,
+        category: uibuilder.paletteCategory + '-no-code',
         color: 'var(--uib-node-colour)', // '#E6E0F8'
 
         /** Prepares the Editor panel */

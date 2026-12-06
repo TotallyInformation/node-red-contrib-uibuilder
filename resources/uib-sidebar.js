@@ -341,7 +341,7 @@
             return this.name ? this.name : moduleName
         },
         paletteLabel: 'uib sidebar',
-        category: uibuilder.paletteCategory,
+        category: uibuilder.paletteCategory + '-editor',
         color: 'var(--uib-node-colour)', // '#E6E0F8' '"hsl(248 100% 91%)"'
         // #endregion --- options --- //
 
