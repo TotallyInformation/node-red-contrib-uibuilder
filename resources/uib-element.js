@@ -338,7 +338,7 @@
         label: function () {
             return this.name || `[${this.elementtype}] ${this.parent ? `${this.parent}.` : ''}${this.elementid || moduleName}`
         },
-        paletteLabel: 'UI Elements',
+        paletteLabel: 'elements',
         category: uibuilder.paletteCategory + '-no-code',
         color: 'var(--uib-node-colour)', // '#E6E0F8'
 

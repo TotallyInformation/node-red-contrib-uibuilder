@@ -157,7 +157,7 @@
         label: function () {
             return this.name || this.url ? `Srch '${this.url}'` : 'choose uibuilder node'
         },
-        paletteLabel: 'uib file list',
+        paletteLabel: 'file list',
         category: uibuilder.paletteCategory + '-extras',
         color: 'var(--uib-node-colour)', // '#E6E0F8'
 

@@ -166,7 +166,7 @@
         label: function () {
             return this.name || `${this.mode}${this.cssSelectorType === 'str' ? ` ${this.cssSelector.replace(/.*::/, '')}` : ''}` || moduleName
         },
-        paletteLabel: 'update UI',
+        paletteLabel: 'update',
         category: uibuilder.paletteCategory + '-no-code',
         color: 'var(--uib-node-colour)', // '#E6E0F8'
 
