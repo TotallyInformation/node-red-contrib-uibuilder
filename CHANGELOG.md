@@ -23,51 +23,40 @@ On the browser side, UIBUILDER aims to be compatible with over 99% of browsers a
 
 This is a big release, as you would expect from a major version uplift.
 
-* Potentially breaking changes - please make sure that you can meet the new baseline requirements before upgrading. More details are available later in the changelog:
-  * Baselined to Node-RED v5+.
-  * Baselined to Node.js v22.9+.
-  * It is strongly recommended that you use a Node.js LTS version and the latest Node-RED version.
-  * Additional Editor security (see below).
-  * The Markweb default `page-template.html` has changed, please update any custom templates. Page load should now be faster.
-  * If using `<main>` element in your HTML, it is no longer a grid by default. If `<main>` contains an `<aside>`, that will be floated right. Other content will be to the left. (RTL languages are not catered for in the default CSS I'm afraid, you will need custom CSS.) This will probably not affect most people.
-  * `<uib-var>` component and `uib-topic`/`uib-var` attributes have been extensively rewritten. See notes below. Notably, for `<uib-var>`, the `type` attribute is now `output` to avoid processing issues on input elements.
-  * The old `uibuilderfe` client library has been removed.
-  * The old v2 admin API's have been moved to v3 and so their URL's have changed. All admin API calles are now under `./uibuilder/admin/`.
+* There are a number of potentially breaking changes in this major release. Please check the details below before updating.
 
-  Please see the details below.
+* The Node-RED palette entries have been revamped and should hopefully be more obvious what each node is for and how to use them.
 
-* Front-end client library
-  * The `uib-var` & `uib-topic` attributes and the `<uib-var>` component now use the same process.
+* On the front-end client side
+  * Major changes have been made to the responsive features: `uib-topic` and `uib-var` custom attributes and the `<uib-var>` custom web component. They now all use the same core process and all share the same capabilities as far as possible.
 
-    **This is massive**! The updated processing now opens so many opportunities for easy UI updates. See the default "blank" template for an example. Also see the updated "Easy UI Updates" example in the Node-RED examples.
+* Templates:
+  * Have all been updated to use the new `uib-var` capabilities along with the new `pageData` front-end variable that the server provides. It passes through the site title & description which are now updated on your page automatically.
+  * New local templates: "Minimal template (ESM)" & "Grid layout". Both use modern ES Module approaches and the first is likely to become the default in the next major release (v9). The grid layout is an easy to use dashboard-style that will be useful to many.
+  * There is a new external template "Single-page App (SPA)" providing a basic template for creating SPA's.
 
-    * They all now support the `default`, `filter`, `output` (used to be `type`), `undefined`, and `report` HMTL attributes.
-    * The `default` (or `data-default`) attribute is normally text or HTML, however, if you surround the value with `{}` (e.g. `default="{pageData.siteTitle}"`), it is now treated as a uibuilder managed variable and its value will be used.
-    * Msg or variable objects support the `attributes`, `dataset`, `checked`, and `value` properties. The `payload` property will be treated as the slot content except for input elements where it becomes either the `checked` or `value` element property as appropriate.
-    * Primitive (e.g. string/number) values now work for inputs.
-    * Class & style properties in a msg or variable object now also support arrays/objects.
-  
-  * Finally! You can now actually set the `msg` variable in front-end JavaScript and it correctly triggers both `onChange('msg', ...)` and `onTopic(...)` handlers. This hasn't been properly working for the longest time, sorry about that. `uibuilder.set('msg', {topic: 'more', payload: 'Hi'})`. Great for testing without having to keep going back to Node-RED.
-
-  * The `uib-if` custom HTML attribute now also works. Set it to a uibuilder managed variable that is truthy or falsy. Falsy hides the content. `<div uib-if="myif">` `uibuilder.set('myif', true)`.
-
-* New & Updated Templates - The new `ESM` internal template is the `Blank` template but using ES Modules. The new `grid` internal template gives you a 2-column grid layout with full semantic HTML, easily amended to more columns. The new `router` external template gives you a basic Single-Page App (SPA). The new templates use ES Module code rather than the older IIFE as part of the migration to modern code. All of the uibuilder templates now use the new `pageData` which includes the Title and Description you can set on the advanced tab of the uibuilder node. These replace the default text in your `index.html` file. The `pageData` is likely to be expanded in the future to allow setting of more data from within the node.
-
-* The `uib-cache` node now has replay delay features. Either set a fixed delay in the config panel or include a `msg._uibCacheDelay` in any cached message. The message overrides the default. Delay is in milliseconds. This is to let you control the order in which messages are replayed and/or to let a complex or dynamic page fully process before sending data.
+* Updated nodes:
+  * `uib-cache` now has replay delay features, great for controlling replay order. Every cached msg now also gets a timestamp (`msg._uibcacheTs`).
+  * `uib-html` now has a much better merge template feature using existing pages from deployed uibuilder nodes. Great for taking some no-/low-code output and saving the result back to a uibuilder page as a permanent update.
+  * `uibuilder` now has an additional button that opens a new web page showing all deployed instances along with their site titles & descriptions where set.
 
 * Examples:
-  * The "basic-uib" example in the import examples library has been updated. It is now better labelled and will show the date/time on the web page when inject is triggered (demonstrating the use of the zero-code `uib-topic` HTML attribute for very simple page updates)
-  * There is a new example demonstrating simple sparkline charts that do not need any JavaScript code.
+  * All examples have been updated to use the latest templates & features.
+  * A new example shows how to generate sparkline charts with no JavaScript.
+  * The basic example is updated to make everything clearer and easier to understand.
+  * The Easy Updates example has been fully reworked and separates the _really_ easy method from extended features and some regression tests to make sure everything is working properly.
+* Markweb:
+  * Now uses the updated responsive features from the uibuilder client.
+  * Should be faster for initial page loads.
+  * Definition Lists now work.
 
 * Documentation:
-  * The Table of Contents in the sidebar now shows headings from level 2 to level 4 instead of 2-3. This greatly improves navigation on more complex pages.
-  * Various pages have been update to better explain uibuilder's reactive attributes and components. Hopefully easier than ever to understand how to get data from Node-RED to your web pages.
+  * Documentation pages now have collapsible sections wrapped around headings which can make longer pages easier to study.
+  * The page table of contents has been reworked with some additional features including a link to the top of the page and a button to expand/collapse all the collapsible sections on the page. It also shows an extra level of heading to help on the longer pages.
+  * Much of the code has been re-written and consolidated so things should load a bit faster and be more responsive.
+  * Plenty of the usual informational updates as well.
 
-* There is a new, user-facing route GET `../uibuilder/apps` - returns a simple formatted list of all installed apps. It uses the instance title and description (set on the uibuilder node's Advanced tab in the Editor). Note that this is user-facing, not admin-facing.
-
-* The `uibuilder` node now has a button to open a web page (controlled by admin access) that shows _ALL_ uibuilder & Markweb instances with their type, title & description where provided (by the inputs on an instances advanced tab) and the link to the home page. This is the admin version of the user-facing list above.
-
-* DEGIT has been updated to the latest release now that the baseline node version is v20+. This should fix the git requirement bug and allow us to use the latest features and fixes in degit. It is also now wrapped into a local version which allows us to continue using as a CommonJS version (Degit v3 is ESM only). _For reference, DEGIT is used for installing front-end templates_.
+* A new user-facing web endpoint `../uibuilder/apps` shows all of the uibuilder instances as a table, with their site title & description where set.
 
 * Due to a bug in Node-RED, after initial install of UIBUILDER, you must reload the Editor page if you had it open. You will get an alert message telling you this if the bug is triggered.
 
@@ -79,17 +68,19 @@ Most of these will not affect anyone, at least if you are staying reasonably cur
 
 * Baselined to Node-RED v5+ and Node.js v22.9+. Please make sure that you can meet these requirements before upgrading.
 
-* The Markweb default `page-template.html` has changed, please update any custom templates. This is to speed up the first view on page load. It also adds site title/description to the defaults.
+* Additional security checks have been added to all admin API calls. This may affect some _people who use Node-RED admin logins_. Users logged into the Node-RED Editor _must_ have at least `flow.read` authorisation to use any of the API's. API's that have consequences require the admin user to have `flow.write` authorisation. _If you don't use Node-RED Editor authorisation, you will not be affected_.
 
-* The `<uib-var>` `type` attribute has been changed to `output` to avoid a clash with HTML input elements. In addition, the default is now "html" instead of "plain". This means you may need to change your HTML for uibuilder and if you have a custom page template for Markweb, that will certainly require a small change.
+* The Markweb default `page-template.html` has changed, _please update any custom templates_. This is to speed up the first view on page load. It also adds site title/description to the defaults.
 
-* In the front-end, the custom `uib-topic` & `uib-var` attributes and the custom `<uib-var>` component have been extensively re-written and rationalised. This means that there is a possibility that previous outputs might work differently. The changes should just be extensions but the logic is complex. Let me know if you spot anything.
+* The `<uib-var>` web component's attribute has been changed from `type` to `output` to avoid a clash with HTML input elements. In addition, the default is now "html" instead of "plain". This means you may need to change your HTML for uibuilder and if you have a custom page template for Markweb, that will certainly require a small change.
+
+* In the front-end, the custom `uib-topic` & `uib-var` attributes and the custom `<uib-var>` component have been extensively re-written and rationalised. This means that there is a possibility that previous outputs might be slightly different. The changes should just be extensions but the logic is complex. Let me know if you spot anything.
 
 * The style of a `<main>` element in the default CSS is no longer a _grid_ by default. Add a grid class to it if you want it to be (`grid`, `grid-2`, `grid-3`, `grid-4`, and `grid-fit` are available classes). Alternatively, add a `<content>` sub-section with a grid class or style. The formating of an `<aside>` within a `<main>` is changed to _float right_. This will probably not affect most people.
 
 * Mermaid dependencies in the documentation and Markweb have moved from v11 to v12. It is possible that this may cause some visual changes. See the [Mermaid release notes](https://github.com/mermaid-js/mermaid/releases?q=12.0&expanded=true#release-mermaid%4012.0.0) for details.
 
-* Additional security checks have been added to all admin API calls. This may affect some _people who use Node-RED admin logins_. Users logged into the Node-RED Editor _must_ have at least `flow.read` authorisation to use any of the API's. API's that have consequences require the admin user to have `flow.write` authorisation. _If you don't use Node-RED Editor authorisation, you will not be affected_.
+* The file list node's (`uib-file-list`) default filter has been changed from everything to only HTML files (`**/.*.html`). This aligns it to the documentation but may affect existing flows.
 
 * The old `uibuilderfe` client library has been removed. This had not been updated for quite some time but had been retained in case people had old code around. It would not work with recent UIBUILDER builds anyway.
 
@@ -114,7 +105,9 @@ Most of these will not affect anyone, at least if you are staying reasonably cur
 ### Example Flows (See Node-RED's Import)
 
 * **New** Client-side code > `no-js-charts-font` - Shows how to create simple sparkline style charts without needing any JavaScript. Uses a web font.
+* **New** `nodes/uib-html` - Shows how to Generate HTML server-side both with a uibuilder no-code node and some manual HTML, saved out to a permanent HTML file with a wrapper of the uibuilder node's own page layout. Also shows how to do the same thing dynamically, where a page reload drops the changes.
 * **Improvement** The "basic-uib" example in the import examples library has been updated. It is now better labelled and will show the date/time on the web page when inject is triggered (demonstrating the use of the zero-code `uib-topic` HTML attribute for very simple page updates).
+* **Improvement** The `uib-html with core html and dashboard 1` example has been updated to work with the latest version of `uib-html` and now includes examples of manually added HTML as well as uibuilder no-code output.
 
 ### Code templates
 
@@ -170,7 +163,9 @@ Most of these will not affect anyone, at least if you are staying reasonably cur
 
 ### uib-cache node
 
-* **New** Now has replay delay features. Either set a fixed delay in the config panel or include a `msg._uibCacheDelay` in any cached message.
+* **New** Every cached msg gets a timestamp (`msg._uibcacheTs`). This can be used by your own processing to determine message age & also to know if a message was live or cached. A future feature of the cache will be automatic aging out of cached entries.
+
+* **New** Cache now has replay delay features. Either set a fixed delay in the config panel or include a `msg._uibCacheDelay` in any cached message.
   The message overrides the default setting. Delay is in milliseconds.
 
   This is to let you control the order in which messages are replayed and/or to let a complex or dynamic page fully process before sending data.
@@ -181,7 +176,16 @@ Most of these will not affect anyone, at least if you are staying reasonably cur
 
 ### uib-html node
 
-* The JSDOM library is now lazily loaded on first use in order to reduce the startup time of Node-RED.
+* Extensively re-written. This node is now much more versatile.
+* Previously, this node only really dealt with output from uibuilder's no-/low-code nodes such as `uib-element`. Now, however, it also takes a `msg.payload` as HTML input. This will be inserted _after_ and low-code (`msg._ui`) input. `msg.parent` can be set to a CSS Selector, payload output will be appended to the end of that element or the end of the `<body>`. Don't forget that you can use Node-RED's core `template` node to combine data with HTML as well.
+* Previously, if the "Merge HTML Template?" flag was checked, you simply got UIBUILDER's default (blank) template as the wrapping HTML. Now, you choose an existing HTML file from a deployed UIBUILDER node.
+* The JSDOM library is now lazily loaded on first use in order to reduce the startup time of Node-RED. JSDOM is a server-side library for creating web output. In UIBUILDER's case, it runs the client UI library to convert/merge low-code and HMTL inputs into a combined HTML output.
+
+### uib-file-list node
+
+* Several fixes in this node which certainly was not working as expected.
+* Search filter fixed for latest dependencies. Additional traps for potential uncaught errors.
+* Default filter is now `**/.*.html` as per the documentation. Override for Node-RED's autofill="off". Autofill dropdown with some common filter strings.
 
 ### Brand CSS styling
 
@@ -189,12 +193,14 @@ Most of these will not affect anyone, at least if you are staying reasonably cur
 
 * **Changed** The style of a `<main>` element in the default CSS is no longer a grid by default. Add a grid class to it if you want it to be (`grid`, `grid-2`, `grid-3`, `grid-4`, and `grid-fit` are available classes). Alternatively, add a `<content>` sub-section with a grid class or style. The formating of an `<aside>` within a `<main>` is changed to float right. This will probably not affect most people. _This makes grid layouts inside `<main>` more robust._
 
+* **Changed** Extended the `grid-2`, `grid-3`, `grid-4` classes. They now go down to a single column below `30em` width (~480px). The number of columns can also be overriden by setting a CSS variable `--grid-columns`
+
 * **New** CSS Classes:
   * `.grid-span-all-cols`, `.grid-span-cols`, `.grid-span-2-cols`, `.grid-span-3-cols`, `.grid-span-4-cols` classes for spanning all or some columns in a grid.
   * `.grid-col-first`, `.grid-col-left`, `.grid-col-last`, `.grid-col-right` classes for overriding the automatic grid column positioning.
 
 * **New** CSS Variables:
-  * `--callout-border-color` - use with `<blockquote>` to change the left border colour from grey to something else. e.g. `<blockquote style="--callout-border-color:var(--info-intense);">` - similar to GitHub-stle callouts/alerts.
+  * `--callout-border-color` - use with `<blockquote>` to change the left border colour from grey to something else. e.g. `<blockquote style="--callout-border-color:var(--info-intense);">` - similar to GitHub-stle callouts/alerts. `--grid-columns` described above.
 
 * The raw `uib-brand.css` resource now uses modern CSS including nesting, `:has()`, `@supports`, and `selector()`. For the best compatibility with older browsers, use the minimised version `uib-brand.min.css`. This is the default for all UIBUILDER templates and always has been. LightningCSS is used to build and compress the raw file, it takes care of compatibility, aiming for early 2019 browsers currently (the target is 7 year support).
 
@@ -213,6 +219,7 @@ Most of these will not affect anyone, at least if you are staying reasonably cur
   * Async `remove(path)` function now returns true if the path was removed, false if it was not.
   * Async `removeSync(path)` function now returns true if the path was removed, false if it was not.
   * Async `replaceTemplate` function now uses new function `doDegit` for external template processing.
+  * Async `searchInstance` Search filter fixed for latest dependencies. Default filter now `**/*.html` as per the documentation.
   * `doDegit` updated to use the uib-degit sub-package.
 
 * `uiblib.cjs`
