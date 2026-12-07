@@ -1,6 +1,15 @@
 <script type="text/html" data-help-name="uib-cache">
     <p>
-        A simple caching node that works with <span class="uib-name"><span class="uib-red">UI</span>BUILDER</span>.
+        Simple data caching node.<br><br>
+
+        Use with <code>uibuilder</code>
+        or other nodes to provide data to clients that they missed while offline.<br><br>
+
+        Can auto-replay when a uibuilder node's 2nd output is connected to the input
+        or when sent a control message.
+        Replay can be delayed via settings or a message property to allow for ordering.<br><br>
+
+        Use multiple caches for fine-grained control.
     </p>
     <p>
         See <a href="./uibuilder/techdocs/#/cache-node" target="_blank">Documentation: Using the cache node</a> for more detail.

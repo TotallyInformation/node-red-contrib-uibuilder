@@ -1,7 +1,13 @@
 <script type="text/html" data-help-name="uib-element">
     <p>
-        Zero-code UI builder. Creates HTML elements from simple input data.<br>
-        Outputs <code>msg._ui</code> standard configuration data.
+        Zero-code <span class="uib-red">UI</span> builder. Creates/replaces <i>compound</i> HTML elements from simple input data.<br><br>
+
+        Can be chained with other no-code uibuilder nodes.<br><br>
+    
+        Outputs <code>msg._ui</code> standard configuration data. Send direct to a
+        <code>uibuilder</code> node where the client will hydrate to the displayed page.
+        Or send to a <i>to HTML</i> (<code>uib-html</code>) node to hydrate for other nodes
+        such as the <i>to file</i> (<code>uib-save</code>) node or even for <code>http-response</code>.
     </p>
     <p>
         Please try out the examples in the import library. <a href="./uibuilder/docs/#/nodes/uib-element" target="_blank">Documentation</a>.

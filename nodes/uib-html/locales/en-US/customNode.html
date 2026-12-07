@@ -2,9 +2,16 @@
 <script type="text/html" data-help-name="uib-html">
 
 <p>
-    Converts <code>msg.payload</code> input & <span class="uib-name"><span class="uib-red">UI</span>BUILDER</span>
-    low-code UI description data into HTML. Send a payload and/or <code>msg._ui</code> object to the node, 
-    the output is HTML in <code>msg.payload</code>. 
+    Converts <code>msg.payload</code> input &
+    <span class="uib-name"><span class="uib-red">UI</span>BUILDER</span>
+    low-code UI description data (<code>msg._ui</code>) into HTML with an
+    optional template wrapper.<br><br>
+    
+    Send a payload and/or <code>msg._ui</code> object to the node, 
+    the output is HTML in <code>msg.payload</code>.<br><br>
+
+    Output can be saved back to a <code>uibuilder</code> instance or used 
+    with <code>http-in</code>/<code>http-response</code> or Dashboard nodes.
 </p>
 <p><a href="../docs/nodes/uib-html" target="_blank">Documentation</a>.</p>
 <p>
