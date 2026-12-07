@@ -136,6 +136,9 @@ function addToCache(msg, node) {
     const clone = structuredClone(msg)
     delete clone._msgid
 
+    // Add timestamp
+    clone._uibcacheTs = Date.now()
+
     // Add a new entry to the array
     node.cache[cacheKeyValue].push(clone)
 
@@ -175,6 +178,8 @@ function sendCache(send, node, msg) {
 
     for (const cachedMsgs of Object.values(node.cache)) {
         for (const cachedMsg of cachedMsgs) {
+            // TODO: Don't send cached messages over a set age
+
             // Has to be a clone to prevent changes from downstream nodes
             // @since v7.6.0 - use structuredClone for better performance
             // const clone = mod.RED.util.cloneMessage(cachedMsg)
